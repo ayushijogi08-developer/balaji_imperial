@@ -1,0 +1,128 @@
+{
+  "companyName": "Balaji Imperial",
+  "brandMonogram": "B",
+  "tagline": "Blueprint Meets Luxury",
+  "subTagline": "Monumental sanctuaries in stone & light",
+  "descriptor": "Builders & Architectural Craftsmen • Maharashtra",
+  "establishedYear": "2004",
+  "state": "Maharashtra",
+  "reraNumber": "P00000000000",
+  "phone": "+91 98765 43210",
+  "phoneDisplay": "+91 98765 43210",
+  "whatsappNumber": "919876543210",
+  "whatsappDefaultMessage": "Hello Balaji Imperial, I am inquiring from your website and would like to receive floor plans and schedule a private site visit.",
+  "email": "contact@sample-balaji-imperial.com",
+  "officeAddress": {
+    "title": "Headquarters & Experience Atelier",
+    "line1": "Sample Commercial Plaza, 3rd Floor",
+    "line2": "Near Shivaji Chowk, VIP Road",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "pincode": "431601",
+    "fullAddress": "Sample Address, Nanded, Maharashtra 431601",
+    "coordinates": "19.1383° N, 77.3210° E",
+    "googleMapsUrl": "https://maps.google.com"
+  },
+  "secondaryOffice": {
+    "title": "Metropolitan Liaison Office",
+    "city": "Pune Liaison Atelier",
+    "fullAddress": "Sample Business Bay, Senapati Bapat Road, Pune, Maharashtra 411016",
+    "coordinates": "18.5314° N, 73.8296° E"
+  },
+  "officeTimings": "Monday to Saturday: 10:00 AM – 6:30 PM (Sunday by appointment)",
+  "socialLinks": {
+    "instagram": "https://instagram.com/sample_balaji_imperial",
+    "facebook": "https://facebook.com/sample_balaji_imperial",
+    "youtube": "https://youtube.com/sample_balaji_imperial",
+    "linkedin": "https://linkedin.com/company/sample-balaji-imperial"
+  },
+  "counters": {
+    "yearsExperience": "20+",
+    "deliveredLandmarks": "25+",
+    "happyFamilies": "1,200+",
+    "sqFtConstructed": "3.5M+",
+    "onTimeCompliance": "100%"
+  },
+  "founder": {
+    "name": "Sample Founder & Managing Director",
+    "title": "Founder & Principal Builder",
+    "experienceYears": "22+ Years in Maharashtra Real Estate",
+    "quote": "A home should not be an assembly of generic concrete slabs. It should be an enduring architectural sanctuary sculpted for generations.",
+    "story": "Founded in 2004 in Maharashtra, Balaji Imperial operates on a single non-negotiable doctrine: absolute engineering fidelity between approved municipal blueprints and finished living spaces."
+  },
+  "team": [
+    {
+      "name": "Sample Chief Architect",
+      "role": "Head of Architectural Design",
+      "qualification": "Council of Architecture Accredited"
+    },
+    {
+      "name": "Sample VP of Civil Engineering",
+      "role": "Head of Structural Quality",
+      "qualification": "Structural Dynamics Specialist"
+    },
+    {
+      "name": "Sample Client Services Director",
+      "role": "Head of Private Client Services",
+      "qualification": "VIP Residential Advisory"
+    }
+  ],
+  "whyChooseUs": [
+    {
+      "code": "T-01",
+      "title": "Monolithic Form & Enduring Stone",
+      "subtitle": "Material Integrity That Weather Becomes Patina",
+      "description": "We reject cosmetic plaster and superficial veneer. Our developments are built with solid cast concrete, basalt foundations, and precision engineered stone.",
+      "metric": "Compressive Strength > M50 Grade"
+    },
+    {
+      "code": "T-02",
+      "title": "Micro-Climate Solar Modulation",
+      "subtitle": "Wind Corridor & Monsoon Engineering",
+      "description": "Engineered specifically for Maharashtra climate regimes. Deep cantilevered balconies shield living salons from harsh western glare while drawing prevailing monsoon breezes.",
+      "metric": "Passive Thermal Delta -4°C"
+    },
+    {
+      "code": "T-03",
+      "title": "Spatial Autonomy & Monumental Height",
+      "subtitle": "11'-6\" to 13'-0\" Ceiling Clearances",
+      "description": "True luxury is volumetric space and acoustic silence. We offer generous floor plates, acoustic glazing, and private elevator access directly to your personal foyer.",
+      "metric": "STC 48 Acoustic Glazing"
+    },
+    {
+      "code": "T-04",
+      "title": "Zero-Tolerance Structural Fidelity",
+      "subtitle": "100% MahaRERA Blueprint Adherence",
+      "description": "What is stamped on our municipal CAD blueprint is what gets poured on site. No altered carpet areas, no deferred delivery dates, and full financial transparency.",
+      "metric": "MahaRERA 100% Audit Track"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Sample Homeowner A. Deshmukh",
+      "residence": "Imperial Heights (Tower A)",
+      "city": "Nanded, Maharashtra",
+      "quote": "The cross-ventilation and ceiling heights matched the CAD blueprint down to the inch. The acoustic insulation ensures our home feels completely calm."
+    },
+    {
+      "name": "Sample Resident K. Patil",
+      "residence": "Imperial Residency",
+      "city": "Maharashtra",
+      "quote": "Handover was on the exact committed schedule. In over 20 years of real estate in Maharashtra, Balaji Imperial delivered unmatched structural honesty."
+    },
+    {
+      "name": "Sample Investor S. Kulkarni",
+      "residence": "Imperial Crown",
+      "city": "Maharashtra",
+      "quote": "The quality of marble, high-grade aluminium window sections, and plumbing is top-tier. A true collector's property."
+    }
+  ],
+  "timeline": [
+    { "year": "2004", "milestone": "Founded in Maharashtra with inaugural residential enclave" },
+    { "year": "2010", "milestone": "Delivered 1 Million sq.ft milestone across 8 boutique projects" },
+    { "year": "2017", "milestone": "Pioneered post-tensioned beam-less slab designs in regional hubs" },
+    { "year": "2023", "milestone": "Surpassed 3.5 Million sq.ft and 1,200 happy resident families" },
+    { "year": "2026", "milestone": "Flagship sky mansion and botanical estate developments underway" }
+  ],
+  "showSampleNotice": true
+}

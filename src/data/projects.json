@@ -1,0 +1,442 @@
+[
+  {
+    "id": "imperial-heights",
+    "name": "Imperial Heights (Sample)",
+    "tagline": "Sample High-Rise Residences Overlooking Green Enclaves",
+    "status": "Ongoing",
+    "location": "VIP Road, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1425° N, 77.3190° E",
+    "elevation": "+360m MSL",
+    "bhkOptions": "2, 3 & 4.5 BHK Premium Residences",
+    "areaSqFt": "1,350 – 2,950 sq.ft",
+    "price": "₹65 Lakhs onwards (Sample)",
+    "reraNumber": "MahaRERA: P00000000001",
+    "possession": "December 2026 (Sample)",
+    "floors": "22 Storeys • 2 Towers",
+    "shortDescription": "Sample description: A flagship residential tower combining monolithic RCC shear walls with shaded balconies, private elevator foyers, and expansive green corridor vistas.",
+    "architecturalConcept": "Sample concept: Post-tensioned beam-less slabs providing open plan flexibility, paired with thermal insulating acoustic glazing.",
+    "amenities": [
+      "Sample Biometric High-Speed Elevators",
+      "Sample Rooftop Horizon Infinity Pool",
+      "Sample Triple-Height Grand Entrance Lobby",
+      "Sample Gymnasium & Yoga Studio",
+      "Sample 100% EV Charging Infrastructure",
+      "Sample Landscaped Native Gardens"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Multi-speciality Hospital", "distance": "5 Mins (1.8 km)" },
+      { "place": "Sample International School", "distance": "8 Mins (3.2 km)" },
+      { "place": "Sample Railway Station", "distance": "12 Mins (4.5 km)" },
+      { "place": "Sample VIP Commercial Complex", "distance": "3 Mins (1.0 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1425,
+      "longitude": 77.3190,
+      "addressText": "VIP Road, Near Shivaji Circle, Nanded, Maharashtra 431601"
+    },
+    "specs": {
+      "ceilingHeight": "11'-0\" Clear Floor-to-Ceiling",
+      "structure": "Earthquake Resistant Zone RCC Shear Wall System",
+      "glazing": "Acoustic Double-Glazed Aluminium Structural Sections",
+      "flooring": "Large Format Italian Finish Vitrified Slabs",
+      "fittings": "Brushed Brass & Matt Finish Premium Sanitaryware",
+      "automation": "Smart Video Door Phone & Keyless Biometric Lock"
+    },
+    "images": [
+      "/images/projects/imperial-heights/hero.jpg",
+      "/images/projects/imperial-heights/exterior-1.jpg",
+      "/images/projects/imperial-heights/interior-living.jpg",
+      "/images/projects/imperial-heights/floorplan-3bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "3 BHK Premium Residence (Sample)",
+        "carpetArea": "1,680 sq.ft",
+        "superBuiltUp": "2,180 sq.ft",
+        "dimensionString": "52'-0\" x 42'-0\"",
+        "description": "Sample layout featuring cross-ventilated living-dining room with continuous deck, ensuite master bedroom, and chef kitchen.",
+        "image": "/images/projects/imperial-heights/floorplan-3bhk.png",
+        "cadLayout": {
+          "livingSalon": "26'-0\" x 17'-6\"",
+          "masterSuite": "18'-0\" x 14'-0\"",
+          "skyBalcony": "28'-0\" x 6'-6\"",
+          "kitchenPrep": "14'-0\" x 10'-6\""
+        }
+      },
+      {
+        "type": "2 BHK Comfort Suite (Sample)",
+        "carpetArea": "1,150 sq.ft",
+        "superBuiltUp": "1,490 sq.ft",
+        "dimensionString": "42'-0\" x 36'-0\"",
+        "description": "Sample optimized space layout for contemporary families with private bedrooms and utility balcony.",
+        "image": "/images/projects/imperial-heights/floorplan-2bhk.png",
+        "cadLayout": {
+          "livingSalon": "20'-0\" x 15'-0\"",
+          "masterSuite": "15'-0\" x 12'-0\"",
+          "skyBalcony": "18'-0\" x 5'-6\"",
+          "kitchenPrep": "11'-6\" x 9'-0\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-heights/interior-living.jpg"
+    ]
+  },
+  {
+    "id": "imperial-residency",
+    "name": "Imperial Residency (Sample)",
+    "tagline": "Sample Premium Waterfront Residences",
+    "status": "Ongoing",
+    "location": "Station Road Corridor, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1510° N, 77.3115° E",
+    "elevation": "+358m MSL",
+    "bhkOptions": "3 & 4 BHK Riverview Mansions",
+    "areaSqFt": "1,850 – 3,400 sq.ft",
+    "price": "₹92 Lakhs onwards (Sample)",
+    "reraNumber": "MahaRERA: P00000000002",
+    "possession": "June 2027 (Sample)",
+    "floors": "18 Storeys • Exclusive 2 Units Per Floor",
+    "shortDescription": "Sample description: Positioned along the scenic riverfront road. Designed for multi-generational families with wide viewing decks and 360-degree daylight exposures.",
+    "architecturalConcept": "Sample concept: Monolithic cast concrete with horizontal brise-soleil sun louvers and deep private terraces.",
+    "amenities": [
+      "Sample Exclusive Two Residences Per Floor Plate",
+      "Sample Riverside Promenade & Jogging Track",
+      "Sample Heated Indoor Leisure Pool & Spa",
+      "Sample Dedicated 24/7 Security & CCTV Concierge",
+      "Sample Dual Covered Car Parking Bays",
+      "Sample Banquet & Private Celebration Deck"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Nanded Central Junction", "distance": "6 Mins (2.1 km)" },
+      { "place": "Sample District Court & Collectorate", "distance": "8 Mins (3.0 km)" },
+      { "place": "Sample Riverside Botanical Park", "distance": "2 Mins (0.6 km)" },
+      { "place": "Sample Medical College & Hospital", "distance": "10 Mins (3.8 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1510,
+      "longitude": 77.3115,
+      "addressText": "Station Road Corridor, Nanded, Maharashtra 431601"
+    },
+    "specs": {
+      "ceilingHeight": "11'-6\" Clear Floor-to-Ceiling",
+      "structure": "Post-Tensioned Monolithic RCC Slab Design",
+      "glazing": "Double-Glazed Low-E Acoustic Glass",
+      "flooring": "Polished Natural Italian Botticino Marble",
+      "fittings": "German Engineered Chrome Brassware",
+      "automation": "Integrated Smart Lighting & Sensor System"
+    },
+    "images": [
+      "/images/projects/imperial-residency/hero.jpg",
+      "/images/projects/imperial-residency/exterior-1.jpg",
+      "/images/projects/imperial-residency/interior-living.jpg",
+      "/images/projects/imperial-residency/floorplan-3bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "4 BHK Riverview Mansion (Sample)",
+        "carpetArea": "2,850 sq.ft",
+        "superBuiltUp": "3,650 sq.ft",
+        "dimensionString": "64'-0\" x 50'-0\"",
+        "description": "Sample full-depth floor residence with wrapped 40-ft river-facing sundeck, dual master suites, and staff quarters.",
+        "image": "/images/projects/imperial-residency/floorplan-3bhk.png",
+        "cadLayout": {
+          "livingSalon": "32'-0\" x 20'-0\"",
+          "masterSuite": "22'-0\" x 15'-6\"",
+          "skyBalcony": "40'-0\" x 8'-0\"",
+          "kitchenPrep": "17'-0\" x 12'-0\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-residency/interior-living.jpg"
+    ]
+  },
+  {
+    "id": "imperial-crown",
+    "name": "Imperial Crown (Sample)",
+    "tagline": "Sample High-Tech Towers near Major IT & Commercial Hub",
+    "status": "Upcoming",
+    "location": "Taroda Road, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1620° N, 77.3340° E",
+    "elevation": "+364m MSL",
+    "bhkOptions": "2 & 3 BHK Botanical Residences",
+    "areaSqFt": "1,180 – 1,980 sq.ft",
+    "price": "₹48 Lakhs onwards (Sample)",
+    "reraNumber": "MahaRERA: P00000000003",
+    "possession": "Mid 2028 (Sample Pre-Launch)",
+    "floors": "26 Storeys • Triple Tower Masterplan",
+    "shortDescription": "Sample description: An upcoming master-planned residential complex integrating sustainable solar-shading, smart home automation, and 40,000 sq.ft of recreation.",
+    "architecturalConcept": "Sample concept: Aerodynamic curvilinear balconies providing self-shading and enhanced wind channels.",
+    "amenities": [
+      "Sample 30,000 sq.ft Community Clubhouse",
+      "Sample Half-Olympic Size Swimming Pool",
+      "Sample Co-Working Library & Meeting Pods",
+      "Sample Multi-Sport Tennis & Badminton Courts",
+      "Sample Children's Adventure Play Grove",
+      "Sample Solar Powered Common Utilities"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Taroda Commercial Hub", "distance": "3 Mins (1.1 km)" },
+      { "place": "Sample Engineering College Campus", "distance": "6 Mins (2.5 km)" },
+      { "place": "Sample Highway Bypass Junction", "distance": "5 Mins (2.0 km)" },
+      { "place": "Sample Sports Complex", "distance": "9 Mins (3.4 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1620,
+      "longitude": 77.3340,
+      "addressText": "Taroda Road, Nanded, Maharashtra 431605"
+    },
+    "specs": {
+      "ceilingHeight": "10'-6\" Clear Height",
+      "structure": "Aluminium Formwork Monolithic Cast Construction",
+      "glazing": "Insulated UPVC Noise Reduction Windows",
+      "flooring": "Vitrified Tiles with Italian Stone Finish",
+      "fittings": "Concealed Diverters & Designer Ceramic Ware",
+      "automation": "Mobile App Controlled Security & Entry Access"
+    },
+    "images": [
+      "/images/projects/imperial-crown/hero.jpg",
+      "/images/projects/imperial-crown/exterior-1.jpg",
+      "/images/projects/imperial-crown/interior-living.jpg",
+      "/images/projects/imperial-crown/floorplan-3bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "3 BHK Botanical Suite (Sample)",
+        "carpetArea": "1,520 sq.ft",
+        "superBuiltUp": "1,980 sq.ft",
+        "dimensionString": "48'-0\" x 38'-0\"",
+        "description": "Sample balanced plan with wide balcony overlooking the landscaped central courtyard.",
+        "image": "/images/projects/imperial-crown/floorplan-3bhk.png",
+        "cadLayout": {
+          "livingSalon": "24'-0\" x 16'-0\"",
+          "masterSuite": "16'-6\" x 13'-6\"",
+          "skyBalcony": "22'-0\" x 6'-0\"",
+          "kitchenPrep": "13'-0\" x 10'-0\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-crown/interior-living.jpg"
+    ]
+  },
+  {
+    "id": "imperial-villas",
+    "name": "Imperial Signature Villas (Sample)",
+    "tagline": "Sample Limited-Edition Gated Courtyard Villas",
+    "status": "Upcoming",
+    "location": "Airport Ring Road, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1780° N, 77.3250° E",
+    "elevation": "+372m MSL",
+    "bhkOptions": "4 & 5 BHK Courtyard Luxury Villas",
+    "areaSqFt": "3,400 – 5,200 sq.ft",
+    "price": "Price on Request (Sample)",
+    "reraNumber": "MahaRERA: P00000000004",
+    "possession": "Late 2028 (Sample Invitation Preview)",
+    "floors": "Ground + 2 Storey Private Residences",
+    "shortDescription": "Sample description: An exclusive collection of only 16 bespoke private courtyard villas with landscaped personal lawns, plunge pools, and dual car garages.",
+    "architecturalConcept": "Sample concept: Hand-dressed basalt stone bases combined with warm teakwood louvers and central open-sky water courtyards.",
+    "amenities": [
+      "Sample Only 16 Private Residences in Gated Sanctuary",
+      "Sample Individual Private Plunge Pool & Sun Deck",
+      "Sample Internal Private Hydraulic Elevator Option",
+      "Sample 100% Power Redundancy with Solar Grid",
+      "Sample Dedicated Resident Clubhouse & Tennis Lawn",
+      "Sample Multi-Tier AI Perimeter Security"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Nanded Regional Airport", "distance": "7 Mins (3.2 km)" },
+      { "place": "Sample Ring Road Express Highway", "distance": "3 Mins (1.2 km)" },
+      { "place": "Sample Golf & Leisure Club", "distance": "10 Mins (4.8 km)" },
+      { "place": "Sample Premier CBSE Academy", "distance": "6 Mins (2.6 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1780,
+      "longitude": 77.3250,
+      "addressText": "Airport Ring Road, Nanded, Maharashtra 431605"
+    },
+    "specs": {
+      "ceilingHeight": "12'-6\" Royal Volume Ceilings",
+      "structure": "Composite Basalt Masonry & RCC Frame Cage",
+      "glazing": "European Slim-Line Thermal Break Glazing",
+      "flooring": "Rare Italian Marble & Teakwood Flooring",
+      "fittings": "Handcrafted Antique Brass Bathroom Collections",
+      "automation": "Full Home Automation with Motorized Shading"
+    },
+    "images": [
+      "/images/projects/imperial-villas/hero.jpg",
+      "/images/projects/imperial-villas/exterior-1.jpg",
+      "/images/projects/imperial-villas/interior-living.jpg",
+      "/images/projects/imperial-villas/floorplan-3bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "5 BHK Grand Courtyard Villa (Sample)",
+        "carpetArea": "4,600 sq.ft",
+        "superBuiltUp": "5,600 sq.ft",
+        "dimensionString": "72'-0\" x 58'-0\"",
+        "description": "Sample triplex villa layout with double-height central living court, private garden deck, and rooftop gazebo terrace.",
+        "image": "/images/projects/imperial-villas/floorplan-3bhk.png",
+        "cadLayout": {
+          "livingSalon": "34'-0\" x 20'-0\"",
+          "masterSuite": "24'-0\" x 16'-0\"",
+          "skyBalcony": "30'-0\" x 10'-0\"",
+          "kitchenPrep": "18'-0\" x 13'-0\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-villas/interior-living.jpg"
+    ]
+  },
+  {
+    "id": "imperial-heritage",
+    "name": "Imperial Heritage (Sample)",
+    "tagline": "Sample Completed Landmark with Occupancy Certificate",
+    "status": "Completed",
+    "location": "Shivaji Nagar, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1480° N, 77.3160° E",
+    "elevation": "+362m MSL",
+    "bhkOptions": "3 & 4 BHK Luxury Apartments",
+    "areaSqFt": "1,750 – 2,650 sq.ft",
+    "price": "Sold Out (Sample Resale on Request)",
+    "reraNumber": "MahaRERA: P00000000005",
+    "possession": "Completed 2024 (Sample OC Received)",
+    "floors": "16 Storeys • 32 Residences",
+    "shortDescription": "Sample description: Successfully delivered landmark residential project with full occupancy handed over. Built with zero plan deviation from registered blueprints.",
+    "architecturalConcept": "Sample concept: Clean vertical geometry with rhythmic shadow lines and integrated rainwater harvesting aquifer.",
+    "amenities": [
+      "Sample Fully Operational Rooftop Swimming Pool",
+      "Sample Equipped Gymnasium with Aerobics Studio",
+      "Sample Society Community Hall & Library",
+      "Sample Rainwater Harvesting & Groundwater Recharge",
+      "Sample 24/7 Security Control & Intercom",
+      "Sample High-Speed Dual Passenger Lifts"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Shivaji Nagar Central Market", "distance": "2 Mins (0.8 km)" },
+      { "place": "Sample City Multi-Care Hospital", "distance": "5 Mins (1.9 km)" },
+      { "place": "Sample High School & College", "distance": "6 Mins (2.2 km)" },
+      { "place": "Sample Municipal Garden", "distance": "4 Mins (1.5 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1480,
+      "longitude": 77.3160,
+      "addressText": "Shivaji Nagar Main Road, Nanded, Maharashtra 431602"
+    },
+    "specs": {
+      "ceilingHeight": "10'-9\" Clear Floor-to-Ceiling",
+      "structure": "Earthquake Resistant Monolithic RCC Structure",
+      "glazing": "Double Glazed Sound Attenuated Windows",
+      "flooring": "Premium Italian Glazed Vitrified Tiles",
+      "fittings": "Branded Chrome Diverters & Counter Basins",
+      "automation": "Video Door Intercom Connected to Security Gate"
+    },
+    "images": [
+      "/images/projects/imperial-heritage/hero.jpg",
+      "/images/projects/imperial-heritage/exterior-1.jpg",
+      "/images/projects/imperial-heritage/interior-living.jpg",
+      "/images/projects/imperial-heritage/floorplan-3bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "3 BHK Heritage Estate (Sample)",
+        "carpetArea": "1,850 sq.ft",
+        "superBuiltUp": "2,350 sq.ft",
+        "dimensionString": "54'-0\" x 40'-0\"",
+        "description": "Sample delivered residence plan with three en-suite bedrooms and open dining terrace.",
+        "image": "/images/projects/imperial-heritage/floorplan-3bhk.png",
+        "cadLayout": {
+          "livingSalon": "25'-0\" x 17'-0\"",
+          "masterSuite": "18'-0\" x 14'-0\"",
+          "skyBalcony": "26'-0\" x 6'-6\"",
+          "kitchenPrep": "14'-0\" x 10'-0\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-heritage/interior-living.jpg"
+    ]
+  },
+  {
+    "id": "imperial-parkview",
+    "name": "Imperial Parkview (Sample)",
+    "tagline": "Sample Botanical Park-Facing Family Residences",
+    "status": "Completed",
+    "location": "Near Green Belt, Nanded, Maharashtra",
+    "city": "Nanded",
+    "state": "Maharashtra",
+    "coordinates": "19.1550° N, 77.3280° E",
+    "elevation": "+360m MSL",
+    "bhkOptions": "2 & 3 BHK Botanical Residences",
+    "areaSqFt": "1,200 – 1,850 sq.ft",
+    "price": "Sold Out (Sample Handed Over)",
+    "reraNumber": "MahaRERA: P00000000006",
+    "possession": "Completed 2023 (Sample)",
+    "floors": "14 Storeys • 48 Residences",
+    "shortDescription": "Sample description: Completed in 2023, featuring uninterrupted views of the city botanical reserve and tranquil courtyard water features.",
+    "architecturalConcept": "Sample concept: Passive cross-ventilation corridor and shaded louvered fenestrations keeping interiors naturally cool.",
+    "amenities": [
+      "Sample Landscaped Botanical Garden",
+      "Sample Senior Citizens Gazebo Sitting Corner",
+      "Sample Children's Play Park & Sandpit",
+      "Sample Solar Powered Common Streetlights",
+      "Sample Covered Basement Parking",
+      "Sample 24-Hour Water Supply with Hydro-Pneumatic Pumps"
+    ],
+    "nearbyPlaces": [
+      { "place": "Sample Public Botanical Park", "distance": "1 Min (0.2 km)" },
+      { "place": "Sample Shopping Mall & Cineplex", "distance": "7 Mins (2.8 km)" },
+      { "place": "Sample State Transport Bus Terminus", "distance": "10 Mins (3.9 km)" },
+      { "place": "Sample CBSE Model School", "distance": "5 Mins (2.0 km)" }
+    ],
+    "mapLocation": {
+      "latitude": 19.1550,
+      "longitude": 77.3280,
+      "addressText": "Green Belt Boulevard, Nanded, Maharashtra 431603"
+    },
+    "specs": {
+      "ceilingHeight": "10'-6\" Clear Height",
+      "structure": "Monolithic Reinforced Concrete Frame",
+      "glazing": "Powder Coated Aluminium Sliding Windows",
+      "flooring": "Anti-Skid & Vitrified Tile Combination",
+      "fittings": "Water-Saving Dual Flush Sanitary Systems",
+      "automation": "Automated Water Tank Sensor System"
+    },
+    "images": [
+      "/images/projects/imperial-parkview/hero.jpg",
+      "/images/projects/imperial-parkview/exterior-1.jpg",
+      "/images/projects/imperial-parkview/interior-living.jpg",
+      "/images/projects/imperial-parkview/floorplan-2bhk.png"
+    ],
+    "floorPlan": [
+      {
+        "type": "2.5 BHK Park Residence (Sample)",
+        "carpetArea": "1,350 sq.ft",
+        "superBuiltUp": "1,720 sq.ft",
+        "dimensionString": "44'-0\" x 36'-0\"",
+        "description": "Sample family residence plan facing the lush green park with an adaptable study nook.",
+        "image": "/images/projects/imperial-parkview/floorplan-2bhk.png",
+        "cadLayout": {
+          "livingSalon": "22'-0\" x 15'-0\"",
+          "masterSuite": "16'-0\" x 13'-0\"",
+          "skyBalcony": "20'-0\" x 6'-0\"",
+          "kitchenPrep": "12'-0\" x 9'-6\""
+        }
+      }
+    ],
+    "interior": [
+      "/images/projects/imperial-parkview/interior-living.jpg"
+    ]
+  }
+]
