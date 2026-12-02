@@ -218,8 +218,8 @@ export default function Navbar() {
 
         {/* Blueprint Horizon Line */}
         <div className="w-full h-[1px] bg-[#1F3A5F]/30 relative mt-0 lg:mt-3.5">
-          <div className="absolute left-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
-          <div className="absolute right-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
+          <div className="hidden lg:block absolute left-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
+          <div className="hidden lg:block absolute right-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
         </div>
       </header>
 

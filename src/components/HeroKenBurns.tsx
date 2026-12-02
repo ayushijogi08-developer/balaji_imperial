@@ -54,7 +54,7 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
     }`;
 
   return (
-    <section className="relative w-full h-[100svh] min-h-[640px] flex flex-col justify-end bg-[#0A1628] text-[#F3EEE4] overflow-hidden">
+    <section className="relative w-full min-h-[max(100svh,640px)] max-lg:pt-[17.5rem] lg:h-[100svh] flex flex-col justify-end bg-[#0A1628] text-[#F3EEE4] overflow-hidden">
       {/* ───────── Photograph ───────── */}
       <div
         ref={bgRef}
@@ -74,8 +74,8 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
       </div>
 
       {/* ───────── Cinematic grade ───────── */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A1628]/70 via-[#0A1628]/5 to-[#0A1628]/95 pointer-events-none lg:bg-gradient-to-r lg:from-[#0A1628]/90 lg:via-[#0A1628]/45 lg:to-[#0A1628]/10" />
-      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#0A1628] via-[#0A1628]/85 to-transparent pointer-events-none lg:h-2/5 lg:from-[#0A1628]/90 lg:via-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A1628]/80 via-[#0A1628]/50 to-[#0A1628]/95 pointer-events-none lg:bg-gradient-to-r lg:from-[#0A1628]/90 lg:via-[#0A1628]/45 lg:to-[#0A1628]/10" />
+      <div className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-[#0A1628] via-[#0A1628]/90 to-transparent pointer-events-none lg:h-2/5 lg:from-[#0A1628]/90 lg:via-transparent" />
 
       {/* Gold hairline frame */}
       <div className="absolute inset-3 sm:inset-4 lg:inset-6 border border-[#D4AF67]/30 pointer-events-none z-[5]">
@@ -146,9 +146,9 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
       <div className="relative z-10 w-full px-7 pb-9 space-y-5 sm:px-12 lg:max-w-[1500px] lg:mx-auto lg:px-20 lg:pb-24 lg:space-y-6">
         {/* Eyebrow */}
         <div
-          className={`flex items-center gap-3 font-mono text-[10.5px] sm:text-xs tracking-[0.24em] uppercase text-[#D4AF67] ${rise("")}`}
+          className={`flex w-fit items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase font-semibold text-[#F2D98F] lg:font-normal lg:text-[#D4AF67] max-lg:bg-[#0A1628]/85 max-lg:backdrop-blur-md max-lg:px-3 max-lg:py-2 max-lg:border max-lg:border-[#D4AF67]/50 ${rise("")}`}
         >
-          <span className="w-8 lg:w-14 h-px bg-[#D4AF67]" />
+          <span className="hidden lg:block w-14 h-px bg-[#D4AF67]" />
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5" />
             MahaRERA &middot; {site.officeAddress.city}
@@ -156,7 +156,7 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
         </div>
 
         {/* Headline */}
-        <h1 className="font-serif font-normal tracking-[-0.02em] leading-[1.02] text-[clamp(40px,12vw,60px)] sm:text-7xl lg:text-[clamp(56px,10vh,112px)]">
+        <h1 className="font-serif font-normal tracking-[-0.02em] leading-[1.02] text-[#FBF8F2] [text-shadow:0_2px_28px_rgba(10,22,40,0.75)] text-[clamp(40px,12vw,60px)] sm:text-7xl lg:text-[clamp(56px,10vh,112px)]">
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span
               className={`block transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -169,7 +169,7 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
           </span>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span
-              className={`block italic font-light text-[#D4AF67] transition-transform duration-[900ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`block italic font-normal lg:font-light text-[#E6C77F] transition-transform duration-[900ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 mounted ? "translate-y-0" : "translate-y-full"
               }`}
             >
@@ -179,7 +179,7 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
         </h1>
 
         {/* Supporting line */}
-        <p className={`text-[15px] leading-relaxed font-light text-[#F3EEE4]/80 max-w-md sm:text-base lg:text-lg lg:max-w-xl ${rise("delay-300")}`}>
+        <p className={`text-[15px] leading-relaxed font-normal lg:font-light text-[#F3EEE4] [text-shadow:0_1px_14px_rgba(10,22,40,0.9)] max-w-md sm:text-base lg:text-lg lg:max-w-xl ${rise("delay-300")}`}>
           <span className="lg:hidden">
             Thoughtfully planned 2, 3 &amp; 4 BHK residences in {site.officeAddress.city}.
           </span>
@@ -224,7 +224,7 @@ export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
           ].map((s) => (
             <div key={s.l} className="px-2 first:pl-0 text-center first:text-left last:text-right">
               <dt className="font-serif text-[26px] leading-none text-[#D4AF67]">{s.v}</dt>
-              <dd className="mt-1.5 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/65">
+              <dd className="mt-1.5 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/85">
                 {s.l}
               </dd>
             </div>

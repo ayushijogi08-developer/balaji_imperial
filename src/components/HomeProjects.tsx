@@ -31,7 +31,7 @@ export default function HomeProjects() {
   const flagship = projects.find((p) => p.status === "Ongoing") ?? projects[0];
 
   return (
-    <section id="projects" className="scroll-mt-20 relative bg-[#F3EEE4] py-12 lg:py-20 overflow-hidden">
+    <section id="projects" className="scroll-mt-20 relative bg-[#F3EEE4] py-8 lg:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="max-w-5xl">
@@ -39,11 +39,11 @@ export default function HomeProjects() {
             <span className="w-12 h-px bg-[#B8924A]" />
             Our portfolio
           </div>
-          <h2 className="mt-5 font-serif text-4xl sm:text-4xl lg:text-5xl leading-[1.05] text-[#0A1628]">
+          <h2 className="mt-3 lg:mt-5 font-serif text-[30px] sm:text-4xl lg:text-5xl leading-[1.08] text-[#0A1628]">
             Residences designed for{" "}
             <span className="italic font-light text-[#7A5A22]">the way you live</span>
           </h2>
-          <p className="mt-5 text-base sm:text-lg font-light text-[#0A1628]/70 max-w-2xl">
+          <p className="hidden sm:block mt-5 text-base sm:text-lg font-light text-[#0A1628]/70 max-w-2xl">
             Open any project to see its photos, floor plans, available flats, price and location, all on one page.
           </p>
         </div>
@@ -52,9 +52,9 @@ export default function HomeProjects() {
         {flagship && (
           <Link
             href={`/projects/${flagship.id}`}
-            className="group mt-12 lg:mt-16 grid lg:grid-cols-12 bg-[#0A1628] text-[#F3EEE4] overflow-hidden"
+            className="group mt-5 lg:mt-16 grid lg:grid-cols-12 bg-[#0A1628] text-[#F3EEE4] overflow-hidden"
           >
-            <div className="relative lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:min-h-[400px] overflow-hidden">
+            <div className="relative lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[400px] overflow-hidden">
               <Image
                 src={flagship.images[0]}
                 alt={flagship.name}
@@ -62,30 +62,30 @@ export default function HomeProjects() {
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
               />
-              <span className="absolute top-5 left-5 px-3 py-1.5 bg-[#B8924A] text-[#0A1628] font-mono text-[11px] tracking-[0.18em] uppercase font-bold">
+              <span className="absolute top-3 left-3 lg:top-5 lg:left-5 px-2.5 py-1 lg:px-3 lg:py-1.5 bg-[#B8924A] text-[#0A1628] font-mono text-[11px] tracking-[0.18em] uppercase font-bold">
                 Flagship
               </span>
             </div>
-            <div className="lg:col-span-5 p-7 sm:p-8 lg:p-10 flex flex-col justify-center">
+            <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
               <span className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#D4AF67]">
                 {flagship.status} &middot; {flagship.city}
               </span>
-              <h3 className="mt-4 font-serif text-4xl sm:text-5xl leading-[1.05]">{flagship.name}</h3>
-              <p className="mt-4 italic font-light text-lg text-[#D4AF67]">{flagship.tagline}</p>
-              <p className="mt-5 text-[15px] leading-relaxed font-light text-[#F3EEE4]/75 line-clamp-3">
+              <h3 className="mt-2.5 lg:mt-4 font-serif text-[28px] sm:text-5xl leading-[1.05]">{flagship.name}</h3>
+              <p className="mt-2 lg:mt-4 italic font-light text-base lg:text-lg text-[#D4AF67]">{flagship.tagline}</p>
+              <p className="hidden sm:block mt-5 text-[15px] leading-relaxed font-light text-[#F3EEE4]/75 line-clamp-3">
                 {flagship.shortDescription}
               </p>
-              <div className="mt-8 pt-6 border-t border-[#F3EEE4]/15 grid grid-cols-2 gap-6">
+              <div className="mt-4 lg:mt-8 pt-4 lg:pt-6 border-t border-[#F3EEE4]/15 grid grid-cols-2 gap-4 lg:gap-6">
                 <div>
                   <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/50">Starting from</span>
-                  <span className="block mt-1 font-serif text-3xl text-[#D4AF67]">{flagship.price}</span>
+                  <span className="block mt-1 font-serif text-2xl lg:text-3xl text-[#D4AF67]">{flagship.price}</span>
                 </div>
                 <div>
                   <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/50">Configurations</span>
-                  <span className="block mt-1 text-lg">{flagship.bhkOptions}</span>
+                  <span className="block mt-1 text-base lg:text-lg">{flagship.bhkOptions}</span>
                 </div>
               </div>
-              <span className="mt-8 inline-flex items-center gap-2 self-start border-b border-[#D4AF67] pb-1 text-sm tracking-[0.16em] uppercase group-hover:gap-4 transition-all">
+              <span className="mt-4 lg:mt-8 inline-flex items-center gap-2 self-start border-b border-[#D4AF67] pb-1 text-sm tracking-[0.16em] uppercase group-hover:gap-4 transition-all">
                 View full details <ArrowUpRight className="w-4 h-4 text-[#D4AF67]" />
               </span>
             </div>

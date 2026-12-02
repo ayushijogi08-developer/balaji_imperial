@@ -64,7 +64,7 @@ export default function FooterMonumental() {
   const whatsappUrl = getWhatsAppUrl();
 
   return (
-    <footer className="relative bg-[#EAE2D3] text-[#0A1628] pt-20 pb-8 border-t border-[#0A1628]/10 overflow-hidden">
+    <footer className="relative bg-[#EAE2D3] text-[#0A1628] pt-10 pb-24 lg:pt-20 lg:pb-8 border-t border-[#0A1628]/10 overflow-hidden">
       {/* Top Architectural Scale Ruler */}
       <div className="hidden absolute top-0 left-0 right-0 h-4 border-b border-[#0A1628]/10 items-center justify-between px-4 font-mono text-sm text-[#7A5A22]/70 overflow-hidden select-none">
         <span>{"| 0'0\""}</span>
@@ -78,10 +78,10 @@ export default function FooterMonumental() {
         <span>{"| 160'0\" CAD DATUM"}</span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-0 lg:pt-4">
         {/* Requirement 4: Small visible "Sample content" marker in footer only */}
         {site.showSampleNotice && (
-          <div className="bg-[#B8924A]/10 border border-[#B8924A]/50 p-3.5 sm:p-4 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 font-mono text-sm text-[#0A1628]">
+          <div className="bg-[#B8924A]/10 border border-[#B8924A]/50 p-3 sm:p-4 mb-6 lg:mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 font-mono text-sm text-[#0A1628]">
             <div className="flex items-center space-x-2.5">
               <AlertCircle className="w-4 h-4 text-[#0A1628]/55 shrink-0" />
               <div>
@@ -100,9 +100,9 @@ export default function FooterMonumental() {
         )}
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-[#0A1628]/10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-7 lg:gap-10 pb-6 lg:pb-16 border-b border-[#0A1628]/10">
           {/* Brand & Contact Column (4 cols) */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="col-span-2 lg:col-span-4 space-y-4 lg:space-y-6">
             <div className="flex items-center space-x-3">
               <div className="w-9 h-9 border border-[#B8924A] flex items-center justify-center font-serif text-xl text-[#0A1628]">
                 {site.brandMonogram}
@@ -117,7 +117,7 @@ export default function FooterMonumental() {
               </div>
             </div>
 
-            <p className="text-sm sm:text-sm text-[#0A1628]/80 font-light leading-relaxed max-w-sm">
+            <p className="hidden md:block text-sm text-[#0A1628]/80 font-light leading-relaxed max-w-sm">
               {site.founder.quote}
             </p>
 
@@ -187,16 +187,16 @@ export default function FooterMonumental() {
           </div>
 
           {/* Quick Project Navigation (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-3 lg:space-y-4">
             <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
               OUR PROJECTS
             </span>
             <ul className="text-sm font-sans text-[#0A1628]">
               {projects.map((proj, idx) => (
-                <li key={proj.id} className="border-b border-[#0A1628]/15">
+                <li key={proj.id} className={`border-b border-[#0A1628]/15 ${idx > 3 ? "hidden lg:block" : ""}`}>
                   <Link
                     href={`/projects/${proj.id}`}
-                    className="group flex items-center justify-between gap-3 py-2.5 font-medium hover:text-[#7A5A22] hover:pl-1.5 transition-all"
+                    className="group flex items-center justify-between gap-3 py-2 lg:py-2.5 font-medium hover:text-[#7A5A22] hover:pl-1.5 transition-all"
                   >
                     <span className="flex items-baseline gap-2">
                       <span className="font-mono text-xs text-[#7A5A22]">0{idx + 1}</span>
@@ -220,11 +220,11 @@ export default function FooterMonumental() {
           </div>
 
           {/* Quick Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-2 lg:col-span-2 space-y-2 lg:space-y-4">
             <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
               NAVIGATION
             </span>
-            <ul className="space-y-2 text-sm font-sans text-[#0A1628]/85">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 lg:block lg:space-y-2 text-sm font-sans text-[#0A1628]/85">
               <li>
                 <Link href="/projects" className="hover:text-[#7A5A22] transition-colors">
                   All Projects
@@ -244,7 +244,7 @@ export default function FooterMonumental() {
           </div>
 
           {/* Geodetic Registration & WhatsApp (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="max-lg:hidden lg:col-span-3 space-y-4">
             <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
               CONTACT
             </span>
@@ -273,7 +273,7 @@ export default function FooterMonumental() {
         </div>
 
         {/* MahaRERA Compliance Notice */}
-        <div className="py-6 border-b border-[#0A1628]/10 space-y-2 font-mono text-sm text-[#0A1628]/70 leading-relaxed">
+        <div className="py-4 lg:py-6 border-b border-[#0A1628]/10 space-y-1.5 lg:space-y-2 font-mono text-xs lg:text-sm text-[#0A1628]/70 leading-relaxed">
           <div className="flex items-center space-x-2 text-[#7A5A22]">
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span className="font-semibold uppercase tracking-wider">
@@ -299,8 +299,15 @@ export default function FooterMonumental() {
         <div className="pt-4 border-t border-[#0A1628]/10 flex flex-wrap items-center justify-between gap-4 font-mono text-sm text-[#0A1628]/70 lg:pr-20">
           <div>
             © {new Date().getFullYear()} {site.companyName}. All Rights Reserved.
+            <button
+              onClick={scrollToTop}
+              className="lg:hidden ml-3 inline-flex items-center gap-1 text-[#7A5A22]"
+            >
+              <ArrowUp className="w-3 h-3" />
+              Top
+            </button>
           </div>
-          <div className="flex flex-wrap space-x-4">
+          <div className="flex flex-wrap space-x-4 [&>span:nth-child(n+4)]:hidden sm:[&>span:nth-child(n+4)]:inline">
             <span>Privacy Policy</span>
             <span>•</span>
             <span>Disclaimer</span>
