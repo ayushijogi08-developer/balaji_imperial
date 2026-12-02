@@ -1,0 +1,18 @@
+[
+  {
+    "leadId": "LEAD-537378",
+    "timestamp": "2026-11-17T09:08:57.378Z",
+    "name": "Dr. Rajesh Deshmukh",
+    "phone": "+91 98765 43210",
+    "project": "Imperial Heights",
+    "preferredVisitTime": "Tomorrow Morning (10:00 AM – 01:00 PM)",
+    "email": "rajesh.deshmukh@example.com",
+    "config": "3 BHK Premium Residence",
+    "notes": "Requesting 14th floor river facing deck orientation.",
+    "channel": "all",
+    "source": "verification_test_suite",
+    "brochureUrl": "/brochures/balaji-imperial-corporate-brochure.pdf",
+    "status": "New Inquiry",
+    "googleSheetStatus": "pending"
+  }
+]

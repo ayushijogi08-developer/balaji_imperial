@@ -5,6 +5,8 @@ import Link from "next/link";
 import {
   MessageSquare,
   ArrowUp,
+  ArrowUpRight,
+  ArrowRight,
   ShieldCheck,
   AlertCircle,
   Phone,
@@ -62,9 +64,9 @@ export default function FooterMonumental() {
   const whatsappUrl = getWhatsAppUrl();
 
   return (
-    <footer className="relative bg-[#040810] text-[#F3EEE4] pt-20 pb-8 border-t border-[#1F3A5F]/50 blueprint-grid-dark grain-overlay overflow-hidden">
+    <footer className="relative bg-[#EAE2D3] text-[#0A1628] pt-20 pb-8 border-t border-[#0A1628]/10 overflow-hidden">
       {/* Top Architectural Scale Ruler */}
-      <div className="absolute top-0 left-0 right-0 h-4 border-b border-[#1F3A5F]/40 flex items-center justify-between px-4 font-mono text-[8px] text-[#B8924A]/70 overflow-hidden select-none">
+      <div className="hidden absolute top-0 left-0 right-0 h-4 border-b border-[#0A1628]/10 items-center justify-between px-4 font-mono text-sm text-[#7A5A22]/70 overflow-hidden select-none">
         <span>{"| 0'0\""}</span>
         <span className="hidden sm:inline">{"| 20'0\""}</span>
         <span className="hidden md:inline">{"| 40'0\""}</span>
@@ -79,65 +81,65 @@ export default function FooterMonumental() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-4">
         {/* Requirement 4: Small visible "Sample content" marker in footer only */}
         {site.showSampleNotice && (
-          <div className="bg-[#B8924A]/10 border border-[#B8924A]/50 p-3.5 sm:p-4 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 font-mono text-xs text-[#F3EEE4]">
+          <div className="bg-[#B8924A]/10 border border-[#B8924A]/50 p-3.5 sm:p-4 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 font-mono text-sm text-[#0A1628]">
             <div className="flex items-center space-x-2.5">
-              <AlertCircle className="w-4 h-4 text-[#B8924A] shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#0A1628]/55 shrink-0" />
               <div>
-                <span className="text-[#B8924A] font-bold uppercase tracking-wider mr-2">
+                <span className="text-[#7A5A22] font-bold uppercase tracking-wider mr-2">
                   [ SAMPLE CONTENT NOTICE ]
                 </span>
-                <span className="text-[#F3EEE4]/80 text-[11px]">
+                <span className="text-[#0A1628]/80 text-sm">
                   All specifications, prices, phone numbers, and project imagery are temporary placeholders.
                 </span>
               </div>
             </div>
-            <div className="text-[10px] text-[#B8924A] tracking-wider uppercase bg-[#0A1628] px-2.5 py-1 border border-[#B8924A]/40 shrink-0">
+            <div className="text-xs text-[#7A5A22] uppercase bg-[#F3EEE4] px-2.5 py-1 border border-[#B8924A]/40 max-w-full leading-normal">
               Toggle &ldquo;showSampleNotice&rdquo;: false in /data/site.json
             </div>
           </div>
         )}
 
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-[#1F3A5F]/40">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-[#0A1628]/10">
           {/* Brand & Contact Column (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 border border-[#B8924A] flex items-center justify-center font-serif text-xl text-[#F3EEE4]">
+              <div className="w-9 h-9 border border-[#B8924A] flex items-center justify-center font-serif text-xl text-[#0A1628]">
                 {site.brandMonogram}
               </div>
               <div>
-                <span className="font-serif text-2xl tracking-[0.15em] uppercase text-[#F3EEE4] block font-medium">
+                <span className="font-serif text-2xl tracking-[0.15em] uppercase text-[#0A1628] block font-medium">
                   {site.companyName}
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.25em] text-[#B8924A] uppercase block">
+                <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block">
                   {site.descriptor}
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#F3EEE4]/70 font-light leading-relaxed max-w-sm">
+            <p className="text-sm sm:text-sm text-[#0A1628]/80 font-light leading-relaxed max-w-sm">
               {site.founder.quote}
             </p>
 
             {/* Direct Contact Links */}
-            <div className="space-y-2.5 font-mono text-xs text-[#F3EEE4]/80">
+            <div className="space-y-2.5 font-sans text-sm text-[#0A1628]/80">
               <div className="flex items-start space-x-2.5">
-                <MapPin className="w-3.5 h-3.5 text-[#B8924A] shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-[#0A1628]/55 shrink-0 mt-0.5" />
                 <span>{site.officeAddress.fullAddress}</span>
               </div>
               <div className="flex items-center space-x-2.5">
-                <Clock className="w-3.5 h-3.5 text-[#B8924A] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#0A1628]/55 shrink-0" />
                 <span>{site.officeTimings}</span>
               </div>
               <div className="flex items-center space-x-2.5">
-                <Phone className="w-3.5 h-3.5 text-[#B8924A] shrink-0" />
-                <a href={getPhoneTel()} className="hover:text-[#B8924A] transition-colors">
+                <Phone className="w-3.5 h-3.5 text-[#0A1628]/55 shrink-0" />
+                <a href={getPhoneTel()} className="hover:text-[#7A5A22] transition-colors">
                   {site.phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center space-x-2.5">
-                <Mail className="w-3.5 h-3.5 text-[#B8924A] shrink-0" />
-                <a href={getEmailMailto()} className="hover:text-[#B8924A] transition-colors">
+                <Mail className="w-3.5 h-3.5 text-[#0A1628]/55 shrink-0" />
+                <a href={getEmailMailto()} className="hover:text-[#7A5A22] transition-colors">
                   {site.email}
                 </a>
               </div>
@@ -149,7 +151,7 @@ export default function FooterMonumental() {
                 href={site.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-[#1F3A5F] hover:border-[#B8924A] flex items-center justify-center text-[#F3EEE4]/70 hover:text-[#B8924A] transition-colors"
+                className="w-8 h-8 border border-[#1F3A5F]/30 hover:border-[#B8924A] flex items-center justify-center text-[#0A1628]/80 hover:text-[#7A5A22] transition-colors"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
@@ -158,7 +160,7 @@ export default function FooterMonumental() {
                 href={site.socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-[#1F3A5F] hover:border-[#B8924A] flex items-center justify-center text-[#F3EEE4]/70 hover:text-[#B8924A] transition-colors"
+                className="w-8 h-8 border border-[#1F3A5F]/30 hover:border-[#B8924A] flex items-center justify-center text-[#0A1628]/80 hover:text-[#7A5A22] transition-colors"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
@@ -167,7 +169,7 @@ export default function FooterMonumental() {
                 href={site.socialLinks.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-[#1F3A5F] hover:border-[#B8924A] flex items-center justify-center text-[#F3EEE4]/70 hover:text-[#B8924A] transition-colors"
+                className="w-8 h-8 border border-[#1F3A5F]/30 hover:border-[#B8924A] flex items-center justify-center text-[#0A1628]/80 hover:text-[#7A5A22] transition-colors"
                 aria-label="YouTube"
               >
                 <YoutubeIcon className="w-4 h-4" />
@@ -176,7 +178,7 @@ export default function FooterMonumental() {
                 href={site.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 border border-[#1F3A5F] hover:border-[#B8924A] flex items-center justify-center text-[#F3EEE4]/70 hover:text-[#B8924A] transition-colors"
+                className="w-8 h-8 border border-[#1F3A5F]/30 hover:border-[#B8924A] flex items-center justify-center text-[#0A1628]/80 hover:text-[#7A5A22] transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
@@ -186,48 +188,55 @@ export default function FooterMonumental() {
 
           {/* Quick Project Navigation (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#B8924A] uppercase block font-semibold">
-              INDEX OF RESIDENCES ({projects.length})
+            <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
+              OUR PROJECTS
             </span>
-            <ul className="space-y-2 text-xs font-mono text-[#F3EEE4]/75">
+            <ul className="text-sm font-sans text-[#0A1628]">
               {projects.map((proj, idx) => (
-                <li key={proj.id}>
-                  <Link href={`/projects/${proj.id}`} className="hover:text-[#B8924A] transition-colors block">
-                    0{idx + 1} {"//"} {proj.name} ({proj.city})
+                <li key={proj.id} className="border-b border-[#0A1628]/15">
+                  <Link
+                    href={`/projects/${proj.id}`}
+                    className="group flex items-center justify-between gap-3 py-2.5 font-medium hover:text-[#7A5A22] hover:pl-1.5 transition-all"
+                  >
+                    <span className="flex items-baseline gap-2">
+                      <span className="font-mono text-xs text-[#7A5A22]">0{idx + 1}</span>
+                      <span className="underline decoration-[#B8924A]/60 underline-offset-4 group-hover:decoration-[#B8924A]">
+                        {proj.name}
+                      </span>
+                      <span className="text-xs font-normal text-[#0A1628]/60">{proj.city}</span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 text-[#B8924A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </li>
               ))}
             </ul>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 pt-1 font-mono text-xs tracking-[0.16em] uppercase font-bold text-[#7A5A22] hover:text-[#0A1628] transition-colors"
+            >
+              <span>View all projects</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {/* Quick Links (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#B8924A] uppercase block font-semibold">
+            <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
               NAVIGATION
             </span>
-            <ul className="space-y-2 text-xs font-mono text-[#F3EEE4]/75">
+            <ul className="space-y-2 text-sm font-sans text-[#0A1628]/85">
               <li>
-                <Link href="/projects" className="hover:text-[#B8924A] transition-colors">
+                <Link href="/projects" className="hover:text-[#7A5A22] transition-colors">
                   All Projects
                 </Link>
               </li>
               <li>
-                <Link href="/floor-plans" className="hover:text-[#B8924A] transition-colors">
-                  Interactive CAD Floor Plans
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-[#B8924A] transition-colors">
-                  Architectural Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#B8924A] transition-colors">
+                <Link href="/about" className="hover:text-[#7A5A22] transition-colors">
                   Our Story &amp; Values
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#B8924A] transition-colors">
+                <Link href="/contact" className="hover:text-[#7A5A22] transition-colors">
                   Schedule Site Visit
                 </Link>
               </li>
@@ -236,20 +245,18 @@ export default function FooterMonumental() {
 
           {/* Geodetic Registration & WhatsApp (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#B8924A] uppercase block font-semibold">
-              RERA REGISTRATION &amp; CONCIERGE
+            <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block font-semibold">
+              CONTACT
             </span>
-            <div className="border border-[#1F3A5F]/50 p-3 bg-[#0A1628]/60 font-mono text-[11px] text-[#F3EEE4]/70 space-y-1">
-              <div>{site.officeAddress.city.toUpperCase()}: {site.officeAddress.coordinates}</div>
-              <div>DATUM: WGS84 • ZONE 43N</div>
-              <div className="text-[#B8924A]">MUNICIPAL RERA: {site.reraNumber}</div>
+            <div className="border border-[#0A1628]/10 p-3 bg-[#FAF7F2] font-mono text-sm text-[#0A1628]/80 space-y-1">
+              <div className="text-[#7A5A22]">RERA No: {site.reraNumber}</div>
             </div>
 
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 border border-[#B8924A] bg-[#B8924A]/10 text-[#B8924A] hover:bg-[#B8924A] hover:text-[#0A1628] font-mono text-xs tracking-wider uppercase transition-all w-full justify-center"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 border border-[#B8924A] bg-[#B8924A]/10 text-[#7A5A22] hover:bg-[#B8924A] hover:text-[#0A1628] font-mono text-sm tracking-wider uppercase transition-all w-full justify-center"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp Concierge</span>
@@ -257,59 +264,46 @@ export default function FooterMonumental() {
 
             <button
               onClick={scrollToTop}
-              className="flex items-center space-x-2 text-xs font-mono text-[#B8924A] hover:text-[#D4AF67] pt-2"
+              className="flex items-center space-x-2 text-sm font-mono text-[#7A5A22] hover:text-[#0A1628] pt-2"
             >
               <ArrowUp className="w-3.5 h-3.5" />
-              <span>RETURN TO ELEVATION TOP</span>
+              <span>Back to top</span>
             </button>
           </div>
         </div>
 
         {/* MahaRERA Compliance Notice */}
-        <div className="py-6 border-b border-[#1F3A5F]/40 space-y-2 font-mono text-[10px] text-[#F3EEE4]/50 leading-relaxed">
-          <div className="flex items-center space-x-2 text-[#B8924A]">
+        <div className="py-6 border-b border-[#0A1628]/10 space-y-2 font-mono text-sm text-[#0A1628]/70 leading-relaxed">
+          <div className="flex items-center space-x-2 text-[#7A5A22]">
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span className="font-semibold uppercase tracking-wider">
-              {site.state.toUpperCase()} REAL ESTATE REGULATORY AUTHORITY (MAHARERA) DISCLOSURE
+              MAHARERA REGISTRATION
             </span>
           </div>
           <p>
             All projects developed by {site.companyName} are subject to MahaRERA registration.
-            Master RERA Registration: {site.reraNumber}. Individual project registration numbers:{" "}
-            {projects.map((p) => `${p.name}: ${p.reraNumber}`).join(" | ")}.
+            Master RERA Registration: {site.reraNumber}. Project-wise RERA numbers are on each project page.{" "}
             Official registry and sanctions can be verified at{" "}
             <a
               href="https://maharera.mahaonline.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#B8924A] underline hover:text-[#D4AF67]"
+              className="text-[#7A5A22] underline hover:text-[#0A1628]"
             >
               https://maharera.mahaonline.gov.in
             </a>.
           </p>
         </div>
 
-        {/* Monumental Giant "BALAJI IMPERIAL" Text */}
-        <div className="py-12 sm:py-16 text-center select-none overflow-hidden">
-          <div
-            className="font-serif text-5xl sm:text-7xl md:text-9xl lg:text-[140px] xl:text-[168px] font-normal tracking-[0.08em] uppercase text-transparent whitespace-nowrap leading-none transition-all duration-700 hover:text-[#B8924A]/10"
-            style={{
-              WebkitTextStroke: "1px rgba(184, 146, 74, 0.45)",
-            }}
-          >
-            {site.companyName}
-          </div>
-        </div>
-
         {/* Bottom Legal Bar */}
-        <div className="pt-4 border-t border-[#1F3A5F]/30 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] text-[#F3EEE4]/40">
+        <div className="pt-4 border-t border-[#0A1628]/10 flex flex-wrap items-center justify-between gap-4 font-mono text-sm text-[#0A1628]/70 lg:pr-20">
           <div>
             © {new Date().getFullYear()} {site.companyName}. All Rights Reserved.
           </div>
           <div className="flex flex-wrap space-x-4">
-            <span>Privacy Protocol</span>
+            <span>Privacy Policy</span>
             <span>•</span>
-            <span>Architectural Disclaimers</span>
+            <span>Disclaimer</span>
             <span>•</span>
             <span>RERA: {site.reraNumber}</span>
             <span>•</span>

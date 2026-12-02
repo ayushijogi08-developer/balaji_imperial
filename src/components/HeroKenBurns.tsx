@@ -1,174 +1,236 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import Magnetic from "@/components/Magnetic";
 import { Project } from "@/lib/types";
 import { site } from "@/lib/site";
-import { ArrowUpRight, Compass } from "lucide-react";
+import { ArrowUpRight, Calendar, ShieldCheck } from "lucide-react";
+import { useEnquiry } from "@/components/EnquiryContext";
 
 interface HeroKenBurnsProps {
   project: Project;
-  onOpenModal: (project: Project) => void;
+  onOpenModal?: (project: Project) => void;
 }
 
-export default function HeroKenBurns({ project, onOpenModal }: HeroKenBurnsProps) {
-  const [scrollY, setScrollY] = useState(0);
+/**
+ * Premium hero
+ * - Phones + desktop: one full-bleed photograph, deep navy cinematic grade,
+ *   gold hairline frame, serif headline in ivory/brass, glass stats strip.
+ */
+export default function HeroKenBurns({ project }: HeroKenBurnsProps) {
   const [mounted, setMounted] = useState(false);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const { openEnquiryModal } = useEnquiry();
+  const current = project;
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (bgRef.current) {
+        bgRef.current.style.transform = desktop.matches
+          ? `translate3d(0, ${window.scrollY * 0.16}px, 0)`
+          : "none";
+      }
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
+  const rise = (delay: string) =>
+    `transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${delay} ${
+      mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+    }`;
+
   return (
-    <section className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[#0A1628] flex items-center justify-center">
-      {/* 1. Full-screen Background with Ken Burns Zoom & Parallax */}
+    <section className="relative w-full h-[100svh] min-h-[640px] flex flex-col justify-end bg-[#0A1628] text-[#F3EEE4] overflow-hidden">
+      {/* ───────── Photograph ───────── */}
       <div
-        className="absolute inset-0 w-full h-[120%] -top-[10%] pointer-events-none will-change-transform"
-        style={{
-          transform: `translate3d(0, ${scrollY * 0.28}px, 0)`,
-        }}
+        ref={bgRef}
+        className="absolute inset-0 pointer-events-none will-change-transform lg:h-[110%] lg:-top-[5%]"
       >
         <div className="relative w-full h-full animate-ken-burns">
           <Image
-            src={project.images[0]}
-            alt={project.name}
+            src={current.images[0]}
+            alt={current.name}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center brightness-75 contrast-105"
+            className="object-cover"
+            style={{ objectPosition: "60% 40%" }}
           />
         </div>
       </div>
 
-      {/* 2. Architectural Blueprint Grid & Film Grain Overlays */}
-      <div className="absolute inset-0 bg-[#0A1628]/60 backdrop-blur-[1px] pointer-events-none" />
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-[#0A1628]/40 to-[#0A1628]/80 pointer-events-none" />
+      {/* ───────── Cinematic grade ───────── */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A1628]/70 via-[#0A1628]/5 to-[#0A1628]/95 pointer-events-none lg:bg-gradient-to-r lg:from-[#0A1628]/90 lg:via-[#0A1628]/45 lg:to-[#0A1628]/10" />
+      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#0A1628] via-[#0A1628]/85 to-transparent pointer-events-none lg:h-2/5 lg:from-[#0A1628]/90 lg:via-transparent" />
 
-      {/* 3. Small Blueprint Grid & Dimension Lines (Fade in) */}
-      <div className="absolute inset-6 sm:inset-12 border border-[#1F3A5F]/50 pointer-events-none transition-opacity duration-1000 delay-300">
-        {/* Corner Ticks */}
-        <div className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-[#B8924A]" />
-        <div className="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-[#B8924A]" />
-        <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-[#B8924A]" />
-        <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-[#B8924A]" />
-
-        {/* Top CAD Line with Coordinates */}
-        <div className="absolute top-3 left-4 right-4 flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-[#B8924A] tracking-widest uppercase">
-          <div className="flex items-center space-x-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B8924A] animate-ping" />
-            <span>{site.officeAddress.city} ATELIER // {site.officeAddress.coordinates}</span>
-          </div>
-          <div className="hidden md:flex items-center space-x-4 text-[#F3EEE4]/60">
-            <span>ELEV: {project.elevation}</span>
-            <span>RERA: {site.reraNumber}</span>
-          </div>
-        </div>
-
-        {/* Horizontal Dimension Arrow over image */}
-        <div className="absolute bottom-16 sm:bottom-20 left-4 right-4 hidden sm:flex items-center justify-between text-[#B8924A] font-mono text-[10px] tracking-widest">
-          <div className="h-[1px] flex-1 bg-[#1F3A5F]/60" />
-          <span className="px-3 bg-[#0A1628]/80 py-0.5 border border-[#1F3A5F]/60">
-            &lt;--- 48&apos;-6&quot; MONOLITHIC AXIS // 11&apos;-6&quot; CLEAR VOLUME ---&gt;
-          </span>
-          <div className="h-[1px] flex-1 bg-[#1F3A5F]/60" />
-        </div>
+      {/* Gold hairline frame */}
+      <div className="absolute inset-3 sm:inset-4 lg:inset-6 border border-[#D4AF67]/30 pointer-events-none z-[5]">
+        <span className="absolute -top-px -left-px w-6 h-6 lg:w-8 lg:h-8 border-t-2 border-l-2 border-[#D4AF67]" />
+        <span className="absolute -top-px -right-px w-6 h-6 lg:w-8 lg:h-8 border-t-2 border-r-2 border-[#D4AF67]" />
+        <span className="absolute -bottom-px -left-px w-6 h-6 lg:w-8 lg:h-8 border-b-2 border-l-2 border-[#D4AF67]" />
+        <span className="absolute -bottom-px -right-px w-6 h-6 lg:w-8 lg:h-8 border-b-2 border-r-2 border-[#D4AF67]" />
       </div>
 
-      {/* 4. Hero Content & Line-by-Line Mask Reveal */}
-      <div
-        className="relative z-10 max-w-5xl mx-auto px-6 text-center space-y-6 pt-12"
-        style={{
-          transform: `translate3d(0, ${scrollY * 0.12}px, 0)`,
-        }}
+      {/* Phone: glass "now launching" chip */}
+      <Link
+        href={`/projects/${current.id}`}
+        aria-label={`View ${current.name}`}
+        className={`lg:hidden absolute z-10 left-6 right-6 top-[8.25rem] flex items-center justify-between gap-3 bg-[#0A1628]/45 backdrop-blur-md border border-[#D4AF67]/40 px-4 py-3 ${rise("delay-[600ms]")}`}
       >
-        {/* Monogram / Category Badge */}
-        <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#0A1628]/90 border border-[#B8924A]/50">
-          <Compass className="w-3.5 h-3.5 text-[#B8924A]" />
-          <span className="font-mono text-[10px] tracking-[0.25em] text-[#B8924A] uppercase">
-            {site.companyName} • {site.descriptor}
+        <span className="min-w-0">
+          <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] uppercase text-[#D4AF67]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF67] animate-pulse" />
+            Now launching
+          </span>
+          <span className="block truncate mt-1 font-serif text-[22px] leading-tight">
+            {current.name}
+          </span>
+          <span className="block truncate text-xs text-[#F3EEE4]/75">
+            {current.price}
+          </span>
+        </span>
+        <span className="shrink-0 w-9 h-9 rounded-full border border-[#D4AF67]/60 flex items-center justify-center">
+          <ArrowUpRight className="w-4 h-4 text-[#D4AF67]" />
+        </span>
+      </Link>
+
+      {/* Desktop: flagship card */}
+      <Link
+        href={`/projects/${current.id}`}
+        className={`hidden lg:block absolute right-16 bottom-16 z-10 w-[340px] group bg-[#0A1628]/55 backdrop-blur-xl border border-[#D4AF67]/40 p-6 transition-all duration-[900ms] delay-[700ms] hover:border-[#D4AF67] ${
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        }`}
+        aria-label={`View ${current.name}`}
+      >
+        <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase text-[#D4AF67]">
+          <span className="w-6 h-px bg-[#D4AF67]" />
+          Now launching
+        </span>
+        <span className="block mt-3 font-serif text-3xl leading-tight">{current.name}</span>
+        <span className="block mt-1 text-sm text-[#F3EEE4]/70">{current.location}</span>
+        <span className="mt-5 pt-4 border-t border-[#F3EEE4]/15 flex items-end justify-between">
+          <span>
+            <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/55">Starting from</span>
+            <span className="block font-serif text-2xl text-[#D4AF67]">{current.price}</span>
+          </span>
+          <span className="flex items-center gap-1.5 text-xs tracking-[0.14em] uppercase group-hover:text-[#D4AF67] transition-colors">
+            Explore <ArrowUpRight className="w-4 h-4" />
+          </span>
+        </span>
+      </Link>
+
+      <a
+        href="#projects"
+        aria-label="Scroll to projects"
+        className="hidden lg:flex absolute left-1/2 -translate-x-1/2 bottom-9 z-10 flex-col items-center gap-2 font-mono text-[10px] tracking-[0.3em] uppercase text-[#F3EEE4]/70 hover:text-[#D4AF67] transition-colors"
+      >
+        Scroll
+        <span className="block w-px h-10 bg-gradient-to-b from-[#D4AF67] to-transparent animate-pulse" />
+      </a>
+
+      {/* ───────── Content ───────── */}
+      <div className="relative z-10 w-full px-7 pb-9 space-y-5 sm:px-12 lg:max-w-[1500px] lg:mx-auto lg:px-20 lg:pb-24 lg:space-y-6">
+        {/* Eyebrow */}
+        <div
+          className={`flex items-center gap-3 font-mono text-[10.5px] sm:text-xs tracking-[0.24em] uppercase text-[#D4AF67] ${rise("")}`}
+        >
+          <span className="w-8 lg:w-14 h-px bg-[#D4AF67]" />
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            MahaRERA &middot; {site.officeAddress.city}
           </span>
         </div>
 
-        {/* Huge Serif Headline: Line-by-Line Mask Reveal */}
-        <div className="space-y-1 sm:space-y-2">
-          {/* Line 1 */}
-          <div className="overflow-hidden">
-            <h1
-              className={`font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[84px] text-[#F3EEE4] font-normal leading-[1.08] tracking-tight transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                mounted ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
+        {/* Headline */}
+        <h1 className="font-serif font-normal tracking-[-0.02em] leading-[1.02] text-[clamp(40px,12vw,60px)] sm:text-7xl lg:text-[clamp(56px,10vh,112px)]">
+          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+            <span
+              className={`block transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mounted ? "translate-y-0" : "translate-y-full"
               }`}
             >
-              We don&apos;t build flats.
-            </h1>
-          </div>
-
-          {/* Line 2 */}
-          <div className="overflow-hidden">
-            <h2
-              className={`font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[84px] text-[#B8924A] italic font-light leading-[1.08] tracking-tight transition-transform duration-1000 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                mounted ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
+              We don&apos;t
+              <br className="lg:hidden" /> build flats.
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+            <span
+              className={`block italic font-light text-[#D4AF67] transition-transform duration-[900ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mounted ? "translate-y-0" : "translate-y-full"
               }`}
             >
               We build legacies.
-            </h2>
-          </div>
+            </span>
+          </span>
+        </h1>
+
+        {/* Supporting line */}
+        <p className={`text-[15px] leading-relaxed font-light text-[#F3EEE4]/80 max-w-md sm:text-base lg:text-lg lg:max-w-xl ${rise("delay-300")}`}>
+          <span className="lg:hidden">
+            Thoughtfully planned 2, 3 &amp; 4 BHK residences in {site.officeAddress.city}.
+          </span>
+          <span className="hidden lg:inline">
+            Well-planned 2, 3 &amp; 4 BHK flats in {site.officeAddress.city}, {site.state}. MahaRERA
+            registered, with possession on the date we promise.
+          </span>
+        </p>
+
+        {/* Actions */}
+        <div className={`grid grid-cols-1 gap-3 pt-1 lg:flex lg:flex-wrap lg:items-center lg:gap-4 lg:pt-4 lg:max-w-2xl ${rise("delay-[450ms]")}`}>
+          <Magnetic className="w-full lg:w-auto">
+            <Link
+              href="#projects"
+              className="group flex w-full items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-[#B8924A] to-[#D4AF67] text-[#0A1628] text-[13px] tracking-[0.14em] uppercase font-bold shadow-[0_10px_30px_-8px_rgba(212,175,103,0.55)] lg:w-auto"
+              data-cursor="DISCOVER"
+            >
+              <span>Explore residences</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Magnetic>
+
+          <Magnetic className="w-full lg:w-auto">
+            <button
+              type="button"
+              onClick={() => openEnquiryModal({ project: current.name, mode: "visit" })}
+              className="group flex w-full items-center justify-center gap-2 px-6 py-4 bg-[#F3EEE4]/5 backdrop-blur-sm text-[#F3EEE4] border border-[#D4AF67]/60 text-[13px] tracking-[0.14em] uppercase font-semibold hover:bg-[#D4AF67] hover:text-[#0A1628] transition-colors lg:w-auto"
+              data-cursor="VISIT"
+            >
+              <Calendar className="w-4 h-4 text-[#D4AF67] group-hover:text-current" />
+              <span>Book a private visit</span>
+            </button>
+          </Magnetic>
         </div>
 
-        {/* Narrative Subtitle */}
-        <div className="overflow-hidden max-w-2xl mx-auto">
-          <p
-            className={`text-sm sm:text-base md:text-lg text-[#F3EEE4]/80 font-light leading-relaxed transition-all duration-1000 delay-300 ease-out ${
-              mounted ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-            }`}
-          >
-            Monumental residential sanctuaries sculpted in stone, proportion, and light across {site.state}.
-            Featuring {site.counters.deliveredLandmarks} delivered landmarks and {site.counters.sqFtConstructed} constructed with zero plan deviation.
-          </p>
-        </div>
-
-        {/* CTA Buttons */}
-        <div
-          className={`flex flex-wrap items-center justify-center gap-4 pt-4 transition-all duration-1000 delay-450 ${
-            mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
-        >
-          <a
-            href="#projects"
-            className="group inline-flex items-center space-x-3 px-7 py-3.5 bg-[#B8924A] text-[#0A1628] font-mono text-xs tracking-[0.18em] uppercase font-bold hover:bg-[#D4AF67] transition-all shadow-[0_0_25px_rgba(184,146,74,0.3)]"
-            data-cursor="DISCOVER"
-          >
-            <span>Explore Residences</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => onOpenModal(project)}
-            className="inline-flex items-center space-x-2 px-6 py-3.5 border border-[#1F3A5F] hover:border-[#B8924A] text-[#F3EEE4] hover:text-[#B8924A] font-mono text-xs tracking-[0.18em] uppercase transition-all bg-[#0A1628]/80 backdrop-blur-sm"
-            data-cursor="INSPECT"
-          >
-            <span>Inspect Blueprint</span>
-          </button>
-        </div>
+        {/* Phone: glass credentials strip */}
+        <dl className={`lg:hidden grid grid-cols-3 divide-x divide-[#D4AF67]/25 border-t border-[#D4AF67]/30 pt-5 ${rise("delay-[600ms]")}`}>
+          {[
+            { v: site.counters.yearsExperience, l: "Years" },
+            { v: site.counters.happyFamilies, l: "Families" },
+            { v: site.counters.onTimeCompliance, l: "On-time" },
+          ].map((s) => (
+            <div key={s.l} className="px-2 first:pl-0 text-center first:text-left last:text-right">
+              <dt className="font-serif text-[26px] leading-none text-[#D4AF67]">{s.v}</dt>
+              <dd className="mt-1.5 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/65">
+                {s.l}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      {/* 5. Animated "Scroll" Indicator with Pulsing Line */}
-      <a
-        href="#numbers"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center space-y-2 text-[#B8924A] opacity-80 hover:opacity-100 transition-opacity"
-        aria-label="Scroll to content"
-      >
-        <span className="font-mono text-[9px] tracking-[0.3em] uppercase">SCROLL</span>
-        <div className="w-[1px] h-9 bg-[#1F3A5F] relative overflow-hidden">
-          <div className="w-full h-3 bg-[#B8924A] animate-scroll-drop" />
-        </div>
-      </a>
     </section>
   );
 }

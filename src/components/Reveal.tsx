@@ -19,7 +19,7 @@ export default function Reveal({
   className = "",
   as: Component = "div",
   direction = "up",
-  threshold = 0.15,
+  threshold = 0,
 }: RevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -27,6 +27,10 @@ export default function Reveal({
   useEffect(() => {
     const node = containerRef.current;
     if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -37,7 +41,7 @@ export default function Reveal({
       },
       {
         threshold,
-        rootMargin: "0px 0px -40px 0px",
+        rootMargin: "0px 0px 15% 0px",
       }
     );
 
@@ -67,7 +71,7 @@ export default function Reveal({
   return (
     <div
       ref={containerRef}
-      className="overflow-hidden block"
+      className="overflow-hidden block pb-[0.16em] -mb-[0.16em]"
       style={{
         display: Component === "span" ? "inline-block" : "block",
       }}
@@ -78,7 +82,7 @@ export default function Reveal({
           transform: getTransform(),
           transitionProperty: "transform, opacity",
           transitionDuration: `${duration}s`,
-          transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
           transitionDelay: `${delay}s`,
           opacity: isVisible ? 1 : 0.01,
           willChange: "transform, opacity",

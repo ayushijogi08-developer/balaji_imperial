@@ -27,33 +27,39 @@ export default function CustomCursor() {
     let trailY = -100;
     let rafId: number;
 
+    const updateTarget = (target: HTMLElement | null) => {
+      if (!target) {
+        setIsHovered(false);
+        setCursorText("");
+        return;
+      }
+      const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
+      if (cursorTarget) {
+        setCursorText(cursorTarget.getAttribute("data-cursor") || "VIEW");
+        setIsHovered(true);
+        return;
+      }
+      const interactive = target.closest("button, a, input, select, [role='button']");
+      setIsHovered(!!interactive);
+      setCursorText("");
+    };
+
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       setPosition({ x: mouseX, y: mouseY });
       if (!isVisible) setIsVisible(true);
+      updateTarget(e.target as HTMLElement | null);
+    };
 
-      // Check hovered elements
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-
-      const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
-      if (cursorTarget) {
-        const text = cursorTarget.getAttribute("data-cursor") || "VIEW";
-        setCursorText(text);
-        setIsHovered(true);
-        return;
-      }
-
-      // Check standard interactive elements
-      const interactive = target.closest("button, a, input, select, [role='button']");
-      if (interactive) {
-        setIsHovered(true);
-        setCursorText("");
-      } else {
-        setIsHovered(false);
-        setCursorText("");
-      }
+    // The page scrolls under a still mouse, so re-check what is under the pointer
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (scrollRaf || mouseX < 0) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        updateTarget(document.elementFromPoint(mouseX, mouseY) as HTMLElement | null);
+      });
     };
 
     const onMouseLeave = () => {
@@ -69,11 +75,13 @@ export default function CustomCursor() {
     };
 
     window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     rafId = requestAnimationFrame(animateTrail);
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseleave", onMouseLeave);
       cancelAnimationFrame(rafId);
       document.body.classList.remove("custom-cursor-active");
@@ -103,7 +111,7 @@ export default function CustomCursor() {
 
       {/* Fluid Trailing Aura & View Badge */}
       <div
-        className="pointer-events-none fixed z-[9998] top-0 left-0 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out"
+        className="pointer-events-none fixed z-[9998] top-0 left-0 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
         style={{
           transform: `translate3d(${trailingPos.x}px, ${trailingPos.y}px, 0)`,
           opacity: isVisible ? 1 : 0,
@@ -112,14 +120,14 @@ export default function CustomCursor() {
         <div
           className={`flex items-center justify-center rounded-full transition-all duration-300 ${
             hasText
-              ? "w-20 h-20 bg-[#0A1628]/90 border border-[#B8924A] backdrop-blur-sm shadow-[0_0_24px_rgba(184,146,74,0.3)] scale-100"
+              ? "w-20 h-20 bg-[#F3EEE4]/90 border border-[#B8924A] backdrop-blur-sm shadow-[0_0_24px_rgba(184,146,74,0.3)] scale-100"
               : isHovered
               ? "w-12 h-12 border border-[#B8924A]/70 bg-[#B8924A]/10 scale-100"
               : "w-8 h-8 border border-[#B8924A]/30 scale-75 opacity-60"
           }`}
         >
           {hasText && (
-            <span className="font-mono text-[10px] tracking-[0.2em] font-semibold text-[#B8924A] uppercase select-none">
+            <span className="font-mono text-[13px] tracking-[0.2em] font-semibold text-[#7A5A22] uppercase select-none">
               {cursorText}
             </span>
           )}

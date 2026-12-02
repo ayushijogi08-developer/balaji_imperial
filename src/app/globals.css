@@ -20,11 +20,14 @@
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono-cad), "JetBrains Mono", monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
 }
 
 :root {
-  --bg-current: #0A1628;
-  --text-current: #F3EEE4;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-current: #F3EEE4;
+  --text-current: #0A1628;
   --brass: #B8924A;
   --blueprint: #1F3A5F;
 }
@@ -35,16 +38,16 @@
 
 html {
   scroll-behavior: auto; /* Handled smoothly by Lenis */
-  background-color: #0A1628;
-  color: #F3EEE4;
+  background-color: #F3EEE4;
+  color: #0A1628;
 }
 
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-manrope), sans-serif;
-  background-color: #0A1628;
-  color: #F3EEE4;
+  background-color: #F3EEE4;
+  color: #0A1628;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -55,7 +58,7 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A1628;
+  background: #F3EEE4;
 }
 ::-webkit-scrollbar-thumb {
   background: #1F3A5F;
@@ -72,7 +75,7 @@ body {
 }
 
 /* Subtle Blueprint Grid Pattern - Dark */
-.blueprint-grid-dark {
+.blueprint-grid-ivory {
   background-image: 
     linear-gradient(to right, rgba(31, 58, 95, 0.18) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(31, 58, 95, 0.18) 1px, transparent 1px);
@@ -155,13 +158,13 @@ body {
 /* Ken Burns Slow Zoom Animation */
 @keyframes kenBurns {
   0% {
-    transform: scale(1.03) translate3d(0, 0, 0);
+    transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.12) translate3d(-1%, -1%, 0);
+    transform: scale(1.04) translate3d(-0.5%, -0.5%, 0);
   }
   100% {
-    transform: scale(1.03) translate3d(0, 0, 0);
+    transform: scale(1) translate3d(0, 0, 0);
   }
 }
 
@@ -220,5 +223,15 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
+}
+
+/* Light theme photo overlays */
+.on-photo [class*="text-[#0A1628]"]:not([class*="bg-[#B8924A]"]) { color: #F3EEE4; }
+.on-photo [class*="text-[#7A5A22]"] { color: #B8924A; }
+
+@media (max-width: 1023px) {
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:active { transform: scale(0.98); transition: transform 120ms var(--ease-lux); }
 }

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import { Project, FloorPlanItem } from "@/lib/types";
-import { site, getWhatsAppUrl } from "@/lib/site";
+import { site, getWhatsAppUrl, getPhoneTel } from "@/lib/site";
 import {
   ZoomIn,
   ZoomOut,
@@ -18,8 +18,11 @@ import {
   ChevronRight,
   X,
   Sparkles,
+  Calendar,
+  Phone,
 } from "lucide-react";
 import FooterMonumental from "@/components/FooterMonumental";
+import { useEnquiry } from "@/components/EnquiryContext";
 
 interface FloorPlanViewerProps {
   projects: Project[];
@@ -42,11 +45,17 @@ interface RoomDefinition {
   };
 }
 
+const calcArea = (dim: string): number | null => {
+  const m = dim.match(/(\d+)'-(\d+)"\s*x\s*(\d+)'-(\d+)"/i);
+  if (!m) return null;
+  return Math.round((+m[1] + +m[2] / 12) * (+m[3] + +m[4] / 12));
+};
+
 export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
   // 1. Selection State
   const [selectedProjectId, setSelectedProjectId] = useState<string>(projects[0]?.id || "");
   const [selectedPlanIndex, setSelectedPlanIndex] = useState<number>(0);
-  const [viewMode, setViewMode] = useState<"blueprint" | "furnished">("blueprint");
+  const [viewMode, setViewMode] = useState<"cad" | "blueprint" | "furnished">("cad");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileRoomSheetOpen, setMobileRoomSheetOpen] = useState(false);
 
@@ -84,14 +93,14 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
   const rooms: RoomDefinition[] = useMemo(() => [
     {
       id: "living-salon",
-      name: "Grand Living & Dining Salon",
+      name: "Living Hall",
       dimensions: currentPlan.cadLayout.livingSalon || "26'-0\" x 17'-6\"",
       areaSqFt: "455 sq.ft",
       ceilingHeight: currentProject.specs.ceilingHeight || "11'-0\" Clear Volume",
-      flooring: "Large Format Italian Finish Vitrified Slabs",
+      flooring: currentProject.specs.flooring,
       description:
-        "Volumetric social heart of the residence with 11ft ceiling clearance and expansive floor-to-ceiling acoustic glazing overlooking green corridors.",
-      photoUrl: currentProject.interior[0] || currentProject.images[2] || "/images/projects/imperial-heights/interior-living.jpg",
+        "Volumetric social heart of the residence with a spacious living and dining layout and sliding windows for natural light.",
+      photoUrl: currentProject.interior[0] || "/images/projects/imperial-heights/interior-living.jpg",
       bounds: { x: 50, y: 60, width: 380, height: 260 },
     },
     {
@@ -103,19 +112,19 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
       flooring: "Acoustic Hardwood Texture Vitrified Tiles",
       description:
         "North-east oriented private master retreat with direct sky balcony access, dedicated walk-in wardrobe enclave, and ensuite spa bath.",
-      photoUrl: currentProject.images[0] || "/images/projects/imperial-heights/hero.jpg",
+      photoUrl: currentProject.interior[1] || currentProject.interior[0] || "/images/projects/imperial-heights/interior-bedroom.jpg",
       bounds: { x: 450, y: 60, width: 300, height: 220 },
     },
     {
       id: "chef-kitchen",
-      name: "Chef Culinary Atelier & Prep",
+      name: "Kitchen",
       dimensions: currentPlan.cadLayout.kitchenPrep || "14'-0\" x 10'-6\"",
       areaSqFt: "147 sq.ft",
       ceilingHeight: "10'-6\" Clear Volume",
       flooring: "Slip-Resistant Travertine Finish Tiles",
       description:
         "Precision ergonomic kitchen layout with central island provision, dual sink bay, piped natural gas connection, and separate utility laundry deck.",
-      photoUrl: currentProject.images[1] || "/images/projects/imperial-heights/exterior-1.jpg",
+      photoUrl: currentProject.interior[3] || currentProject.interior[2] || "/images/projects/imperial-heights/interior-kitchen.jpg",
       bounds: { x: 50, y: 340, width: 220, height: 180 },
     },
     {
@@ -127,7 +136,7 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
       flooring: "Natural Teak Anti-Skid Decking",
       description:
         "Deep cantilevered architectural terrace engineered for Maharashtra cross-winds. Effectively reduces solar thermal ingress into the living room by 4°C.",
-      photoUrl: currentProject.images[2] || "/images/projects/imperial-heights/interior-living.jpg",
+      photoUrl: currentProject.interior[2] || currentProject.interior[0] || "/images/projects/imperial-heights/interior-dining.jpg",
       bounds: { x: 50, y: 15, width: 700, height: 35 },
     },
     {
@@ -139,7 +148,7 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
       flooring: "Italian Finish Vitrified Slabs",
       description:
         "Generous second bedroom suite featuring acoustic double glazing (STC 48 rating), integrated study nook, and garden views.",
-      photoUrl: currentProject.interior[0] || "/images/projects/imperial-heights/interior-living.jpg",
+      photoUrl: currentProject.interior[1] || currentProject.interior[0] || "/images/projects/imperial-heights/interior-bedroom.jpg",
       bounds: { x: 450, y: 300, width: 300, height: 220 },
     },
     {
@@ -151,19 +160,27 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
       flooring: "Monolithic Black Basalt Inlay",
       description:
         "Secured arrival vestibule with biometric smart door lock, video security intercom, and decorative recessed art niche.",
-      photoUrl: currentProject.images[0] || "/images/projects/imperial-heights/hero.jpg",
+      photoUrl: currentProject.interior[0] || "/images/projects/imperial-heights/interior-living.jpg",
       bounds: { x: 290, y: 340, width: 140, height: 180 },
     },
-  ], [currentProject, currentPlan]);
+  ].map((r) => {
+    const a = calcArea(r.dimensions);
+    return a ? { ...r, areaSqFt: `${a} sq.ft` } : r;
+  }), [currentProject, currentPlan]);
 
   // Set default active room on load
   useEffect(() => {
     setActiveRoom(rooms[0]);
   }, [rooms]);
 
+  useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [selectedProjectId, selectedPlanIndex]);
+
   // Zoom handlers
-  const handleZoomIn = () => setZoom((z) => Math.min(Number((z + 0.25).toFixed(2)), 3.0));
-  const handleZoomOut = () => setZoom((z) => Math.max(Number((z - 0.25).toFixed(2)), 0.6));
+  const handleZoomIn = () => setZoom((z) => Math.min(Number((z + 0.5).toFixed(2)), 3.0));
+  const handleZoomOut = () => setZoom((z) => Math.max(Number((z - 0.5).toFixed(2)), 0.6));
   const handleResetZoom = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
@@ -186,13 +203,6 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
   const handleMouseUp = () => setIsDragging(false);
 
-  // Wheel zoom
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.1 : -0.1;
-    setZoom((z) => Math.max(0.6, Math.min(3.0, Number((z + delta).toFixed(2)))));
-  };
-
   // Mobile Touch pan & pinch-to-zoom
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 1) {
@@ -211,7 +221,7 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length === 1 && isDragging) {
+    if (e.touches.length === 1 && isDragging && zoom > 1) {
       setPan({
         x: e.touches[0].clientX - dragStart.current.x,
         y: e.touches[0].clientY - dragStart.current.y,
@@ -232,51 +242,60 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
     touchStartDist.current = null;
   };
 
+  const { openEnquiryModal } = useEnquiry();
+  const phoneTel = getPhoneTel();
+
   // WhatsApp Booking Link with pre-filled room details
   const whatsappBookingMessage = `Hello ${site.companyName}, I am reviewing the CAD Floor Plan for ${currentProject.name} (${currentPlan.type}). I would like to schedule a private walkthrough and inspect the ${activeRoom?.name || "residence"} in person.`;
   const whatsappBookingUrl = getWhatsAppUrl(whatsappBookingMessage);
 
   const handleDownloadPdf = () => {
-    window.print();
+    const link = document.createElement("a");
+    link.href = `/brochures/${currentProject.id}-brochure.pdf`;
+    link.download = `${currentProject.name.replace(/[^a-zA-Z0-9]/g, "-")}-CAD-Brochure.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => {
+      openEnquiryModal({ project: currentProject.name, mode: "brochure" });
+    }, 400);
   };
 
   return (
-    <div className="min-h-screen bg-[#070E1A] text-[#F3EEE4] selection:bg-[#B8924A] selection:text-[#0A1628] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#070E1A] text-[#0A1628] selection:bg-[#B8924A] selection:text-[#0A1628] flex flex-col justify-between">
       {/* 1. Header Navigation Bar */}
-      <div className="pt-24 sm:pt-28 pb-4 px-4 sm:px-8 border-b border-[#1F3A5F]/50 bg-[#0A1628] blueprint-grid-dark">
+      <div className="pt-36 lg:pt-24 pb-3 px-4 sm:px-8 border-b border-[#1F3A5F]/25 bg-[#F3EEE4] blueprint-grid-ivory">
         <div className="max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center space-x-2 font-mono text-[10px] text-[#B8924A] uppercase tracking-widest">
+            <div className="flex items-center space-x-2 font-mono text-[13px] text-[#7A5A22] uppercase tracking-widest">
               <Compass className="w-3.5 h-3.5" />
-              <span>THE ARCHITECTURAL CAD STUDIO</span>
-              <span>{"//"}</span>
-              <span className="text-[#F3EEE4]/60">MUNICIPAL SCALE 1:100</span>
+              <span>FLOOR PLANS</span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-4xl text-[#F3EEE4] font-normal tracking-tight">
-              Interactive CAD Floor Plans
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#0A1628] font-normal tracking-tight">
+              Floor Plans
             </h1>
           </div>
 
           {/* Quick Stats Banner */}
           <div className="hidden lg:flex items-center space-x-6 font-mono text-xs">
-            <div className="p-2.5 bg-[#060D18] border border-[#1F3A5F] flex items-center space-x-3">
-              <span className="text-[#F3EEE4]/50">CARPET:</span>
-              <span className="text-[#B8924A] font-bold">{currentPlan.carpetArea}</span>
+            <div className="p-2.5 bg-[#FBF8F2] border border-[#1F3A5F]/30 flex items-center space-x-3">
+              <span className="text-[#0A1628]/50">CARPET:</span>
+              <span className="text-[#7A5A22] font-bold">{currentPlan.carpetArea}</span>
             </div>
-            <div className="p-2.5 bg-[#060D18] border border-[#1F3A5F] flex items-center space-x-3">
-              <span className="text-[#F3EEE4]/50">SUPER BUILT-UP:</span>
-              <span className="text-[#F3EEE4] font-bold">{currentPlan.superBuiltUp}</span>
+            <div className="p-2.5 bg-[#FBF8F2] border border-[#1F3A5F]/30 flex items-center space-x-3">
+              <span className="text-[#0A1628]/50">SUPER BUILT-UP:</span>
+              <span className="text-[#0A1628] font-bold">{currentPlan.superBuiltUp}</span>
             </div>
-            <div className="p-2.5 bg-[#060D18] border border-[#1F3A5F] flex items-center space-x-3">
-              <span className="text-[#F3EEE4]/50">AXIS:</span>
-              <span className="text-[#F3EEE4] font-bold">{currentPlan.dimensionString}</span>
+            <div className="p-2.5 bg-[#FBF8F2] border border-[#1F3A5F]/30 flex items-center space-x-3">
+              <span className="text-[#0A1628]/50">SIZE:</span>
+              <span className="text-[#0A1628] font-bold">{currentPlan.dimensionString}</span>
             </div>
           </div>
 
           {/* Mobile Selector Pill Toggle */}
           <button
             onClick={() => setMobileDrawerOpen(true)}
-            className="lg:hidden px-3.5 py-2 border border-[#B8924A] bg-[#B8924A]/10 text-[#B8924A] font-mono text-xs uppercase flex items-center space-x-2"
+            className="lg:hidden px-3.5 py-2 border border-[#B8924A] bg-[#B8924A]/10 text-[#7A5A22] font-mono text-xs uppercase flex items-center space-x-2"
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>Select Residence: {currentProject.name.split(" ")[0]}</span>
@@ -285,15 +304,15 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
       </div>
 
       {/* 2. Main Studio Workspace: Left Selector + Center Canvas + Right Inspect Panel */}
-      <div className="flex-1 max-w-[1720px] w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="flex-1 max-w-[1720px] w-full mx-auto p-4 sm:p-5 lg:px-8 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch lg:h-[calc(100svh-170px)] lg:min-h-[480px]">
         {/* LEFT COLUMN: List of Projects and Flat Types (3 Cols) */}
-        <div className="hidden lg:flex lg:col-span-3 flex-col space-y-4 max-h-[820px] overflow-y-auto no-scrollbar">
-          <div className="p-4 bg-[#0A1628] border border-[#1F3A5F]/60 font-mono text-xs space-y-3">
-            <span className="text-[#B8924A] font-bold uppercase tracking-wider block">
-              PORTFOLIO INDEX ({projects.length} DEVELOPMENTS)
+        <div className="hidden lg:flex lg:col-span-3 flex-col space-y-4 max-h-full overflow-y-auto no-scrollbar">
+          <div className="p-4 bg-[#F3EEE4] border border-[#1F3A5F]/25 font-mono text-xs space-y-3">
+            <span className="text-[#7A5A22] font-bold uppercase tracking-wider block">
+              SELECT A PROJECT
             </span>
-            <p className="text-[11px] text-[#F3EEE4]/70 leading-relaxed">
-              Select any residence to inspect its municipal blueprint and explore room volumes.
+            <p className="text-[13px] text-[#0A1628]/70 leading-relaxed">
+              Pick a project, then tap any room to see its size and photo.
             </p>
           </div>
 
@@ -305,11 +324,10 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
               return (
                 <div
                   key={project.id}
-                  className={`border transition-all duration-300 ${
-                    isSelected
-                      ? "border-[#B8924A] bg-[#0E1E36]"
-                      : "border-[#1F3A5F]/50 bg-[#0A1628]/80 hover:border-[#B8924A]/60"
-                  }`}
+                  className={`border transition-all duration-300 ${isSelected
+                    ? "border-[#B8924A] bg-[#FBF8F2]"
+                    : "border-[#1F3A5F]/25 bg-[#F3EEE4]/80 hover:border-[#B8924A]/60"
+                    }`}
                 >
                   {/* Project Header Button */}
                   <button
@@ -320,28 +338,28 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                     className="w-full p-4 flex items-center justify-between text-left font-mono"
                   >
                     <div>
-                      <div className="flex items-center space-x-2 text-[10px] text-[#B8924A] uppercase tracking-widest">
+                      <div className="flex items-center space-x-2 text-[13px] text-[#7A5A22] uppercase tracking-widest">
                         <span>{project.city}</span>
                         <span>•</span>
                         <span>{project.status}</span>
                       </div>
-                      <div className="font-serif text-lg text-[#F3EEE4] font-medium mt-0.5">
+                      <div className="font-serif text-lg text-[#0A1628] font-medium mt-0.5">
                         {project.name}
                       </div>
-                      <div className="text-[11px] text-[#F3EEE4]/60 mt-0.5">
+                      <div className="text-[13px] text-[#0A1628]/60 mt-0.5">
                         {project.bhkOptions}
                       </div>
                     </div>
 
-                    <div className="w-6 h-6 border border-[#1F3A5F] flex items-center justify-center text-[#B8924A] shrink-0">
+                    <div className="w-6 h-6 border border-[#1F3A5F]/30 flex items-center justify-center text-[#7A5A22] shrink-0">
                       {isSelected ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                     </div>
                   </button>
 
                   {/* Sub-list of Floor Plans */}
                   {isSelected && (
-                    <div className="px-4 pb-4 pt-1 space-y-2 border-t border-[#1F3A5F]/40 bg-[#060D18]/60">
-                      <span className="font-mono text-[9px] text-[#B8924A] uppercase tracking-wider block">
+                    <div className="px-4 pb-4 pt-1 space-y-2 border-t border-[#1F3A5F]/20 bg-[#FBF8F2]/60">
+                      <span className="font-mono text-[9px] text-[#7A5A22] uppercase tracking-wider block">
                         CONFIGURATIONS AVAILABLE:
                       </span>
                       {project.floorPlan.map((plan, pIdx) => {
@@ -354,14 +372,13 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                               e.stopPropagation();
                               setSelectedPlanIndex(pIdx);
                             }}
-                            className={`w-full p-2.5 text-left font-mono text-xs flex items-center justify-between transition-all border ${
-                              isPlanActive
-                                ? "bg-[#B8924A] text-[#0A1628] font-bold border-[#B8924A]"
-                                : "bg-[#0A1628] text-[#F3EEE4]/80 border-[#1F3A5F]/40 hover:border-[#B8924A]/60"
-                            }`}
+                            className={`w-full p-2.5 text-left font-mono text-xs flex items-center justify-between transition-all border ${isPlanActive
+                              ? "bg-[#B8924A] text-[#0A1628] font-bold border-[#B8924A]"
+                              : "bg-[#F3EEE4] text-[#0A1628]/80 border-[#1F3A5F]/20 hover:border-[#B8924A]/60"
+                              }`}
                           >
                             <span>{plan.type.split("(")[0].trim()}</span>
-                            <span className="text-[10px] opacity-80">{plan.carpetArea}</span>
+                            <span className="text-[13px] opacity-80">{plan.carpetArea}</span>
                           </button>
                         );
                       })}
@@ -376,31 +393,40 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
         {/* CENTER COLUMN: Large Interactive Floor Plan Viewer Canvas (6 Cols) */}
         <div className="lg:col-span-6 flex flex-col space-y-4">
           {/* Top Control Bar: View Toggle + Zoom Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#0A1628] border border-[#1F3A5F]">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[#F3EEE4] border border-[#1F3A5F]/30">
             {/* View Mode Switcher: Blueprint vs. Furnished */}
-            <div className="flex items-center space-x-1 p-1 bg-[#060D18] border border-[#1F3A5F]">
+            <div className="flex items-center space-x-1 p-1 bg-[#FBF8F2] border border-[#1F3A5F]/30">
+              <button
+                onClick={() => setViewMode("cad")}
+                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 ${viewMode === "cad"
+                  ? "bg-[#0A1628] text-[#F3EEE4] font-bold"
+                  : "text-[#0A1628]/60 hover:text-[#B8924A]"
+                  }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>CAD Plan</span>
+              </button>
+
               <button
                 onClick={() => setViewMode("blueprint")}
-                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                  viewMode === "blueprint"
-                    ? "bg-[#1F3A5F] text-[#F3EEE4] font-bold"
-                    : "text-[#F3EEE4]/60 hover:text-[#B8924A]"
-                }`}
+                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 ${viewMode === "blueprint"
+                  ? "bg-[#1F3A5F] text-[#F3EEE4] font-bold"
+                  : "text-[#0A1628]/60 hover:text-[#B8924A]"
+                  }`}
               >
                 <Layers className="w-3.5 h-3.5 text-[#60A5FA]" />
-                <span>Blueprint View</span>
+                <span>Plan</span>
               </button>
 
               <button
                 onClick={() => setViewMode("furnished")}
-                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 ${
-                  viewMode === "furnished"
-                    ? "bg-[#B8924A] text-[#0A1628] font-bold"
-                    : "text-[#F3EEE4]/60 hover:text-[#B8924A]"
-                }`}
+                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-all flex items-center space-x-1.5 ${viewMode === "furnished"
+                  ? "bg-[#B8924A] text-[#0A1628] font-bold"
+                  : "text-[#0A1628]/60 hover:text-[#B8924A]"
+                  }`}
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>Furnished View</span>
+                <span>Furnished</span>
               </button>
             </div>
 
@@ -408,20 +434,20 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
             <div className="flex items-center space-x-1.5 font-mono text-xs">
               <button
                 onClick={handleZoomOut}
-                className="p-2 border border-[#1F3A5F] hover:border-[#B8924A] text-[#F3EEE4] hover:text-[#B8924A] transition-colors"
+                className="p-2 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] hover:text-[#B8924A] transition-colors"
                 title="Zoom Out"
                 aria-label="Zoom Out"
               >
                 <ZoomOut className="w-4 h-4" />
               </button>
 
-              <div className="px-2.5 py-1.5 border border-[#1F3A5F] bg-[#060D18] text-[#B8924A] font-mono text-xs min-w-[54px] text-center">
+              <div className="px-2.5 py-1.5 border border-[#1F3A5F]/30 bg-[#FBF8F2] text-[#7A5A22] font-mono text-xs min-w-[54px] text-center">
                 {Math.round(zoom * 100)}%
               </div>
 
               <button
                 onClick={handleZoomIn}
-                className="p-2 border border-[#1F3A5F] hover:border-[#B8924A] text-[#F3EEE4] hover:text-[#B8924A] transition-colors"
+                className="p-2 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] hover:text-[#B8924A] transition-colors"
                 title="Zoom In"
                 aria-label="Zoom In"
               >
@@ -430,7 +456,7 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
               <button
                 onClick={handleResetZoom}
-                className="p-2 border border-[#1F3A5F] hover:border-[#B8924A] text-[#F3EEE4] hover:text-[#B8924A] transition-colors"
+                className="p-2 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] hover:text-[#B8924A] transition-colors"
                 title="Reset Position"
                 aria-label="Reset Position"
               >
@@ -446,21 +472,19 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            onWheel={handleWheel}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
-            className={`relative flex-1 min-h-[500px] sm:min-h-[620px] border border-[#1F3A5F] overflow-hidden select-none cursor-grab active:cursor-grabbing transition-colors duration-500 ${
-              viewMode === "blueprint" ? "bg-[#050C16] blueprint-grid-dark" : "bg-[#F3EEE4] blueprint-grid-ivory"
-            }`}
+            style={{ touchAction: zoom > 1 ? "none" : "pan-y" }}
+            className={`relative flex-1 min-h-[360px] lg:min-h-[560px] border border-[#1F3A5F]/30 overflow-hidden select-none cursor-grab active:cursor-grabbing transition-colors duration-500 ${viewMode === "blueprint" ? "bg-[#FBF8F2] blueprint-grid-ivory" : "bg-[#F3EEE4] blueprint-grid-ivory"
+              }`}
           >
             {/* Top CAD Scale Ruler Overlay */}
             <div
-              className={`absolute top-0 left-0 right-0 h-5 border-b flex items-center justify-between px-4 font-mono text-[8px] z-10 pointer-events-none ${
-                viewMode === "blueprint"
-                  ? "border-[#1F3A5F]/40 text-[#B8924A]/80 bg-[#050C16]/80"
-                  : "border-[#0A1628]/20 text-[#0A1628]/70 bg-[#F3EEE4]/90"
-              }`}
+              className={`${viewMode === "cad" ? "hidden" : ""} absolute top-0 left-0 right-0 h-5 border-b flex items-center justify-between px-4 font-mono text-[8px] z-10 pointer-events-none ${viewMode === "blueprint"
+                ? "border-[#1F3A5F]/20 text-[#7A5A22]/80 bg-[#FBF8F2]/80"
+                : "border-[#0A1628]/20 text-[#0A1628]/70 bg-[#F3EEE4]/90"
+                }`}
             >
               <span>| 0&apos;0&quot;</span>
               <span>| 10&apos;0&quot;</span>
@@ -472,13 +496,26 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
             {/* Transform Container with Pan & Zoom */}
             <div
-              className="w-full h-full flex items-center justify-center transition-transform duration-75 will-change-transform"
+              className="w-full h-full pt-5 pb-[68px] sm:p-0 flex items-center justify-center transition-transform duration-75 will-change-transform"
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
                 transformOrigin: "center center",
               }}
             >
-              {/* SVG Floor Plan Engine */}
+              {viewMode === "cad" ? (
+                <div className="relative w-full h-full">
+                  <Image
+                    src={currentPlan.image}
+                    alt={`${currentProject.name} ${currentPlan.type} floor plan`}
+                    fill
+                    priority
+                    draggable={false}
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-contain p-3"
+                  />
+                </div>
+              ) : (
+              /* SVG Floor Plan Engine */
               <svg
                 key={animKey}
                 viewBox="0 0 800 560"
@@ -609,10 +646,10 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                     const strokeColor = isActive
                       ? "#B8924A"
                       : isHovered
-                      ? "#D4AF67"
-                      : viewMode === "blueprint"
-                      ? "rgba(184, 146, 74, 0.3)"
-                      : "rgba(10, 22, 40, 0.2)";
+                        ? "#D4AF67"
+                        : viewMode === "blueprint"
+                          ? "rgba(184, 146, 74, 0.3)"
+                          : "rgba(10, 22, 40, 0.2)";
 
                     return (
                       <g
@@ -648,13 +685,10 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                             fontSize="11"
                             fontWeight="600"
                             letterSpacing="0.08em"
-                            fill={
-                              isActive || isHovered
-                                ? "#B8924A"
-                                : viewMode === "blueprint"
-                                ? "#F3EEE4"
-                                : "#0A1628"
-                            }
+                            fill="#0A1628"
+                            stroke="#FBF8F2"
+                            strokeWidth="3"
+                            paintOrder="stroke"
                             className="uppercase transition-colors select-none"
                           >
                             {room.name}
@@ -667,13 +701,7 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                             fontFamily="var(--font-mono-cad), monospace"
                             fontSize="10"
                             fontWeight="500"
-                            fill={
-                              isActive || isHovered
-                                ? "#F3EEE4"
-                                : viewMode === "blueprint"
-                                ? "#B8924A"
-                                : "#713F12"
-                            }
+                            fill="#5C4318"
                             className="select-none"
                           >
                             {room.dimensions}
@@ -717,19 +745,19 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                   </text>
                 </g>
               </svg>
+              )}
             </div>
 
             {/* Bottom HUD: Live Hover Tooltip */}
             <div
-              className={`absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 border font-mono text-xs backdrop-blur-md pointer-events-none transition-all duration-300 ${
-                viewMode === "blueprint"
-                  ? "bg-[#050B14]/90 border-[#1F3A5F] text-[#F3EEE4]"
-                  : "bg-[#FAF7F2]/95 border-[#0A1628]/20 text-[#0A1628]"
-              }`}
+              className={`absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 border font-mono text-xs backdrop-blur-md pointer-events-none transition-all duration-300 ${viewMode === "blueprint"
+                ? "bg-[#FBF8F2]/90 border-[#1F3A5F]/30 text-[#0A1628]"
+                : "bg-[#FAF7F2]/95 border-[#0A1628]/20 text-[#0A1628]"
+                }`}
             >
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#B8924A] animate-pulse" />
-                <span className="text-[#B8924A] font-bold uppercase truncate max-w-[180px] sm:max-w-none">
+                <span className="text-[#7A5A22] font-bold uppercase leading-tight max-w-[190px] sm:max-w-none">
                   {hoveredRoom ? hoveredRoom.name : activeRoom ? activeRoom.name : "HOVER ROOM TO INSPECT"}
                 </span>
                 <span className="hidden sm:inline">{"//"}</span>
@@ -742,12 +770,12 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                 <button
                   type="button"
                   onClick={() => setMobileRoomSheetOpen(true)}
-                  className="lg:hidden pointer-events-auto px-2.5 py-1 bg-[#B8924A] text-[#0A1628] text-[10px] font-bold uppercase tracking-wider"
+                  className="lg:hidden pointer-events-auto px-2.5 py-1 bg-[#B8924A] text-[#0A1628] text-[13px] font-bold uppercase tracking-wider"
                 >
                   View Photo &amp; Specs
                 </button>
-                <div className="text-[10px] text-[#B8924A] uppercase tracking-wider hidden md:block">
-                  CLICK ANY ROOM TO VIEW HIGH-RES PHOTO &amp; VOLUMETRIC SPECS
+                <div className="text-[13px] text-[#7A5A22] uppercase tracking-wider hidden md:block">
+                  TAP A ROOM FOR DETAILS
                 </div>
               </div>
             </div>
@@ -755,20 +783,20 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
         </div>
 
         {/* RIGHT COLUMN: Room Photo & Specifications Side Panel (3 Cols) */}
-        <div className="hidden lg:flex lg:col-span-3 flex-col space-y-4 max-h-[820px] overflow-y-auto no-scrollbar">
+        <div className="hidden lg:flex lg:col-span-3 flex-col space-y-4 max-h-full overflow-y-auto no-scrollbar">
           {activeRoom ? (
-            <div className="border border-[#B8924A]/60 bg-[#0A1628] p-5 space-y-5 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
+            <div className="border border-[#B8924A]/60 bg-[#F3EEE4] p-5 space-y-5 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
               {/* Header with Monogram */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]/50 font-mono text-[10px] text-[#B8924A]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]/25 font-mono text-[13px] text-[#7A5A22]">
                 <div className="flex items-center space-x-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#B8924A]" />
-                  <span className="uppercase tracking-widest">SELECTED INTERIOR ZONE</span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#7A5A22]" />
+                  <span className="uppercase tracking-widest">ROOM DETAILS</span>
                 </div>
                 <span>{currentProject.city.toUpperCase()}</span>
               </div>
 
               {/* Room High-Res Interior Photo */}
-              <div className="relative aspect-[16/10] w-full border border-[#1F3A5F] bg-[#060D18] overflow-hidden group">
+              <div className="relative aspect-[16/10] w-full border border-[#1F3A5F]/30 bg-[#FBF8F2] overflow-hidden group">
                 <Image
                   src={activeRoom.photoUrl}
                   alt={activeRoom.name}
@@ -777,75 +805,98 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-2 left-2 font-mono text-[9px] text-[#B8924A] bg-[#0A1628]/90 px-2 py-0.5 border border-[#1F3A5F]">
-                  INTERIOR PERSPECTIVE // 100% SPEC
+                <div className="absolute bottom-2 left-2 font-mono text-[9px] text-[#7A5A22] bg-[#F3EEE4]/90 px-2 py-0.5 border border-[#1F3A5F]/30">
+                  ROOM VIEW
                 </div>
               </div>
 
               {/* Room Title & Volumetric Dimensions */}
               <div className="space-y-1">
-                <h3 className="font-serif text-2xl text-[#F3EEE4] font-medium leading-tight">
+                <h3 className="font-serif text-2xl text-[#0A1628] font-medium leading-tight">
                   {activeRoom.name}
                 </h3>
-                <div className="font-mono text-xs text-[#B8924A] font-bold">
+                <div className="font-mono text-xs text-[#7A5A22] font-bold">
                   {activeRoom.dimensions} • {activeRoom.areaSqFt}
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-xs text-[#F3EEE4]/75 font-light leading-relaxed">
+              <p className="text-xs text-[#0A1628]/75 font-light leading-relaxed">
                 {activeRoom.description}
               </p>
 
               {/* Detailed Room Specification Table */}
-              <div className="space-y-2.5 font-mono text-xs pt-2 border-t border-[#1F3A5F]/50">
+              <div className="space-y-2.5 font-mono text-xs pt-2 border-t border-[#1F3A5F]/25">
                 <div className="flex items-center justify-between py-1 border-b border-[#1F3A5F]/30">
-                  <span className="text-[#F3EEE4]/60 text-[11px]">CEILING HEIGHT</span>
-                  <span className="text-[#F3EEE4] font-medium">{activeRoom.ceilingHeight}</span>
+                  <span className="text-[#0A1628]/60 text-[13px]">CEILING HEIGHT</span>
+                  <span className="text-[#0A1628] font-medium">{activeRoom.ceilingHeight}</span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-[#1F3A5F]/30">
-                  <span className="text-[#F3EEE4]/60 text-[11px]">FLOORING</span>
-                  <span className="text-[#F3EEE4] font-medium text-right text-[11px] max-w-[170px] truncate">
+                  <span className="text-[#0A1628]/60 text-[13px]">FLOORING</span>
+                  <span className="text-[#0A1628] font-medium text-right text-[13px] max-w-[170px] truncate">
                     {activeRoom.flooring}
                   </span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-[#1F3A5F]/30">
-                  <span className="text-[#F3EEE4]/60 text-[11px]">ACOUSTIC RATING</span>
-                  <span className="text-[#86EFAC] font-medium">STC 48 Glazed</span>
+                  <span className="text-[#0A1628]/60 text-[13px]">WINDOWS</span>
+                  <span className="text-[#0A1628] font-medium text-right text-[13px] max-w-[170px] truncate">
+                    {currentProject.specs.glazing}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between py-1 border-b border-[#1F3A5F]/30">
-                  <span className="text-[#F3EEE4]/60 text-[11px]">CROSS VENTILATION</span>
-                  <span className="text-[#B8924A] font-medium">100% Dual-Aspect</span>
+                  <span className="text-[#0A1628]/60 text-[13px]">DESIGN</span>
+                  <span className="text-[#7A5A22] font-medium">As per Vastu</span>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-2 space-y-2.5">
+              <div className="pt-2 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => openEnquiryModal({ project: currentProject.name, mode: "visit" })}
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 bg-[#0A1628] text-[#F3EEE4] hover:bg-[#16243A] font-mono text-xs tracking-wider uppercase font-bold transition-all shadow-md"
+                  data-cursor="VISIT"
+                >
+                  <Calendar className="w-4 h-4 text-[#D4AF67]" />
+                  <span>Book a Site Visit</span>
+                </button>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    className="inline-flex items-center justify-center space-x-1.5 px-3 py-2 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] hover:text-[#7A5A22] font-mono text-[13px] tracking-wider uppercase transition-all bg-[#FBF8F2]"
+                    data-cursor="DOWNLOAD"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#7A5A22]" />
+                    <span>Brochure PDF</span>
+                  </button>
+
+                  <a
+                    href={phoneTel}
+                    className="inline-flex items-center justify-center space-x-1.5 px-3 py-2 border border-[#B8924A] text-[#7A5A22] font-mono text-[13px] tracking-wider uppercase font-bold hover:bg-[#B8924A] hover:text-[#0A1628] transition-colors bg-[#FAF7F2]"
+                    data-cursor="CALL"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>Call Us</span>
+                  </a>
+                </div>
+
                 <a
                   href={whatsappBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3.5 bg-[#B8924A] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold hover:bg-[#D4AF67] transition-all shadow-[0_0_20px_rgba(184,146,74,0.3)]"
-                  data-cursor="VISIT"
+                  className="w-full inline-flex items-center justify-center space-x-2 px-5 py-2.5 bg-[#0A1628] hover:bg-[#16243A] text-[#F3EEE4] font-mono text-xs tracking-wider uppercase font-bold transition-all shadow-sm"
+                  data-cursor="WHATSAPP"
                 >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Book Visit for This Flat</span>
+                  <MessageSquare className="w-4 h-4 text-[#D4AF67]" />
+                  <span>Enquire on WhatsApp</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  className="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 border border-[#1F3A5F] hover:border-[#B8924A] text-[#F3EEE4] hover:text-[#B8924A] font-mono text-xs tracking-wider uppercase transition-all bg-[#060D18]"
-                  data-cursor="DOWNLOAD"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Plan as PDF</span>
-                </button>
               </div>
             </div>
           ) : (
-            <div className="p-8 border border-[#1F3A5F] bg-[#0A1628] text-center font-mono text-xs text-[#F3EEE4]/60">
-              Click any room in the floor plan to inspect its photo and technical specs.
+            <div className="p-8 border border-[#1F3A5F]/30 bg-[#F3EEE4] text-center font-mono text-xs text-[#0A1628]/60">
+              Tap a room in the plan to see its photo and details.
             </div>
           )}
         </div>
@@ -853,15 +904,15 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
       {/* 3. Mobile Modal Drawer for Selecting Projects */}
       {mobileDrawerOpen && (
-        <div className="fixed inset-0 z-[120] bg-[#050B14]/90 backdrop-blur-md flex flex-col justify-end lg:hidden">
-          <div className="bg-[#0A1628] border-t border-[#B8924A] p-6 max-h-[85vh] overflow-y-auto space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]">
-              <span className="font-mono text-xs text-[#B8924A] font-bold uppercase tracking-wider">
+        <div className="fixed inset-0 z-[120] bg-[#FBF8F2]/90 backdrop-blur-md flex flex-col justify-end lg:hidden">
+          <div className="bg-[#F3EEE4] border-t border-[#B8924A] p-6 max-h-[85vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]/30">
+              <span className="font-mono text-xs text-[#7A5A22] font-bold uppercase tracking-wider">
                 SELECT RESIDENCE &amp; CONFIGURATION
               </span>
               <button
                 onClick={() => setMobileDrawerOpen(false)}
-                className="p-1 text-[#F3EEE4] hover:text-[#B8924A]"
+                className="p-1 text-[#0A1628] hover:text-[#B8924A]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -869,8 +920,8 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
             <div className="space-y-3">
               {projects.map((proj) => (
-                <div key={proj.id} className="border border-[#1F3A5F] p-4 bg-[#060D18] space-y-3">
-                  <div className="font-serif text-lg text-[#F3EEE4]">{proj.name}</div>
+                <div key={proj.id} className="border border-[#1F3A5F]/30 p-4 bg-[#FBF8F2] space-y-3">
+                  <div className="font-serif text-lg text-[#0A1628]">{proj.name}</div>
                   <div className="flex flex-wrap gap-2">
                     {proj.floorPlan.map((plan, pIdx) => (
                       <button
@@ -880,11 +931,10 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
                           setSelectedPlanIndex(pIdx);
                           setMobileDrawerOpen(false);
                         }}
-                        className={`px-3 py-1.5 font-mono text-xs border ${
-                          selectedProjectId === proj.id && selectedPlanIndex === pIdx
-                            ? "bg-[#B8924A] text-[#0A1628] font-bold border-[#B8924A]"
-                            : "bg-[#0A1628] text-[#F3EEE4] border-[#1F3A5F]"
-                        }`}
+                        className={`px-3 py-1.5 font-mono text-xs border ${selectedProjectId === proj.id && selectedPlanIndex === pIdx
+                          ? "bg-[#B8924A] text-[#0A1628] font-bold border-[#B8924A]"
+                          : "bg-[#F3EEE4] text-[#0A1628] border-[#1F3A5F]/30"
+                          }`}
                       >
                         {plan.type.split("(")[0].trim()}
                       </button>
@@ -899,51 +949,73 @@ export default function FloorPlanViewer({ projects }: FloorPlanViewerProps) {
 
       {/* 4. Mobile Bottom Sheet for Tapped Room Photo & Specs */}
       {mobileRoomSheetOpen && activeRoom && (
-        <div className="fixed inset-0 z-[120] bg-[#050B14]/80 backdrop-blur-sm flex flex-col justify-end lg:hidden">
-          <div className="bg-[#0A1628] border-t border-[#B8924A] p-6 max-h-[85vh] overflow-y-auto space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]">
-              <span className="font-mono text-xs text-[#B8924A] font-bold uppercase">
+        <div className="fixed inset-0 z-[120] bg-[#FBF8F2]/80 backdrop-blur-sm flex flex-col justify-end lg:hidden">
+          <div className="bg-[#F3EEE4] border-t border-[#B8924A] p-6 max-h-[85vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#1F3A5F]/30">
+              <span className="font-mono text-xs text-[#7A5A22] font-bold uppercase">
                 {activeRoom.name}
               </span>
               <button
                 onClick={() => setMobileRoomSheetOpen(false)}
-                className="p-1 text-[#F3EEE4] hover:text-[#B8924A]"
+                className="p-1 text-[#0A1628] hover:text-[#B8924A]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full border border-[#1F3A5F]">
+            <div className="relative aspect-[16/10] w-full border border-[#1F3A5F]/30">
               <Image src={activeRoom.photoUrl} alt={activeRoom.name} fill className="object-cover" />
             </div>
 
-            <div className="font-mono text-xs text-[#B8924A] font-bold">
+            <div className="font-mono text-xs text-[#7A5A22] font-bold">
               DIMENSIONS: {activeRoom.dimensions} • {activeRoom.areaSqFt}
             </div>
 
-            <p className="text-xs text-[#F3EEE4]/80 font-light leading-relaxed">
+            <p className="text-xs text-[#0A1628]/80 font-light leading-relaxed">
               {activeRoom.description}
             </p>
 
             <div className="pt-2 space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileRoomSheetOpen(false);
+                  openEnquiryModal({ project: currentProject.name, mode: "visit" });
+                }}
+                className="w-full inline-flex items-center justify-center space-x-2 py-3 bg-[#0A1628] text-[#F3EEE4] font-mono text-xs font-bold uppercase"
+              >
+                <Calendar className="w-4 h-4 text-[#D4AF67]" />
+                <span>Schedule Walkthrough for this Room</span>
+              </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  className="inline-flex items-center justify-center space-x-1.5 py-2.5 border border-[#1F3A5F]/30 text-[#0A1628] font-mono text-xs uppercase"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#7A5A22]" />
+                  <span>Brochure PDF</span>
+                </button>
+
+                <a
+                  href={phoneTel}
+                  className="inline-flex items-center justify-center space-x-1.5 py-2.5 border border-[#B8924A] text-[#7A5A22] font-mono text-xs uppercase font-bold"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call Atelier</span>
+                </a>
+              </div>
+
               <a
                 href={whatsappBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center space-x-2 py-3 bg-[#B8924A] text-[#0A1628] font-mono text-xs font-bold uppercase"
+                className="w-full inline-flex items-center justify-center space-x-2 py-2.5 bg-[#0A1628] hover:bg-[#16243A] text-[#F3EEE4] font-mono text-xs font-bold uppercase transition-colors"
               >
-                <MessageSquare className="w-4 h-4" />
-                <span>Book Visit for This Flat</span>
+                <MessageSquare className="w-4 h-4 text-[#D4AF67]" />
+                <span>WhatsApp Concierge</span>
               </a>
-
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                className="w-full inline-flex items-center justify-center space-x-2 py-2.5 border border-[#1F3A5F] text-[#F3EEE4] font-mono text-xs uppercase"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Plan PDF</span>
-              </button>
             </div>
           </div>
         </div>

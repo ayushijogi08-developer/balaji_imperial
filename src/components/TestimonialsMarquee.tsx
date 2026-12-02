@@ -3,69 +3,67 @@
 import React from "react";
 import { site } from "@/lib/site";
 import { Quote, Star } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import GoldLine from "@/components/GoldLine";
 
 export default function TestimonialsMarquee() {
   const testimonials = site.testimonials;
-  // Double array to create seamless infinite marquee loop
-  const marqueeItems = [...testimonials, ...testimonials, ...testimonials];
+  // 4 sets create a perfectly balanced seamless infinite marquee loop with -50% translateX
+  const marqueeItems = [
+    ...testimonials,
+    ...testimonials,
+    ...testimonials,
+    ...testimonials,
+  ];
 
   return (
     <section
       id="testimonials"
-      className="relative bg-[#060D18] text-[#F3EEE4] py-24 lg:py-32 overflow-hidden border-t border-[#1F3A5F]/40 blueprint-grid-dark grain-overlay"
+      className="relative bg-[#EAE2D3] text-[#0A1628] py-10 sm:py-12 lg:py-12 overflow-hidden border-t border-[#0A1628]/10 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-14">
-        {/* Top CAD Tag */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#1F3A5F]/40 font-mono text-[11px] text-[#B8924A] uppercase tracking-widest">
-          <div className="flex items-center space-x-3">
-            <span className="w-2 h-2 bg-[#B8924A] rounded-full animate-pulse" />
-            <span className="font-bold">SECTION 07</span>
-            <span>{"//"}</span>
-            <span>RESIDENT VOICES &amp; TESTIMONIALS</span>
-          </div>
-          <div className="text-[#F3EEE4]/60">
-            OVER {site.counters.happyFamilies} FAMILIES ACROSS {site.state.toUpperCase()}
-          </div>
-        </div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-6 sm:mb-8 lg:mb-10 w-full">
         {/* Section Headline */}
-        <div className="mt-8 max-w-3xl space-y-4">
-          <span className="font-mono text-xs tracking-[0.25em] text-[#B8924A] uppercase block font-semibold">
-            LIVING IN ARCHITECTURAL FIDELITY
+        <div className="max-w-3xl space-y-2 sm:space-y-3">
+          <span className="font-mono text-[13px] sm:text-xs tracking-[0.16em] text-[#7A5A22] uppercase block font-semibold">
+            WHAT OUR RESIDENTS SAY
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight leading-[1.1]">
-            Reflections from patrons who <br />
-            <span className="italic font-light text-[#B8924A]">chose enduring sanctuary</span>.
-          </h2>
+          <Reveal
+            as="h2"
+            delay={0}
+            className="font-serif text-2xl sm:text-4xl lg:text-[42px] text-[#0A1628] font-normal tracking-tight leading-[1.12]"
+          >
+            Families who
+          </Reveal>
+          <Reveal
+            as="h2"
+            delay={0.12}
+            className="font-serif text-2xl sm:text-4xl lg:text-[42px] text-[#0A1628] font-normal tracking-tight leading-[1.12]"
+          >
+            <span className="italic font-light text-[#7A5A22]">found their home</span>.
+          </Reveal>
+          <GoldLine delay={0.3} className="mt-5" />
         </div>
       </div>
 
       {/* Marquee Viewport with Left/Right Vignette Fades */}
-      <div className="relative w-full overflow-hidden py-4 select-none group">
+      <div className="relative w-full overflow-hidden py-2 sm:py-3 select-none group">
         {/* Left Edge Gradient Fade */}
-        <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#060D18] via-[#060D18]/80 to-transparent z-20 pointer-events-none" />
+        <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#EAE2D3] via-[#EAE2D3]/90 to-transparent z-20 pointer-events-none" />
 
         {/* Right Edge Gradient Fade */}
-        <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#060D18] via-[#060D18]/80 to-transparent z-20 pointer-events-none" />
+        <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#EAE2D3] via-[#EAE2D3]/90 to-transparent z-20 pointer-events-none" />
 
         {/* Continuous Marquee Track */}
-        <div className="animate-marquee flex items-stretch space-x-6 sm:space-x-8 px-4">
+        <div className="animate-marquee flex items-stretch space-x-5 sm:space-x-7 px-4">
           {marqueeItems.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
-              className="flex-none w-[360px] sm:w-[500px] lg:w-[620px] bg-[#0E1E36]/70 border border-[#1F3A5F] p-8 sm:p-10 flex flex-col justify-between backdrop-blur-sm transition-all duration-300 hover:border-[#B8924A] hover:bg-[#112442] shadow-[0_4px_30px_rgba(0,0,0,0.3)] relative group/card"
+              className="flex-none w-[300px] sm:w-[420px] lg:w-[480px] bg-[#FAF7F2] border border-[#0A1628]/10 shadow-[0_16px_40px_-24px_rgba(10,22,40,0.22)] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#B8924A] hover:shadow-[0_24px_50px_-20px_rgba(10,22,40,0.3)] relative group/card"
             >
-              {/* Corner CAD Ticks */}
-              <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-[#B8924A]" />
-              <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-[#B8924A]" />
-              <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-[#B8924A]" />
-              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-[#B8924A]" />
-
               {/* Card Header with Quote Mark & Stars */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#1F3A5F]/50 mb-6 font-mono text-[10px] text-[#B8924A]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#0A1628]/10 mb-4 font-mono text-xs text-[#7A5A22]">
                 <div className="flex items-center space-x-2">
-                  <Quote className="w-5 h-5 text-[#B8924A]" />
-                  <span className="uppercase tracking-widest">RESIDENCE TESTIMONIAL</span>
+                  <Quote className="w-4 h-4 text-[#B8924A]" />
                 </div>
                 <div className="flex items-center space-x-1">
                   {[...Array(5)].map((_, i) => (
@@ -75,37 +73,31 @@ export default function TestimonialsMarquee() {
               </div>
 
               {/* The Quote in Big Serif Text */}
-              <p className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#F3EEE4] font-normal italic leading-relaxed mb-8 group-hover/card:text-[#FAF7F2] transition-colors">
+              <p className="font-serif text-base sm:text-lg lg:text-xl text-[#0A1628] font-normal italic leading-snug sm:leading-relaxed mb-5">
                 &ldquo;{item.quote}&rdquo;
               </p>
 
               {/* Resident Sign-off & Architectural Coordinate */}
-              <div className="pt-4 border-t border-[#1F3A5F]/50 flex items-end justify-between font-mono">
+              <div className="pt-3 border-t border-[#0A1628]/10 flex items-end justify-between font-mono">
                 <div>
-                  <div className="text-sm sm:text-base font-serif text-[#F3EEE4] font-semibold tracking-wide">
+                  <div className="text-sm sm:text-base font-serif text-[#0A1628] font-semibold tracking-wide">
                     {item.name}
                   </div>
-                  <div className="text-xs text-[#B8924A] mt-0.5 tracking-wider">
+                  <div className="text-xs text-[#7A5A22] mt-0.5 tracking-wider">
                     {item.residence}
                   </div>
-                  <div className="text-[10px] text-[#F3EEE4]/50 mt-0.5">
+                  <div className="text-[13px] sm:text-xs text-[#0A1628]/60 mt-0.5">
                     {item.city}
                   </div>
                 </div>
 
-                <div className="text-right text-[10px] text-[#F3EEE4]/40">
-                  <div className="text-[#B8924A]">VERIFIED PATRON</div>
-                  <div>CAD BLUEPRINT HANDOVER</div>
+                <div className="text-right text-[13px] text-[#7A5A22] tracking-wider uppercase font-semibold hidden sm:block">
+                  Verified Resident
                 </div>
               </div>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Bottom Hint */}
-      <div className="mt-8 text-center font-mono text-[10px] text-[#F3EEE4]/40 tracking-widest uppercase">
-        HOVER OVER ANY CARD TO PAUSE MARQUEE • VERIFIED RESIDENT TESTIMONIALS
       </div>
     </section>
   );

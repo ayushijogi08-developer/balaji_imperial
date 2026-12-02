@@ -3,190 +3,176 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Project } from "@/lib/types";
-import { Sliders } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import GoldLine from "@/components/GoldLine";
 
 interface BlueprintToRealityProps {
   project: Project;
 }
 
+const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+const STAGES = [
+  { no: "01", title: "The plan", note: "Every room is measured and drawn before a single brick is laid." },
+  { no: "02", title: "The build", note: "The drawing starts to take shape, floor by floor." },
+  { no: "03", title: "The home", note: "The same rooms, finished and ready for your family." },
+];
+
 export default function BlueprintToReality({ project }: BlueprintToRealityProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0.5); // Default 50% split
-  const [manualScrub, setManualScrub] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [p, setP] = useState(0);
 
+  // Scroll progress (0 -> 1) across the pinned section, throttled with rAF
   useEffect(() => {
-    const handleScroll = () => {
-      if (manualScrub) return;
-      const el = containerRef.current;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = sectionRef.current;
       if (!el) return;
-
       const rect = el.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalScrollable = rect.height - windowHeight;
-
-      if (totalScrollable <= 0) return;
-
-      // When the top of container hits the top of viewport
-      const currentScroll = -rect.top;
-      const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-      setScrollProgress(progress);
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+      setP(clamp(-rect.top / scrollable));
     };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [manualScrub]);
-
-  const percentage = Math.round(scrollProgress * 100);
-
-  // Source images
   const blueprintImg =
     project.floorPlan[0]?.image || "/images/projects/imperial-heights/floorplan-3bhk.png";
   const realityImg =
     project.interior[0] || project.images[2] || "/images/projects/imperial-heights/interior-living.jpg";
 
+  // Phase 1 (0 - 0.3): the plan is drawn in from left to right
+  const draw = ease(clamp(p / 0.25));
+  // Phase 2 (0.3 - 0.85): the finished photo opens up from the centre
+  const reveal = ease(clamp((p - 0.3) / 0.55));
+  const stage = p < 0.3 ? 0 : p < 0.85 ? 1 : 2;
+
+  const inset = `${((1 - reveal) * 50).toFixed(2)}%`;
+
+  const caption = [
+    `Living salon ${project.floorPlan[0]?.cadLayout?.livingSalon ?? ""}`.trim(),
+    project.name,
+    `Ceiling height ${project.specs?.ceilingHeight ?? ""}`.trim(),
+  ][stage];
+
   return (
     <section
       id="blueprint-to-reality"
-      ref={containerRef}
-      className="relative bg-[#0A1628] text-[#F3EEE4] h-[220vh] blueprint-grid-dark grain-overlay"
+      ref={sectionRef}
+      className="relative h-[320vh] bg-[#0A1628] text-[#F3EEE4]"
     >
-      {/* Sticky Screen Viewport */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden">
-        {/* Top Header & Dimension Marker */}
-        <div className="flex flex-wrap items-center justify-between gap-4 z-20 pb-4 border-b border-[#1F3A5F]/40 font-mono text-xs">
-          <div className="flex items-center space-x-3">
-            <span className="w-2 h-2 bg-[#B8924A] rounded-full animate-pulse" />
-            <span className="text-[#B8924A] font-bold uppercase tracking-widest">
-              SIGNATURE MOTION // 04
-            </span>
-            <span className="text-[#1F3A5F]">|</span>
-            <span className="text-[#F3EEE4]/70">BLUEPRINT TO REALITY</span>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#EAE2D3] to-transparent" />
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+        <div className="mx-auto grid h-full max-w-[1400px] grid-cols-1 items-center gap-6 px-5 pb-8 pt-24 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-16">
+          {/* Left: heading + stages */}
+          <div className="lg:col-span-4">
+            <p className="font-sans text-sm uppercase tracking-[0.18em] text-[#B8924A]">
+              From drawing to doorstep
+            </p>
+            <Reveal as="h2" className="mt-3 font-serif text-4xl font-normal leading-[1.05] sm:text-5xl lg:mt-5 lg:text-5xl">
+              Every line on paper becomes{" "}
+              <span className="italic text-[#B8924A]">a home you can walk into.</span>
+            </Reveal>
+            <GoldLine delay={0.3} className="mt-5" />
+
+            <ol className="mt-6 hidden space-y-4 lg:block">
+              {STAGES.map((s, i) => (
+                <li
+                  key={s.no}
+                  className={`flex gap-5 transition-opacity duration-500 ${i === stage ? "opacity-100" : "opacity-55"
+                    }`}
+                >
+                  <span className="font-serif text-2xl text-[#B8924A]">{s.no}</span>
+                  <div>
+                    <div className="font-serif text-2xl">{s.title}</div>
+                    <p className="mt-1 max-w-xs font-sans text-base leading-relaxed text-[#F3EEE4]/70">
+                      {s.note}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="flex items-center space-x-6 text-[#F3EEE4]/60 text-[11px]">
-            <span>MUNICIPAL CAD ACCURACY: 100%</span>
-            <span className="text-[#B8924A] font-semibold">{project.name}</span>
-          </div>
-        </div>
+          {/* Right: the frame */}
+          <div className="lg:col-span-8">
+            <div className="relative h-[46svh] w-full overflow-hidden bg-[#F3EEE4] sm:h-[56svh] lg:h-[68svh]">
+              {/* Layer 1: the plan, drawn in from the left */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  clipPath: `inset(0 ${((1 - draw) * 100).toFixed(2)}% 0 0)`,
+                  opacity: 1 - reveal * 0.9,
+                  backgroundImage:
+                    "linear-gradient(rgba(31,58,95,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(31,58,95,0.07) 1px, transparent 1px)",
+                  backgroundSize: "32px 32px",
+                }}
+              >
+                <Image
+                  src={blueprintImg}
+                  alt="Floor plan drawing"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 65vw"
+                  className="object-contain p-4 sm:p-8"
+                  quality={90}
+                />
+              </div>
 
-        {/* Section Headline */}
-        <div className="my-2 z-20 max-w-2xl">
-          <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#B8924A] uppercase block font-semibold mb-1">
-            THE ARCHITECTURAL METAMORPHOSIS
-          </span>
-          <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-[#F3EEE4] font-normal leading-tight">
-            Every line on paper becomes <br className="hidden sm:inline" />
-            <span className="italic font-light text-[#B8924A]">an enduring reality in stone</span>.
-          </h2>
-        </div>
-
-        {/* The Interactive Comparison Frame */}
-        <div className="relative flex-1 w-full max-w-6xl mx-auto my-2 border border-[#1F3A5F] overflow-hidden group select-none">
-          {/* Layer 1: The Blueprint (Bottom Layer) */}
-          <div className="absolute inset-0 bg-[#0A1628] flex items-center justify-center overflow-hidden">
-            <div className="relative w-full h-full">
-              <Image
-                src={blueprintImg}
-                alt="CAD Architectural Blueprint"
-                fill
-                sizes="(max-width: 1200px) 100vw, 80vw"
-                className="object-cover"
+              {/* Gold drawing line that follows the wipe */}
+              <div
+                className="pointer-events-none absolute bottom-0 top-0 w-px bg-[#B8924A]"
+                style={{
+                  left: `${draw * 100}%`,
+                  opacity: draw > 0 && draw < 1 ? 1 : 0,
+                }}
               />
-              <div className="absolute inset-0 bg-[#0A1628]/25" />
 
-              {/* Blueprint Labels */}
-              <div className="absolute top-6 left-6 bg-[#0A1628]/90 border border-[#B8924A] p-2.5 font-mono text-[10px] text-[#B8924A]">
-                <div>MUNICIPAL CAD DRAWING</div>
-                <div className="text-[#F3EEE4] text-xs font-bold mt-0.5">
-                  LIVING SALON // {project.floorPlan[0]?.cadLayout.livingSalon || "28'-0\" × 18'-6\""}
+              {/* Layer 2: the finished photo, opening from the centre */}
+              <div
+                className="absolute inset-0 overflow-hidden will-change-[clip-path]"
+                style={{ clipPath: `inset(${inset} ${inset} ${inset} ${inset})` }}
+              >
+                <div
+                  className="relative h-full w-full"
+                  style={{ transform: `scale(${(1.14 - reveal * 0.14).toFixed(3)})` }}
+                >
+                  <Image
+                    src={realityImg}
+                    alt="Finished living room"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 65vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/45 via-transparent to-transparent" />
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Layer 2: The Finished Reality (Top Layer clipped by scrollProgress) */}
-          <div
-            className="absolute inset-0 overflow-hidden will-change-[clip-path]"
-            style={{
-              clipPath: `polygon(0 0, ${percentage}% 0, ${percentage}% 100%, 0 100%)`,
-            }}
-          >
-            <div className="relative w-full h-full bg-[#0E1E36]">
-              <Image
-                src={realityImg}
-                alt="Constructed Luxury Living Salon"
-                fill
-                sizes="(max-width: 1200px) 100vw, 80vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/60 via-transparent to-transparent" />
-
-              {/* Reality Label */}
-              <div className="absolute top-6 right-6 bg-[#0A1628]/90 border border-[#B8924A] p-2.5 font-mono text-[10px] text-[#B8924A] text-right">
-                <div>FINISHED MONOLITHIC REALITY</div>
-                <div className="text-[#F3EEE4] text-xs font-bold mt-0.5">
-                  100% SPECIFICATION ADHERENCE
-                </div>
+            {/* One caption at a time, so labels never overlap */}
+            <div className="mt-4 flex items-center justify-between gap-4 font-sans text-sm sm:text-base">
+              <div className="flex items-center gap-3">
+                <span className="font-serif text-xl text-[#B8924A]">{STAGES[stage].no}</span>
+                <span className="text-[#F3EEE4]/90">{caption}</span>
               </div>
+              <span className="hidden text-[#F3EEE4]/65 sm:block">Keep scrolling</span>
             </div>
-          </div>
 
-          {/* Moving Brass Divider Line */}
-          <div
-            className="absolute top-0 bottom-0 w-[2px] bg-[#B8924A] shadow-[0_0_15px_rgba(184,146,74,0.8)] z-30 pointer-events-none"
-            style={{ left: `${percentage}%` }}
-          >
-            {/* Center Handle Badge */}
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#0A1628] border-2 border-[#B8924A] flex items-center justify-center text-[#B8924A] shadow-lg">
-              <Sliders className="w-5 h-5 rotate-90" />
+            {/* Progress line */}
+            <div className="mt-3 h-px w-full bg-[#F3EEE4]/15">
+              <div className="h-full bg-[#B8924A]" style={{ width: `${p * 100}%` }} />
             </div>
-          </div>
-
-          {/* Dynamic Dimension Callouts that appear with progress */}
-          <div
-            className={`absolute bottom-6 left-6 z-30 bg-[#0A1628]/92 border border-[#B8924A]/60 px-3 py-2 font-mono text-xs transition-all duration-500 ${
-              scrollProgress > 0.2 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <span className="text-[#B8924A] block text-[10px]">CEILING VOLUME</span>
-            <span className="font-semibold text-[#F3EEE4]">
-              {project.specs.ceilingHeight}
-            </span>
-          </div>
-
-          <div
-            className={`absolute bottom-6 right-6 z-30 bg-[#0A1628]/92 border border-[#B8924A]/60 px-3 py-2 font-mono text-xs text-right transition-all duration-500 ${
-              scrollProgress > 0.6 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <span className="text-[#B8924A] block text-[10px]">ACOUSTIC SPECIFICATION</span>
-            <span className="font-semibold text-[#F3EEE4]">
-              {project.specs.glazing}
-            </span>
-          </div>
-        </div>
-
-        {/* Bottom Interactive Scrub Controller */}
-        <div className="z-20 pt-3 flex flex-wrap items-center justify-between gap-4 font-mono text-xs border-t border-[#1F3A5F]/30">
-          <div className="flex items-center space-x-3 text-[#F3EEE4]/70">
-            <span className="text-[#B8924A]">BLUEPRINT</span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={percentage}
-              onChange={(e) => {
-                setManualScrub(true);
-                setScrollProgress(Number(e.target.value) / 100);
-              }}
-              className="w-36 sm:w-60 accent-[#B8924A] cursor-ew-resize bg-[#1F3A5F]"
-              aria-label="Blueprint to Reality reveal slider"
-            />
-            <span className="text-[#B8924A]">REALITY</span>
-          </div>
-
-          <div className="text-[11px] text-[#F3EEE4]/50 hidden sm:block">
-            SCROLL DOWN TO REVEAL TRANSFORMATION • OR DRAG SLIDER
           </div>
         </div>
       </div>

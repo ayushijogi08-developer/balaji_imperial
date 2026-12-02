@@ -101,6 +101,7 @@ export interface CadLayout {
 }
 
 export interface FloorPlanItem {
+  id?: string; // e.g. "2bhk-a". Flats point to this
   type: string;
   carpetArea: string;
   superBuiltUp: string;
@@ -143,8 +144,11 @@ export interface Project {
   bhkOptions: string;
   areaSqFt: string;
   price: string;
+  priceFrom?: number; // starting price in rupees, e.g. 6500000
   reraNumber: string;
   possession: string;
+  progressPercent?: number;
+  progressNote?: string;
   floors: string;
   shortDescription: string;
   architecturalConcept: string;
@@ -155,4 +159,20 @@ export interface Project {
   images: string[];
   floorPlan: FloorPlanItem[];
   interior: string[];
+}
+
+export type UnitStatus = "Available" | "Booked" | "Sold";
+
+export interface Unit {
+  id: string;
+  projectId: string;
+  tower?: string;
+  floor: number;
+  flatNo: string;
+  type: string;      // "2 BHK", "3 BHK"
+  planId: string;    // must match floorPlan[].id in projects.json
+  carpetArea: string;
+  facing?: string;
+  price?: number;    // in rupees
+  status: UnitStatus;
 }

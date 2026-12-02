@@ -26,7 +26,7 @@
 ## ⚡ Tech Stack
 
 - **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
-- **Styling**: [Tailwind CSS 3.4](https://tailwindcss.com/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
 - **Smooth Motion & Physics**: [Lenis Smooth Scroll](https://github.com/darkroomengineering/lenis)
 - **High-Performance Motion**: [GSAP 3 + ScrollTrigger](https://greensock.com/gsap/)
 - **Page Transitions & Flip Layouts**: [Framer Motion](https://www.framer.com/motion/)

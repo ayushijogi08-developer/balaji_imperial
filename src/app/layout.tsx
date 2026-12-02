@@ -3,8 +3,12 @@ import { Cormorant_Garamond, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import CustomCursor from "@/components/CustomCursor";
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import GlobalFloatingWidgets from "@/components/GlobalFloatingWidgets";
+import MobileQuickBar from "@/components/MobileQuickBar";
+import EnquiryModal from "@/components/EnquiryModal";
+import { EnquiryProvider } from "@/components/EnquiryContext";
 import { site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -131,18 +135,27 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#0A1628] text-[#F3EEE4] antialiased selection:bg-[#B8924A] selection:text-[#0A1628] relative">
+      <body
+        suppressHydrationWarning
+        className="bg-[#F3EEE4] text-[#0A1628] antialiased selection:bg-[#B8924A] selection:text-[#0A1628] relative"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LenisProvider>
-          <CustomCursor />
-          <Navbar />
-          <main>{children}</main>
-          <GlobalFloatingWidgets />
+          <EnquiryProvider>
+            <CustomCursor />
+            <ScrollProgress />
+            <Navbar />
+            <main>{children}</main>
+            <GlobalFloatingWidgets />
+            <MobileQuickBar />
+            <EnquiryModal />
+          </EnquiryProvider>
         </LenisProvider>
       </body>
     </html>

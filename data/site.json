@@ -7,34 +7,34 @@
   "establishedYear": "2004",
   "state": "Maharashtra",
   "reraNumber": "P00000000000",
-  "phone": "+91 98765 43210",
-  "phoneDisplay": "+91 98765 43210",
-  "whatsappNumber": "919876543210",
+  "phone": "+91 91583 25110",
+  "phoneDisplay": "+91 91583 25110",
+  "whatsappNumber": "919158325110",
   "whatsappDefaultMessage": "Hello Balaji Imperial, I am inquiring from your website and would like to receive floor plans and schedule a private site visit.",
-  "email": "contact@sample-balaji-imperial.com",
+  "email": "contact@balajiimperial.com",
   "officeAddress": {
     "title": "Headquarters & Experience Atelier",
-    "line1": "Sample Commercial Plaza, 3rd Floor",
+    "line1": "Balaji Imperial Corporate Atelier, 3rd Floor",
     "line2": "Near Shivaji Chowk, VIP Road",
     "city": "Nanded",
     "state": "Maharashtra",
     "pincode": "431601",
-    "fullAddress": "Sample Address, Nanded, Maharashtra 431601",
+    "fullAddress": "Balaji Imperial Atelier, VIP Road, Nanded, Maharashtra 431601",
     "coordinates": "19.1383° N, 77.3210° E",
     "googleMapsUrl": "https://maps.google.com"
   },
   "secondaryOffice": {
     "title": "Metropolitan Liaison Office",
     "city": "Pune Liaison Atelier",
-    "fullAddress": "Sample Business Bay, Senapati Bapat Road, Pune, Maharashtra 411016",
+    "fullAddress": "Business Bay, Senapati Bapat Road, Pune, Maharashtra 411016",
     "coordinates": "18.5314° N, 73.8296° E"
   },
   "officeTimings": "Monday to Saturday: 10:00 AM – 6:30 PM (Sunday by appointment)",
   "socialLinks": {
-    "instagram": "https://instagram.com/sample_balaji_imperial",
-    "facebook": "https://facebook.com/sample_balaji_imperial",
-    "youtube": "https://youtube.com/sample_balaji_imperial",
-    "linkedin": "https://linkedin.com/company/sample-balaji-imperial"
+    "instagram": "https://instagram.com/balaji_imperial",
+    "facebook": "https://facebook.com/balaji_imperial",
+    "youtube": "https://youtube.com/balaji_imperial",
+    "linkedin": "https://linkedin.com/company/balaji-imperial"
   },
   "counters": {
     "yearsExperience": "20+",
@@ -44,85 +44,99 @@
     "onTimeCompliance": "100%"
   },
   "founder": {
-    "name": "Sample Founder & Managing Director",
-    "title": "Founder & Principal Builder",
-    "experienceYears": "22+ Years in Maharashtra Real Estate",
-    "quote": "A home should not be an assembly of generic concrete slabs. It should be an enduring architectural sanctuary sculpted for generations.",
-    "story": "Founded in 2004 in Maharashtra, Balaji Imperial operates on a single non-negotiable doctrine: absolute engineering fidelity between approved municipal blueprints and finished living spaces."
+    "name": "Pravin K. Deshmukh",
+    "title": "Founder & Managing Director",
+    "quote": "A home is the most important investment a family makes. We build every residence with the same care, honesty, and precision we would want for our own families.",
+    "story": "Founded in 2004 in Maharashtra, Balaji Imperial has earned the trust of over 1,200 families by delivering on a single non-negotiable principle: complete transparency, superior construction quality, and on-time possession."
   },
   "team": [
     {
-      "name": "Sample Chief Architect",
-      "role": "Head of Architectural Design",
+      "name": "Sunil Joshi",
+      "role": "Principal Architect",
       "qualification": "Council of Architecture Accredited"
     },
     {
-      "name": "Sample VP of Civil Engineering",
-      "role": "Head of Structural Quality",
-      "qualification": "Structural Dynamics Specialist"
+      "name": "Rajesh Gaikwad",
+      "role": "Chief Structural Engineer",
+      "qualification": "M.Tech Structural Engineering"
     },
     {
-      "name": "Sample Client Services Director",
-      "role": "Head of Private Client Services",
-      "qualification": "VIP Residential Advisory"
+      "name": "Sneha Kulkarni",
+      "role": "Head of Customer Relations",
+      "qualification": "Client Relations & RERA Compliance"
     }
   ],
   "whyChooseUs": [
     {
       "code": "T-01",
-      "title": "Monolithic Form & Enduring Stone",
-      "subtitle": "Material Integrity That Weather Becomes Patina",
-      "description": "We reject cosmetic plaster and superficial veneer. Our developments are built with solid cast concrete, basalt foundations, and precision engineered stone.",
-      "metric": "Compressive Strength > M50 Grade"
+      "title": "Uncompromising Construction Quality",
+      "subtitle": "Earthquake-Resistant RCC & Engineered Structure",
+      "description": "We use earthquake-resistant monolithic RCC shear wall and frame construction, certified structural steel, and durable masonry designed to stand strong for generations.",
+      "metric": "Certified Earthquake-Resistant RCC"
     },
     {
       "code": "T-02",
-      "title": "Micro-Climate Solar Modulation",
-      "subtitle": "Wind Corridor & Monsoon Engineering",
-      "description": "Engineered specifically for Maharashtra climate regimes. Deep cantilevered balconies shield living salons from harsh western glare while drawing prevailing monsoon breezes.",
-      "metric": "Passive Thermal Delta -4°C"
+      "title": "Natural Light & Cross Ventilation",
+      "subtitle": "Homes Designed for Maharashtra's Climate",
+      "description": "Engineered with wide balconies and large windows that maximize daylight and fresh air circulation, keeping interiors bright, airy, and naturally cool.",
+      "metric": "100% Cross-Ventilated Homes"
     },
     {
       "code": "T-03",
-      "title": "Spatial Autonomy & Monumental Height",
-      "subtitle": "11'-6\" to 13'-0\" Ceiling Clearances",
-      "description": "True luxury is volumetric space and acoustic silence. We offer generous floor plates, acoustic glazing, and private elevator access directly to your personal foyer.",
-      "metric": "STC 48 Acoustic Glazing"
+      "title": "Spacious Layouts & High Ceilings",
+      "subtitle": "10.5 ft to 12.5 ft Clear Ceiling Heights",
+      "description": "True living comfort means generous room dimensions, sound-attenuating windows tailored to each residence, and open living spaces where your family can thrive.",
+      "metric": "10.5 ft – 12.5 ft Ceiling Heights"
     },
     {
       "code": "T-04",
-      "title": "Zero-Tolerance Structural Fidelity",
-      "subtitle": "100% MahaRERA Blueprint Adherence",
-      "description": "What is stamped on our municipal CAD blueprint is what gets poured on site. No altered carpet areas, no deferred delivery dates, and full financial transparency.",
-      "metric": "MahaRERA 100% Audit Track"
+      "title": "Committed Timelines & RERA Compliance",
+      "subtitle": "Delivered Exactly as Sanctioned",
+      "description": "Every flat is delivered with the exact approved carpet area and full title clarity. With strict MahaRERA adherence, your home purchase is safe and secure.",
+      "metric": "100% MahaRERA Track Record"
     }
   ],
   "testimonials": [
     {
-      "name": "Sample Homeowner A. Deshmukh",
-      "residence": "Imperial Heights (Tower A)",
-      "city": "Nanded, Maharashtra",
-      "quote": "The cross-ventilation and ceiling heights matched the CAD blueprint down to the inch. The acoustic insulation ensures our home feels completely calm."
+      "name": "Anand Deshmukh",
+      "residence": "Imperial Heights",
+      "city": "VIP Road, Nanded",
+      "quote": "The cross-ventilation and natural lighting are wonderful. The room sizes matched the floor plan down to the inch, and the handover was on time."
     },
     {
-      "name": "Sample Resident K. Patil",
+      "name": "Kiran Patil",
       "residence": "Imperial Residency",
-      "city": "Maharashtra",
-      "quote": "Handover was on the exact committed schedule. In over 20 years of real estate in Maharashtra, Balaji Imperial delivered unmatched structural honesty."
+      "city": "Station Road, Nanded",
+      "quote": "In over twenty years of living in Maharashtra, this is the most trustworthy developer I have worked with. Clean paperwork and zero delays."
     },
     {
-      "name": "Sample Investor S. Kulkarni",
+      "name": "Suresh Kulkarni",
       "residence": "Imperial Crown",
-      "city": "Maharashtra",
-      "quote": "The quality of marble, high-grade aluminium window sections, and plumbing is top-tier. A true collector's property."
+      "city": "Taroda Road, Nanded",
+      "quote": "The quality of marble flooring, reliable high-speed lifts, and electrical fittings is first-class. A truly well-built home for our family."
     }
   ],
   "timeline": [
-    { "year": "2004", "milestone": "Founded in Maharashtra with inaugural residential enclave" },
-    { "year": "2010", "milestone": "Delivered 1 Million sq.ft milestone across 8 boutique projects" },
-    { "year": "2017", "milestone": "Pioneered post-tensioned beam-less slab designs in regional hubs" },
-    { "year": "2023", "milestone": "Surpassed 3.5 Million sq.ft and 1,200 happy resident families" },
-    { "year": "2026", "milestone": "Flagship sky mansion and botanical estate developments underway" }
+    {
+      "year": "2004",
+      "milestone": "Founded in Maharashtra with inaugural residential enclave"
+    },
+    {
+      "year": "2010",
+      "milestone": "Delivered 1 Million sq.ft milestone across 8 completed projects"
+    },
+    {
+      "year": "2017",
+      "milestone": "Introduced modern earthquake-resistant RCC shear-wall construction"
+    },
+    {
+      "year": "2023",
+      "milestone": "Surpassed 3.5 Million sq.ft and welcomed over 1,200 happy families"
+    },
+    {
+      "year": "2026",
+      "milestone": "Flagship sky residences and gated villa communities underway"
+    }
   ],
-  "showSampleNotice": true
+  "showSampleNotice": false
 }

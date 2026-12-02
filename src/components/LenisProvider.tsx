@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Lenis from "lenis";
 
 export default function LenisProvider({
   children,
@@ -14,29 +13,45 @@ export default function LenisProvider({
       return;
     }
 
-    const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+    let lenisInstance: { raf: (time: number) => void; destroy: () => void } | null = null;
+    let animId: number | null = null;
+    let isMounted = true;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (!isMounted) return;
+
+      const lenis = new Lenis({
+        duration: 1.25,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.5,
+      });
+
+      lenisInstance = lenis;
+
+      function raf(time: number) {
+        lenis.raf(time);
+        animId = requestAnimationFrame(raf);
+      }
+
+      animId = requestAnimationFrame(raf);
+
+      // Provide global access for scroll-to triggers
+      (window as unknown as { lenis: unknown }).lenis = lenis;
     });
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const animId = requestAnimationFrame(raf);
-
-    // Provide global access for scroll-to triggers
-    (window as unknown as { lenis: Lenis }).lenis = lenis;
-
     return () => {
-      cancelAnimationFrame(animId);
-      lenis.destroy();
+      isMounted = false;
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+      }
+      if (lenisInstance) {
+        lenisInstance.destroy();
+      }
+      delete (window as unknown as { lenis?: unknown }).lenis;
     };
   }, []);
 

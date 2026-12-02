@@ -2,14 +2,27 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { MessageSquare, Menu, X, ArrowUpRight } from "lucide-react";
-import { site, getWhatsAppUrl } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { MessageSquare, Menu, X, Phone, Calendar } from "lucide-react";
+import { site, getWhatsAppUrl, getPhoneTel } from "@/lib/site";
+import { useEnquiry } from "@/components/EnquiryContext";
 
 export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { openEnquiryModal } = useEnquiry();
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  useEffect(() => {
+    document
+      .querySelector('[data-mobile-tabs] [aria-current="page"]')
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
   const lastScrollY = useRef(0);
+  const phoneTel = getPhoneTel();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,25 +34,46 @@ export default function Navbar() {
         setIsScrolled(false);
       }
 
-      if (currentScrollY > lastScrollY.current && currentScrollY > 120) {
+      if (document.documentElement.dataset.jumpLock === "1") {
         setIsVisible(false);
-      } else {
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      if (currentScrollY <= 120) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 2) {
+        setIsVisible(false);
+      } else if (currentScrollY < lastScrollY.current - 2) {
         setIsVisible(true);
       }
 
       lastScrollY.current = currentScrollY;
     };
 
+    const onJumpLock = (e: Event) => {
+      const locked = (e as CustomEvent<boolean>).detail;
+      if (locked) {
+        setIsVisible(false);
+      } else {
+        lastScrollY.current = window.scrollY;
+      }
+    };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("nav-jump-lock", onJumpLock);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("nav-jump-lock", onJumpLock);
+    };
   }, []);
 
   const navLinks = [
-    { name: "Projects", href: "/projects", code: "01" },
-    { name: "Floor Plans", href: "/floor-plans", code: "02" },
-    { name: "Gallery", href: "/gallery", code: "03" },
-    { name: "About", href: "/about", code: "04" },
-    { name: "Contact", href: "/contact", code: "05" },
+    { name: "Home", short: "Home", href: "/", code: "01" },
+    { name: "Projects", short: "Projects", href: "/projects", code: "02" },
+    { name: "About", short: "About", href: "/about", code: "03" },
+    { name: "Contact", short: "Contact", href: "/contact", code: "04" },
   ];
 
   const whatsappUrl = getWhatsAppUrl();
@@ -47,15 +81,13 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        } ${
-          isScrolled
-            ? "bg-[#0A1628]/92 backdrop-blur-md border-b border-[#1F3A5F]/40 shadow-[0_4px_30px_rgba(5,11,20,0.5)] py-3.5"
-            : "bg-transparent border-b border-[#1F3A5F]/20 py-5 sm:py-6"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
+          } ${isScrolled
+            ? "bg-[#F3EEE4]/92 backdrop-blur-md border-b border-[#1F3A5F]/20 shadow-[0_1px_0_rgba(184,146,74,0.35),0_8px_24px_-12px_rgba(10,22,40,0.35)] pt-1.5 lg:pt-3 pb-0"
+            : "bg-[#F3EEE4]/90 backdrop-blur-md border-b border-[#1F3A5F]/20 py-3 lg:pt-4 lg:pb-0"
+          }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-1 overflow-hidden lg:overflow-visible transition-all duration-300 lg:max-h-none lg:opacity-100 ${isScrolled ? "max-h-0 opacity-0" : "max-h-16 opacity-100"}`}>
           <div className="flex items-center justify-between">
             {/* Architectural Logo from site.json */}
             <Link
@@ -64,75 +96,128 @@ export default function Navbar() {
               data-cursor="HOME"
             >
               <div className="relative w-8 h-8 sm:w-9 sm:h-9 border border-[#B8924A]/60 flex items-center justify-center transition-all duration-300 group-hover:border-[#B8924A]">
-                <div className="absolute inset-0.5 border border-[#1F3A5F]/50 pointer-events-none" />
-                <span className="font-serif text-[#F3EEE4] text-lg sm:text-xl font-medium tracking-tight">
+                <div className="absolute inset-0.5 border border-[#1F3A5F]/25 pointer-events-none" />
+                <span className="font-serif text-[#0A1628] text-lg sm:text-xl font-medium tracking-tight">
                   {site.brandMonogram}
                 </span>
                 <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-[#B8924A]" />
               </div>
 
               <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl tracking-[0.12em] uppercase text-[#F3EEE4] font-medium leading-none">
+                <span className="font-serif text-lg sm:text-xl tracking-[0.12em] uppercase text-[#0A1628] font-medium leading-none">
                   {site.companyName}
                 </span>
-                <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] text-[#B8924A] uppercase mt-1 leading-none">
+                <span className="hidden 2xl:block whitespace-nowrap font-mono text-xs tracking-[0.16em] text-[#7A5A22] uppercase mt-1 leading-none">
                   Est. {site.establishedYear} • {site.state}
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center space-x-3 xl:space-x-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="group relative py-1 text-xs sm:text-[13px] tracking-[0.16em] uppercase text-[#F3EEE4]/70 hover:text-[#F3EEE4] transition-colors"
+                  className={`group relative py-1 whitespace-nowrap text-xs sm:text-[13px] tracking-[0.1em] uppercase transition-colors ${isActive(link.href)
+                      ? "text-[#0A1628] font-semibold"
+                      : "text-[#0A1628]/70 hover:text-[#0A1628]"
+                    }`}
                 >
-                  <span className="font-mono text-[9px] text-[#B8924A] mr-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
-                    {link.code}
-                  </span>
                   <span>{link.name}</span>
-                  <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#B8924A] transition-all duration-300 group-hover:w-full" />
+                  <span
+                    className={`absolute bottom-0 left-0 h-[1px] bg-[#B8924A] transition-all duration-300 group-hover:w-full ${isActive(link.href) ? "w-full" : "w-0"
+                      }`}
+                  />
                 </Link>
               ))}
             </nav>
 
-            {/* Action Buttons: WhatsApp & Mobile Trigger */}
-            <div className="flex items-center space-x-3 sm:space-x-4">
+            {/* Action Buttons: Click-to-Call, WhatsApp & Schedule Visit */}
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              {/* Click-to-Call Button (Desktop & Tablet) */}
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative inline-flex items-center space-x-2 px-3.5 sm:px-4 py-2 border border-[#B8924A] bg-[#B8924A]/10 hover:bg-[#B8924A] text-[#B8924A] hover:text-[#0A1628] transition-all duration-300 rounded-none shadow-[0_0_15px_rgba(184,146,74,0.15)]"
-                data-cursor="CHAT"
+                href={phoneTel}
+                aria-label={`Call Balaji Imperial: ${site.phoneDisplay}`}
+                className="hidden 2xl:inline-flex items-center space-x-2 whitespace-nowrap px-3 py-1.5 border border-[#1F3A5F]/20 hover:border-[#B8924A] bg-[#F3EEE4] text-[#0A1628] hover:text-[#7A5A22] transition-colors"
+                data-cursor="CALL"
               >
-                <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:scale-110" />
-                <span className="font-mono text-xs tracking-[0.15em] uppercase font-semibold">
-                  WhatsApp
+                <Phone className="w-3.5 h-3.5 text-[#7A5A22]" />
+                <span className="font-mono text-xs tracking-wider font-semibold">
+                  {site.phoneDisplay}
                 </span>
-                <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
 
-              {/* Mobile Menu Trigger */}
+              {/* Schedule Visit Trigger */}
+              <button
+                type="button"
+                onClick={() => openEnquiryModal({ mode: "visit" })}
+                className="hidden sm:inline-flex items-center space-x-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#0A1628] text-[#F3EEE4] hover:bg-[#16243A] border border-[#B8924A]/60 transition-all font-mono text-xs tracking-[0.14em] uppercase font-bold whitespace-nowrap"
+                data-cursor="VISIT"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#D4AF67]" />
+                <span>Book Visit</span>
+              </button>
+
+              {/* Mobile: quick call button (replaces the hamburger) */}
+              <a
+                href={phoneTel}
+                aria-label="Call sales desk"
+                className="lg:hidden inline-flex items-center gap-2 px-3 py-2 bg-[#0A1628] text-[#F3EEE4] border border-[#B8924A]/60 font-mono text-xs tracking-[0.14em] uppercase font-bold"
+              >
+                <Phone className="w-4 h-4 text-[#D4AF67]" />
+                <span>Call</span>
+              </a>
+
+              {/* Mobile Menu Trigger (now hidden) */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 text-[#F3EEE4]/80 hover:text-[#B8924A] border border-[#1F3A5F]/40 hover:border-[#B8924A]/60 transition-colors"
+                className="hidden items-center gap-2 px-3 py-2 text-[#0A1628]/80 hover:text-[#B8924A] border border-[#1F3A5F]/20 hover:border-[#B8924A]/60 transition-colors"
                 aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? (
-                  <X className="w-5 h-5 text-[#B8924A]" />
+                  <X className="w-5 h-5 text-[#7A5A22]" />
                 ) : (
                   <Menu className="w-5 h-5" />
                 )}
+                <span className="font-mono text-xs tracking-[0.14em] uppercase font-bold">
+                  {mobileMenuOpen ? "Close" : "Menu"}
+                </span>
               </button>
             </div>
           </div>
         </div>
 
+        {/* Mobile Tab Strip */}
+        <div className="lg:hidden relative mt-0">
+          <nav
+            aria-label="Primary"
+            data-mobile-tabs
+            className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <ul className="flex items-stretch justify-between px-2 sm:px-6 pb-0">
+              {navLinks.map((link) => (
+                <li key={link.name} className="flex-1 min-w-fit">
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`relative flex w-full items-center justify-center px-1 py-2.5 font-sans text-[11.5px] min-[400px]:text-[12px] tracking-[0.12em] min-[400px]:tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
+                      isActive(link.href)
+                        ? "text-[#0A1628] font-semibold after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-8 after:-translate-x-1/2 after:bg-[#B8924A]"
+                        : "text-[#0A1628]/60 active:text-[#7A5A22]"
+                    }`}
+                  >
+                    {link.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
         {/* Blueprint Horizon Line */}
-        <div className="w-full h-[1px] bg-[#1F3A5F]/30 relative mt-3 sm:mt-3.5">
+        <div className="w-full h-[1px] bg-[#1F3A5F]/30 relative mt-0 lg:mt-3.5">
           <div className="absolute left-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
           <div className="absolute right-1/4 top-0 -translate-y-1/2 w-1.5 h-1.5 bg-[#B8924A]/50 rounded-full" />
         </div>
@@ -140,15 +225,14 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       <div
-        className={`fixed inset-0 z-40 bg-[#0A1628]/98 backdrop-blur-xl transition-all duration-500 lg:hidden blueprint-grid-dark flex flex-col justify-between p-6 pt-28 ${
-          mobileMenuOpen
+        className={`fixed inset-0 z-40 bg-[#F3EEE4]/98 backdrop-blur-xl transition-all duration-500 lg:hidden flex flex-col justify-between p-6 pt-28 ${mobileMenuOpen
             ? "opacity-100 pointer-events-auto translate-y-0"
             : "opacity-0 pointer-events-none -translate-y-8"
-        }`}
+          }`}
       >
         <div className="space-y-6">
-          <div className="border-b border-[#1F3A5F]/40 pb-4">
-            <span className="font-mono text-[10px] tracking-[0.25em] text-[#B8924A] uppercase">
+          <div className="border-b border-[#1F3A5F]/20 pb-4">
+            <span className="font-mono text-xs tracking-[0.16em] text-[#7A5A22] uppercase">
               ARCHITECTURAL DIRECTORY
             </span>
           </div>
@@ -159,13 +243,10 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="group flex items-baseline justify-between py-2 border-b border-[#1F3A5F]/20 text-[#F3EEE4] hover:text-[#B8924A] transition-colors"
+                className="group flex items-baseline justify-between py-2 border-b border-[#1F3A5F]/20 text-[#0A1628] hover:text-[#B8924A] transition-colors"
               >
                 <span className="font-serif text-2xl tracking-wide">
                   {link.name}
-                </span>
-                <span className="font-mono text-xs text-[#B8924A] opacity-70">
-                  REF. {link.code}
                 </span>
               </Link>
             ))}
@@ -173,22 +254,46 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Drawer Footer */}
-        <div className="border-t border-[#1F3A5F]/40 pt-6 space-y-4">
-          <div className="flex justify-between items-center text-[#F3EEE4]/60 font-mono text-[10px] tracking-wider">
+        <div className="border-t border-[#1F3A5F]/20 pt-5 space-y-3">
+          <div className="flex justify-between items-center text-[#0A1628]/60 font-mono text-xs tracking-wider">
             <span>
               {site.officeAddress.city.toUpperCase()} • {site.officeAddress.coordinates}
             </span>
-            <span>MAHARERA: {site.reraNumber}</span>
+            <span>RERA: {site.reraNumber}</span>
           </div>
 
+          {/* Click to Call on Mobile Menu */}
+          <a
+            href={phoneTel}
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full flex items-center justify-center space-x-2 py-3 bg-[#FAF7F2] border border-[#B8924A] text-[#0A1628] font-mono text-xs tracking-[0.16em] uppercase font-bold hover:bg-[#B8924A] transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#7A5A22]" />
+            <span>Call Sales Desk: {site.phoneDisplay}</span>
+          </a>
+
+          {/* Book Visit / Schedule Walkthrough */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openEnquiryModal({ mode: "visit" });
+            }}
+            className="w-full flex items-center justify-center space-x-2 py-3 bg-[#0A1628] text-[#F3EEE4] font-mono text-xs tracking-[0.16em] uppercase font-bold hover:bg-[#16243A] transition-colors"
+          >
+            <Calendar className="w-4 h-4 text-[#D4AF67]" />
+            <span>Schedule Private Site Visit</span>
+          </button>
+
+          {/* WhatsApp Direct */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
-            className="w-full flex items-center justify-center space-x-2 py-3.5 bg-[#B8924A] text-[#0A1628] font-mono text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#D4AF67] transition-colors"
+            className="w-full flex items-center justify-center space-x-2 py-3 bg-[#0A1628] hover:bg-[#16243A] text-[#F3EEE4] font-mono text-xs tracking-[0.16em] uppercase font-bold border border-[#B8924A]/40 transition-colors"
           >
-            <MessageSquare className="w-4 h-4" />
+            <MessageSquare className="w-4 h-4 text-[#D4AF67]" />
             <span>Connect on WhatsApp</span>
           </a>
         </div>

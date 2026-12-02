@@ -50,7 +50,7 @@ export default function FeaturedHorizontalProjects({
           <div className="space-y-3">
             <div className="flex items-center space-x-2 font-mono text-[11px] text-[#B8924A] tracking-widest uppercase">
               <span>SECTION 05</span>
-              <span>{"//"}</span>
+              <span className="hidden sm:inline">{"//"}</span>
               <span>HORIZONTAL RESIDENTIAL GALLERY</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight">
@@ -64,11 +64,10 @@ export default function FeaturedHorizontalProjects({
             <button
               onClick={() => scrollBy(-420)}
               disabled={!canScrollLeft}
-              className={`p-3 border transition-all ${
-                canScrollLeft
+              className={`p-3 border transition-all ${canScrollLeft
                   ? "border-[#B8924A] text-[#B8924A] hover:bg-[#B8924A] hover:text-[#0A1628]"
                   : "border-[#1F3A5F]/40 text-[#F3EEE4]/30 cursor-not-allowed"
-              }`}
+                }`}
               aria-label="Scroll left in gallery"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -77,11 +76,10 @@ export default function FeaturedHorizontalProjects({
             <button
               onClick={() => scrollBy(420)}
               disabled={!canScrollRight}
-              className={`p-3 border transition-all ${
-                canScrollRight
+              className={`p-3 border transition-all ${canScrollRight
                   ? "border-[#B8924A] text-[#B8924A] hover:bg-[#B8924A] hover:text-[#0A1628]"
                   : "border-[#1F3A5F]/40 text-[#F3EEE4]/30 cursor-not-allowed"
-              }`}
+                }`}
               aria-label="Scroll right in gallery"
             >
               <ArrowRight className="w-5 h-5" />
@@ -139,9 +137,8 @@ export default function FeaturedHorizontalProjects({
 
                 {/* Status Tag */}
                 <div
-                  className={`absolute top-4 left-4 z-10 px-2.5 py-1 font-mono text-[10px] tracking-widest uppercase font-semibold ${
-                    statusColors[project.status]
-                  }`}
+                  className={`absolute top-4 left-4 z-10 px-2.5 py-1 font-mono text-[10px] tracking-widest uppercase font-semibold ${statusColors[project.status]
+                    }`}
                 >
                   {project.status}
                 </div>

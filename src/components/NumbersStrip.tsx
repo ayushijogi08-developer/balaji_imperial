@@ -79,65 +79,65 @@ export default function NumbersStrip() {
     <section
       id="numbers"
       ref={containerRef}
-      className="relative bg-[#060D18] text-[#F3EEE4] py-14 border-y border-[#1F3A5F]/40 blueprint-grid-dark grain-overlay"
+      className="relative bg-[#EAE2D3] text-[#0A1628] py-10 lg:py-14 border-y border-[#0A1628]/10 "
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Blueprint Dimension Axis */}
-        <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#1F3A5F]/30 font-mono text-[10px] text-[#B8924A] tracking-widest uppercase">
+        <div className="hidden items-center justify-between pb-4 mb-8 sm:mb-12 border-b border-[#0A1628]/10 font-mono text-xs text-[#7A5A22] tracking-[0.14em] uppercase">
           <span>STRUCTURAL TRACK RECORD // {site.companyName.toUpperCase()}</span>
-          <span>EST. {site.establishedYear} • {site.state.toUpperCase()}</span>
+          <span className="text-[#0A1628]/60">EST. {site.establishedYear} • {site.state.toUpperCase()}</span>
         </div>
 
         {/* 4 Numbers Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-[#1F3A5F]/40 text-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-[#0A1628]/10 text-center">
           {/* 1. Years of Experience */}
-          <div className="p-4 flex flex-col items-center justify-center space-y-1">
-            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight">
+          <div className="p-4 sm:p-6 flex flex-col items-center justify-center space-y-1.5">
+            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#0A1628] font-normal tracking-tight">
               {countYears}+
             </div>
-            <div className="font-mono text-xs tracking-wider text-[#B8924A] uppercase mt-1">
+            <div className="font-mono text-[13px] font-medium tracking-wider text-[#0A1628]/80 uppercase mt-1">
               Years of Experience
             </div>
-            <div className="font-mono text-[10px] text-[#F3EEE4]/50">
-              Architectural Mastery
+            <div className="font-sans text-sm text-[#0A1628]/70">
+              Trusted Construction
             </div>
           </div>
 
           {/* 2. Projects Completed */}
-          <div className="p-4 flex flex-col items-center justify-center space-y-1">
-            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight">
+          <div className="p-4 sm:p-6 flex flex-col items-center justify-center space-y-1.5">
+            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#0A1628] font-normal tracking-tight">
               {countProjects}+
             </div>
-            <div className="font-mono text-xs tracking-wider text-[#B8924A] uppercase mt-1">
+            <div className="font-mono text-[13px] font-medium tracking-wider text-[#0A1628]/80 uppercase mt-1">
               Projects Completed
             </div>
-            <div className="font-mono text-[10px] text-[#F3EEE4]/50">
-              Delivered Landmarks
+            <div className="font-sans text-sm text-[#0A1628]/70">
+              Homes Handed Over
             </div>
           </div>
 
           {/* 3. Happy Families */}
-          <div className="p-4 flex flex-col items-center justify-center space-y-1">
-            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight">
+          <div className="p-4 sm:p-6 flex flex-col items-center justify-center space-y-1.5">
+            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#0A1628] font-normal tracking-tight">
               {countFamilies.toLocaleString()}+
             </div>
-            <div className="font-mono text-xs tracking-wider text-[#B8924A] uppercase mt-1">
+            <div className="font-mono text-[13px] font-medium tracking-wider text-[#0A1628]/80 uppercase mt-1">
               Happy Families
             </div>
-            <div className="font-mono text-[10px] text-[#F3EEE4]/50">
-              Living in Sanctuaries
+            <div className="font-sans text-sm text-[#0A1628]/70">
+              Delighted Homeowners
             </div>
           </div>
 
           {/* 4. Sq Ft Built */}
-          <div className="p-4 flex flex-col items-center justify-center space-y-1">
-            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3EEE4] font-normal tracking-tight">
+          <div className="p-4 sm:p-6 flex flex-col items-center justify-center space-y-1.5">
+            <div className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#0A1628] font-normal tracking-tight">
               {countSqFt}M+
             </div>
-            <div className="font-mono text-xs tracking-wider text-[#B8924A] uppercase mt-1">
+            <div className="font-mono text-[13px] font-medium tracking-wider text-[#0A1628]/80 uppercase mt-1">
               Sq.Ft Constructed
             </div>
-            <div className="font-mono text-[10px] text-[#B8924A] font-semibold">
+            <div className="font-sans text-sm text-[#7A5A22] font-semibold">
               {countCompliance}% MahaRERA On-Time
             </div>
           </div>

@@ -28,7 +28,7 @@ function formatAmountLabel(val: number): string {
     return `₹${cr} Cr`;
   }
   const lakh = (val / 100000).toFixed(1).replace(/\.0$/, "");
-  return `₹${lakh} Lakhs`;
+  return `₹${lakh} L`;
 }
 
 // Smooth animated number hook
@@ -103,7 +103,7 @@ export default function HomeLoanCalculator({
       monthlyEmi: Math.round(emi),
       totalInterest: Math.round(interest),
       totalPayment: Math.round(total),
-      principalRatio: Math.max(5, Math.min(95, ratio)),
+      principalRatio: ratio,
     };
   }, [amount, rate, tenureYears]);
 
@@ -113,7 +113,7 @@ export default function HomeLoanCalculator({
   const animatedTotalPayment = useAnimatedNumber(totalPayment);
 
   const handleWhatsAppWithQuote = () => {
-    const msg = `Hello ${site.companyName},\n\nI calculated a Home Loan EMI on your website:\n• Loan Amount: ${formatINR(amount)}\n• Interest Rate: ${rate}% p.a.\n• Tenure: ${tenureYears} Years\n• Estimated Monthly EMI: ${formatINR(monthlyEmi)}\n\nPlease connect me with your preferred banking partners (SBI, HDFC, ICICI) for luxury residence financing.`;
+    const msg = `Hello ${site.companyName},\n\nI calculated a Home Loan EMI on your website:\n• Loan Amount: ${formatINR(amount)}\n• Interest Rate: ${rate}% p.a.\n• Tenure: ${tenureYears} Years\n• Estimated Monthly EMI: ${formatINR(monthlyEmi)}\n\nPlease tell me which banks you work with for home loans and what documents I need.`;
     window.open(getWhatsAppUrl(msg), "_blank");
   };
 
@@ -125,28 +125,28 @@ export default function HomeLoanCalculator({
 
   return (
     <div
-      className={`border border-[#1F3A5F]/70 bg-[#0A1628]/95 text-[#F3EEE4] backdrop-blur-md relative overflow-hidden ${
+      className={`border border-[#1F3A5F]/30 bg-[#F3EEE4]/95 text-[#0A1628] backdrop-blur-md relative overflow-hidden ${
         compact ? "p-4 sm:p-5" : "p-6 sm:p-8"
       } ${className}`}
       data-cursor="CALC"
     >
       {/* CAD Decorative Corner Crosses */}
-      <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-[#B8924A]" />
-      <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-[#B8924A]" />
-      <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-[#B8924A]" />
-      <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-[#B8924A]" />
+      <div className="hidden absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-[#B8924A]" />
+      <div className="hidden absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-[#B8924A]" />
+      <div className="hidden absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-[#B8924A]" />
+      <div className="hidden absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-[#B8924A]" />
 
       {/* Widget Header */}
-      <div className="flex items-center justify-between border-b border-[#1F3A5F]/50 pb-4 mb-6">
+      <div className="flex items-center justify-between border-b border-[#1F3A5F]/25 pb-4 mb-6">
         <div className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-none border border-[#B8924A]/60 bg-[#B8924A]/10 flex items-center justify-center text-[#B8924A]">
+          <div className="w-8 h-8 rounded-none border border-[#B8924A]/60 bg-[#B8924A]/10 flex items-center justify-center text-[#7A5A22]">
             <Calculator className="w-4 h-4" />
           </div>
           <div>
-            <span className="font-mono text-[9px] tracking-[0.25em] text-[#B8924A] uppercase block font-semibold">
-              MORTGAGE ESTIMATOR
+            <span className="font-mono text-xs tracking-[0.16em] text-[#7A5A22] uppercase block font-semibold">
+              LOAN ESTIMATE
             </span>
-            <h3 className="font-serif text-lg sm:text-xl text-[#F3EEE4] font-medium leading-tight">
+            <h3 className="font-serif text-lg sm:text-xl text-[#0A1628] font-medium leading-tight">
               Home Loan EMI Calculator
             </h3>
           </div>
@@ -154,7 +154,7 @@ export default function HomeLoanCalculator({
 
         <button
           onClick={handleReset}
-          className="text-[#F3EEE4]/50 hover:text-[#B8924A] transition-colors p-1"
+          className="text-[#0A1628]/50 hover:text-[#B8924A] transition-colors p-1"
           title="Reset to Defaults"
           aria-label="Reset Calculator"
         >
@@ -167,11 +167,11 @@ export default function HomeLoanCalculator({
         {/* 1. Loan Amount Slider */}
         <div className="space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-mono text-[11px] text-[#F3EEE4]/70 uppercase tracking-wider flex items-center gap-1.5">
-              <IndianRupee className="w-3.5 h-3.5 text-[#B8924A]" />
+            <span className="font-mono text-[13px] text-[#0A1628]/70 uppercase tracking-wider flex items-center gap-1.5">
+              <IndianRupee className="w-3.5 h-3.5 text-[#7A5A22]" />
               Loan Amount
             </span>
-            <span className="font-mono font-bold text-sm sm:text-base text-[#B8924A]">
+            <span className="font-mono font-bold text-sm sm:text-base text-[#7A5A22]">
               {formatINR(amount)}
             </span>
           </div>
@@ -188,36 +188,36 @@ export default function HomeLoanCalculator({
           />
 
           {/* Quick preset buttons */}
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#F3EEE4]/50 pt-1">
-            <span>₹10 L</span>
-            <div className="flex space-x-1.5">
+          <div className="flex items-center justify-between text-xs font-mono text-[#0A1628]/50 pt-1">
+            <span className="hidden sm:inline">₹10 L</span>
+            <div className="flex w-full sm:w-auto gap-1.5">
               {[4000000, 7500000, 12500000, 25000000].map((preset) => (
                 <button
                   key={preset}
                   type="button"
                   onClick={() => setAmount(preset)}
-                  className={`px-1.5 py-0.5 border text-[9px] transition-colors ${
+                  className={`flex-1 sm:flex-none px-1.5 py-1.5 sm:py-0.5 border text-xs text-center whitespace-nowrap transition-colors ${
                     amount === preset
-                      ? "border-[#B8924A] text-[#B8924A] bg-[#B8924A]/10 font-bold"
-                      : "border-[#1F3A5F]/60 hover:border-[#B8924A]/60 text-[#F3EEE4]/60"
+                      ? "border-[#B8924A] text-[#7A5A22] bg-[#B8924A]/10 font-bold"
+                      : "border-[#1F3A5F]/25 hover:border-[#B8924A]/60 text-[#0A1628]/60"
                   }`}
                 >
                   {formatAmountLabel(preset)}
                 </button>
               ))}
             </div>
-            <span>₹5 Cr</span>
+            <span className="hidden sm:inline">₹5 Cr</span>
           </div>
         </div>
 
         {/* 2. Interest Rate Slider */}
         <div className="space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-mono text-[11px] text-[#F3EEE4]/70 uppercase tracking-wider flex items-center gap-1.5">
-              <Percent className="w-3.5 h-3.5 text-[#B8924A]" />
+            <span className="font-mono text-[13px] text-[#0A1628]/70 uppercase tracking-wider flex items-center gap-1.5">
+              <Percent className="w-3.5 h-3.5 text-[#7A5A22]" />
               Interest Rate (p.a.)
             </span>
-            <span className="font-mono font-bold text-sm sm:text-base text-[#B8924A]">
+            <span className="font-mono font-bold text-sm sm:text-base text-[#7A5A22]">
               {rate.toFixed(2)}%
             </span>
           </div>
@@ -233,36 +233,36 @@ export default function HomeLoanCalculator({
             aria-label="Interest Rate Slider"
           />
 
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#F3EEE4]/50 pt-1">
-            <span>6.5%</span>
-            <div className="flex space-x-1.5">
+          <div className="flex items-center justify-between text-xs font-mono text-[#0A1628]/50 pt-1">
+            <span className="hidden sm:inline">6.5%</span>
+            <div className="flex w-full sm:w-auto gap-1.5">
               {[7.5, 8.25, 8.5, 9.0].map((pRate) => (
                 <button
                   key={pRate}
                   type="button"
                   onClick={() => setRate(pRate)}
-                  className={`px-1.5 py-0.5 border text-[9px] transition-colors ${
+                  className={`flex-1 sm:flex-none px-1.5 py-1.5 sm:py-0.5 border text-xs text-center whitespace-nowrap transition-colors ${
                     Math.abs(rate - pRate) < 0.01
-                      ? "border-[#B8924A] text-[#B8924A] bg-[#B8924A]/10 font-bold"
-                      : "border-[#1F3A5F]/60 hover:border-[#B8924A]/60 text-[#F3EEE4]/60"
+                      ? "border-[#B8924A] text-[#7A5A22] bg-[#B8924A]/10 font-bold"
+                      : "border-[#1F3A5F]/25 hover:border-[#B8924A]/60 text-[#0A1628]/60"
                   }`}
                 >
                   {pRate}%
                 </button>
               ))}
             </div>
-            <span>14.0%</span>
+            <span className="hidden sm:inline">14.0%</span>
           </div>
         </div>
 
         {/* 3. Tenure Years Slider */}
         <div className="space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-mono text-[11px] text-[#F3EEE4]/70 uppercase tracking-wider flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#B8924A]" />
+            <span className="font-mono text-[13px] text-[#0A1628]/70 uppercase tracking-wider flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#7A5A22]" />
               Tenure (Years)
             </span>
-            <span className="font-mono font-bold text-sm sm:text-base text-[#B8924A]">
+            <span className="font-mono font-bold text-sm sm:text-base text-[#7A5A22]">
               {tenureYears} Years ({tenureYears * 12} Mos)
             </span>
           </div>
@@ -278,39 +278,39 @@ export default function HomeLoanCalculator({
             aria-label="Tenure Years Slider"
           />
 
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#F3EEE4]/50 pt-1">
-            <span>1 Yr</span>
-            <div className="flex space-x-1.5">
+          <div className="flex items-center justify-between text-xs font-mono text-[#0A1628]/50 pt-1">
+            <span className="hidden sm:inline">1 Yr</span>
+            <div className="flex w-full sm:w-auto gap-1.5">
               {[10, 15, 20, 25, 30].map((pTenure) => (
                 <button
                   key={pTenure}
                   type="button"
                   onClick={() => setTenureYears(pTenure)}
-                  className={`px-1.5 py-0.5 border text-[9px] transition-colors ${
+                  className={`flex-1 sm:flex-none px-1.5 py-1.5 sm:py-0.5 border text-xs text-center whitespace-nowrap transition-colors ${
                     tenureYears === pTenure
-                      ? "border-[#B8924A] text-[#B8924A] bg-[#B8924A]/10 font-bold"
-                      : "border-[#1F3A5F]/60 hover:border-[#B8924A]/60 text-[#F3EEE4]/60"
+                      ? "border-[#B8924A] text-[#7A5A22] bg-[#B8924A]/10 font-bold"
+                      : "border-[#1F3A5F]/25 hover:border-[#B8924A]/60 text-[#0A1628]/60"
                   }`}
                 >
                   {pTenure}Y
                 </button>
               ))}
             </div>
-            <span>30 Yrs</span>
+            <span className="hidden sm:inline">30 Yrs</span>
           </div>
         </div>
       </div>
 
       {/* Animated Results Block */}
-      <div className="mt-7 pt-5 border-t border-[#1F3A5F]/60 space-y-4">
+      <div className="mt-7 pt-5 border-t border-[#1F3A5F]/25 space-y-4">
         {/* Big Highlighted Monthly EMI */}
-        <div className="p-4 bg-[#0E1E36]/90 border border-[#B8924A]/40 text-center relative overflow-hidden">
-          <div className="font-mono text-[10px] text-[#B8924A] uppercase tracking-[0.2em] mb-1">
+        <div className="p-4 bg-[#FBF8F2]/90 border border-[#B8924A]/40 text-center relative overflow-hidden">
+          <div className="font-mono text-xs text-[#7A5A22] uppercase tracking-[0.16em] mb-1">
             ESTIMATED MONTHLY INSTALLMENT (EMI)
           </div>
-          <div className="font-serif text-3xl sm:text-4xl text-[#F3EEE4] font-semibold tracking-tight">
+          <div className="font-serif text-3xl sm:text-4xl text-[#0A1628] font-semibold tracking-tight">
             {formatINR(animatedMonthlyEmi)}
-            <span className="font-mono text-xs font-normal text-[#F3EEE4]/60 ml-1.5">/ mo</span>
+            <span className="font-mono text-xs font-normal text-[#0A1628]/60 ml-1.5">/ mo</span>
           </div>
         </div>
 
@@ -328,7 +328,7 @@ export default function HomeLoanCalculator({
               title={`Interest: ${100 - principalRatio}%`}
             />
           </div>
-          <div className="flex justify-between items-center font-mono text-[10px] text-[#F3EEE4]/60">
+          <div className="flex justify-between items-center font-mono text-xs text-[#0A1628]/60">
             <span className="flex items-center gap-1.5">
               <span className="w-2 h-2 bg-[#B8924A] inline-block" />
               Principal: {principalRatio}% ({formatINR(amount)})
@@ -342,19 +342,19 @@ export default function HomeLoanCalculator({
 
         {/* Metric Summary Breakdown */}
         <div className="grid grid-cols-2 gap-3 pt-1">
-          <div className="border border-[#1F3A5F]/50 bg-[#0A1628]/60 p-2.5">
-            <span className="font-mono text-[9px] text-[#F3EEE4]/50 uppercase block">
+          <div className="border border-[#1F3A5F]/25 bg-[#F3EEE4]/60 p-2.5">
+            <span className="font-mono text-xs text-[#0A1628]/50 uppercase block">
               Total Interest Payable
             </span>
-            <span className="font-mono text-xs sm:text-sm text-[#F3EEE4] font-semibold">
+            <span className="font-mono text-xs sm:text-sm text-[#0A1628] font-semibold">
               {formatINR(animatedTotalInterest)}
             </span>
           </div>
-          <div className="border border-[#1F3A5F]/50 bg-[#0A1628]/60 p-2.5">
-            <span className="font-mono text-[9px] text-[#F3EEE4]/50 uppercase block">
+          <div className="border border-[#1F3A5F]/25 bg-[#F3EEE4]/60 p-2.5">
+            <span className="font-mono text-xs text-[#0A1628]/50 uppercase block">
               Total Payable (P + I)
             </span>
-            <span className="font-mono text-xs sm:text-sm text-[#B8924A] font-semibold">
+            <span className="font-mono text-xs sm:text-sm text-[#7A5A22] font-semibold">
               {formatINR(animatedTotalPayment)}
             </span>
           </div>
@@ -367,11 +367,11 @@ export default function HomeLoanCalculator({
           className="w-full py-2.5 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_0_20px_rgba(184,146,74,0.2)]"
         >
           <MessageSquare className="w-3.5 h-3.5" />
-          <span>Inquire With This Financing Plan</span>
+          <span>Send This Plan on WhatsApp</span>
         </button>
 
-        <p className="font-mono text-[9px] text-[#F3EEE4]/40 text-center leading-tight">
-          Indicative calculation. Bank processing fees &amp; government stamp duty applicable per actual sanction.
+        <p className="font-mono text-xs text-[#0A1628]/40 text-center leading-tight">
+          Estimate only. Your actual rate, processing fees, stamp duty, registration and GST (where applicable) depend on your bank and the property.
         </p>
       </div>
     </div>
