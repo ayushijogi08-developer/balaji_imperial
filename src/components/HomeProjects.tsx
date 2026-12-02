@@ -93,21 +93,21 @@ export default function HomeProjects() {
         )}
 
         {/* The rest, grouped */}
-        <div className="mt-12 lg:mt-16 space-y-12 lg:space-y-14">
+        <div className="mt-8 lg:mt-16 space-y-10 lg:space-y-14">
           {GROUPS.map(({ status, title, note }) => {
             const list = projects.filter((p) => p.status === status && p.id !== flagship?.id);
             if (!list.length) return null;
             return (
               <div key={status}>
-                <div className="flex items-end justify-between gap-4 pb-4 mb-8 border-b border-[#1F3A5F]/20">
+                <div className="flex items-end justify-between gap-4 pb-3 mb-6 lg:pb-4 lg:mb-8 border-b border-[#1F3A5F]/20">
                   <h3 className="font-serif text-2xl sm:text-3xl text-[#0A1628]">{title}</h3>
                   <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#7A5A22]">{note}</span>
                 </div>
-                <ul className={`grid gap-x-6 gap-y-10 sm:grid-cols-2 ${list.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+                <ul className={`grid gap-x-6 gap-y-7 lg:gap-y-10 sm:grid-cols-2 ${list.length >= 3 ? "lg:grid-cols-3" : ""}`}>
                   {list.map((p, i) => (
                     <li key={p.id}>
                       <Link href={`/projects/${p.id}`} className="group block">
-                        <div className="relative aspect-[16/10] overflow-hidden bg-[#0A1628]">
+                        <div className="relative aspect-[16/9] sm:aspect-[16/10] overflow-hidden bg-[#0A1628]">
                           <Image
                             src={p.images[0]}
                             alt={p.name}
@@ -116,26 +116,26 @@ export default function HomeProjects() {
                             className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/70 via-transparent to-transparent" />
-                          <span className="absolute top-4 left-4 font-serif text-3xl text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]">
+                          <span className="absolute top-3 left-3 lg:top-4 lg:left-4 font-serif text-2xl lg:text-3xl text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]">
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span className="absolute bottom-4 left-4 right-4 flex items-center gap-1.5 text-xs text-[#F3EEE4]/90">
+                          <span className="absolute bottom-3 left-3 right-3 lg:bottom-4 lg:left-4 lg:right-4 flex items-center gap-1.5 text-xs text-[#F3EEE4]/90">
                             <MapPin className="w-3.5 h-3.5 shrink-0 text-[#D4AF67]" />
                             <span className="truncate">{p.location}</span>
                           </span>
                         </div>
-                        <div className="pt-5">
+                        <div className="pt-4 lg:pt-5">
                           <div className="flex items-start justify-between gap-3">
-                            <h4 className="font-serif text-2xl leading-snug text-[#0A1628] group-hover:text-[#7A5A22] transition-colors">
+                            <h4 className="font-serif text-xl lg:text-2xl leading-snug text-[#0A1628] group-hover:text-[#7A5A22] transition-colors">
                               {p.name}
                             </h4>
                             <ArrowUpRight className="w-5 h-5 mt-1.5 shrink-0 text-[#B8924A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           </div>
-                          <div className="mt-4 pt-4 border-t border-[#1F3A5F]/20 grid grid-cols-2 gap-4">
+                          <div className="mt-3 pt-3 lg:mt-4 lg:pt-4 border-t border-[#1F3A5F]/20 grid grid-cols-2 gap-4">
                             <Meta label="Configurations" value={p.bhkOptions} />
                             <Meta label="From" value={p.price} />
                           </div>
-                          <span className="block mt-4 h-px w-full bg-[#1F3A5F]/15 relative overflow-hidden">
+                          <span className="block mt-3.5 lg:mt-4 h-px w-full bg-[#1F3A5F]/15 relative overflow-hidden">
                             <span className="absolute inset-y-0 left-0 w-0 group-hover:w-full bg-[#B8924A] transition-all duration-700" />
                           </span>
                         </div>
