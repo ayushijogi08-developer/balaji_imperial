@@ -235,3 +235,5 @@ body {
   button, a { -webkit-tap-highlight-color: transparent; }
   button:active { transform: scale(0.98); transition: transform 120ms var(--ease-lux); }
 }
+
+h1, h2, h3 { text-wrap: balance; }

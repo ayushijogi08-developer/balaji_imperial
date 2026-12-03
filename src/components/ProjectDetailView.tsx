@@ -18,15 +18,36 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
+  Car, Sun, Fingerprint, ArrowUpDown, Video, Droplets, Lightbulb,
+  Waves, Dumbbell, Zap, Trees, Users, Building2,
+  type LucideIcon,
 } from "lucide-react";
 import FooterMonumental from "@/components/FooterMonumental";
 import { useEnquiry } from "@/components/EnquiryContext";
 import ImageLightbox from "@/components/ImageLightbox";
-import HomeLoanCalculator from "@/components/HomeLoanCalculator";
 import FlatExplorer from "@/components/FlatExplorer";
 import ProjectJumpBar from "@/components/ProjectJumpBar";
 import AkolaFlatPlans from "@/components/AkolaFlatPlans";
 import { getUnitsByProject } from "@/lib/units";
+
+const AMENITY_ICONS: [RegExp, LucideIcon][] = [
+  [/vastu/i, Compass],
+  [/biometric|keyless|door lock/i, Fingerprint],
+  [/parking|car bay|ev charging/i, Car],
+  [/solar/i, Sun],
+  [/elevator|lift/i, ArrowUpDown],
+  [/cctv|security|surveillance/i, Video],
+  [/water supply|rainwater/i, Droplets],
+  [/panel light|lighting|light/i, Lightbulb],
+  [/pool|spa/i, Waves],
+  [/gym|yoga|sport|tennis/i, Dumbbell],
+  [/power|redundancy/i, Zap],
+  [/garden|park|lawn|grove|promenade/i, Trees],
+  [/club|hall|community|library|banquet|deck/i, Users],
+  [/lobby|floor plate|residences/i, Building2],
+];
+const amenityIcon = (name: string): LucideIcon =>
+  AMENITY_ICONS.find(([re]) => re.test(name))?.[1] ?? Sparkles;
 
 interface ProjectDetailViewProps {
   project: Project;
@@ -260,9 +281,9 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* LEFT CONTENT COLUMN (8 Cols) */}
-          <div className="lg:col-span-8 space-y-8 lg:space-y-10">
+          <div className="contents lg:block lg:col-span-8 lg:space-y-10">
             {/* Overview & Architectural Concept */}
-            <div id="overview" style={{ scrollMarginTop: "calc(var(--sticky-offset, 56px) + 12px)" }} className="space-y-6">
+            <div id="overview" style={{ scrollMarginTop: "calc(var(--sticky-offset, 56px) + 12px)" }} className="order-1 lg:order-none space-y-6">
               <div className="flex items-center space-x-2 font-mono text-[13px] text-[#7A5A22] tracking-[0.14em] uppercase pb-2 border-b border-[#1F3A5F]/20">
                 <span>OVERVIEW</span>
               </div>
@@ -283,31 +304,30 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
               </div>
             </div>
 
+            <div className="order-3 lg:order-none space-y-8 lg:space-y-10">
             {project.id === "balaji-imperial-akola" ? (
               <div id="floor-plans" style={{ scrollMarginTop: "calc(var(--sticky-offset, 56px) + 12px)" }} className="pt-8 border-t border-[#1F3A5F]/25">
                 <AkolaFlatPlans embedded />
               </div>
             ) : (
-            <div id="floor-plans" style={{ scrollMarginTop: "calc(var(--sticky-offset, 56px) + 12px)" }} className="space-y-4 pt-6 border-t border-[#1F3A5F]/25">
-              <div className="flex flex-wrap items-end justify-between gap-4 pb-2 border-b border-[#1F3A5F]/20">
+            <div id="floor-plans" style={{ scrollMarginTop: "calc(var(--sticky-offset, 56px) + 12px)" }} className="space-y-3 pt-8 border-t border-[#1F3A5F]/25">
+              <div className="flex flex-col gap-2">
                 <div className="space-y-1">
-                  <div className="flex items-center space-x-2 font-mono text-[13px] text-[#7A5A22] tracking-[0.14em] uppercase">
-                    <span>FLOOR PLANS</span>
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#0A1628] font-normal">
+                  <p className="font-sans text-[12.5px] tracking-[0.02em] uppercase text-[#7A5A22]">{project.name} · Floor plans</p>
+                  <h2 className="font-serif text-2xl leading-tight text-[#0A1628] font-normal">
                     Choose your flat type
                   </h2>
                 </div>
 
                 {/* Plan Selection Tabs */}
-                <div className="flex items-center space-x-2 p-1 bg-[#FBF8F2] border border-[#1F3A5F]/30">
+                <div role="tablist" className="grid gap-2" style={{ gridTemplateColumns: `repeat(${project.floorPlan.length}, minmax(0, 1fr))` }}>
                   {project.floorPlan.map((plan, idx) => (
                     <button
                       key={plan.type}
                       onClick={() => setSelectedFloorPlanIndex(idx)}
-                      className={`px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-all ${selectedFloorPlanIndex === idx
-                          ? "bg-[#B8924A] text-[#0A1628] font-bold"
-                          : "text-[#0A1628]/70 hover:text-[#B8924A]"
+                      className={`min-h-[48px] min-w-0 rounded-lg border px-2.5 sm:px-3.5 py-3 text-left font-sans text-[12.5px] leading-snug transition-all duration-300 ${selectedFloorPlanIndex === idx
+                          ? "bg-[#0A1628] text-[#F3EEE4] border-[#0A1628] font-semibold shadow-[0_10px_24px_-12px_rgba(10,22,40,0.55)]"
+                          : "bg-[#FBF8F2] text-[#0A1628] border-[#1F3A5F]/30 hover:border-[#B8924A]"
                         }`}
                     >
                       {plan.type.split("(")[0].trim()}
@@ -318,9 +338,9 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
 
               {/* Active Floor Plan Details */}
               {activeFloorPlan && (
-                <div className="border border-[#1F3A5F]/30 bg-[#FBF8F2]/60 p-6 space-y-6">
+                <div className="rounded-xl border border-[#1F3A5F]/15 bg-[#FBF8F2] p-4 sm:p-6 space-y-5 shadow-[0_20px_50px_-30px_rgba(10,22,40,0.5)]">
                   {/* Top Stats Ribbon */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#1F3A5F]/25 font-mono text-center">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-[#1F3A5F]/15 font-sans text-center">
                     <div>
                       <span className="text-xs text-[#0A1628]/50 uppercase block">CARPET EXTENT</span>
                       <span className="text-base sm:text-lg text-[#7A5A22] font-bold">
@@ -346,16 +366,16 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
                   </div>
 
                   {/* Floor Plan Visual Representation with Zoom Button */}
-                  <div className="relative aspect-[16/10] w-full bg-[#F3EEE4] border border-[#1F3A5F]/30 overflow-hidden group">
+                  <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-[#F3EEE4] rounded-xl border border-[#1F3A5F]/15 overflow-hidden group">
                     <Image
                       src={activeFloorPlan.image}
                       alt={activeFloorPlan.type}
                       fill
                       sizes="(max-width: 1024px) 100vw, 65vw"
-                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain p-1 sm:p-4 transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute top-4 right-4">
+                    <div className="absolute bottom-2 right-2 sm:bottom-auto sm:top-4 sm:right-4">
                       <button
                         onClick={() =>
                           setCadZoomSrc({
@@ -363,38 +383,38 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
                             alt: `${project.name} · ${activeFloorPlan.type} CAD`,
                           })
                         }
-                        className="px-3 py-1.5 bg-[#F3EEE4]/90 border border-[#0A1628]/30 text-[#0A1628] hover:border-[#B8924A] hover:bg-[#B8924A] hover:text-[#0A1628] font-mono text-xs flex items-center space-x-1.5 transition-all"
+                        className="min-h-[40px] rounded-full px-4 py-2 bg-[#F3EEE4]/95 border border-[#0A1628]/25 text-[#0A1628] hover:border-[#B8924A] hover:bg-[#B8924A] hover:text-[#0A1628] font-sans text-xs flex items-center space-x-1.5 transition-all"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
                         <span>Inspect Full CAD</span>
                       </button>
                     </div>
 
-                    <div className="absolute bottom-4 left-4 font-mono text-xs text-[#7A5A22] bg-[#F3EEE4]/90 px-2.5 py-1 border border-[#1F3A5F]/30">
+                    <div className="hidden sm:block absolute bottom-4 left-4 font-sans text-xs text-[#7A5A22] bg-[#F3EEE4]/90 px-2.5 py-1 rounded-full border border-[#1F3A5F]/20">
                       Size: {activeFloorPlan.dimensionString}
                     </div>
                   </div>
 
                   {/* Room Dimensions Grid */}
                   <div className="space-y-3">
-                    <span className="font-mono text-xs text-[#7A5A22] uppercase tracking-wider block font-semibold">
+                    <span className="font-sans text-[12.5px] text-[#7A5A22] uppercase tracking-[0.02em] block font-semibold">
                       ROOM VOLUME &amp; SPATIAL PROPORTIONS
                     </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-                      <div className="p-3 bg-[#FBF8F2] border border-[#1F3A5F]/25">
-                        <span className="text-xs text-[#0A1628]/50 block">LIVING SALON</span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-sans text-xs">
+                      <div className="p-3 bg-[#F3EEE4]/60 rounded-lg border border-[#1F3A5F]/15">
+                        <span className="text-[11px] tracking-[0.04em] text-[#0A1628]/55 uppercase block mb-0.5">LIVING SALON</span>
                         <span className="text-[#0A1628] font-bold">{activeFloorPlan.cadLayout.livingSalon}</span>
                       </div>
-                      <div className="p-3 bg-[#FBF8F2] border border-[#1F3A5F]/25">
-                        <span className="text-xs text-[#0A1628]/50 block">MASTER SUITE</span>
+                      <div className="p-3 bg-[#F3EEE4]/60 rounded-lg border border-[#1F3A5F]/15">
+                        <span className="text-[11px] tracking-[0.04em] text-[#0A1628]/55 uppercase block mb-0.5">MASTER SUITE</span>
                         <span className="text-[#0A1628] font-bold">{activeFloorPlan.cadLayout.masterSuite}</span>
                       </div>
-                      <div className="p-3 bg-[#FBF8F2] border border-[#1F3A5F]/25">
-                        <span className="text-xs text-[#0A1628]/50 block">SKY BALCONY</span>
+                      <div className="p-3 bg-[#F3EEE4]/60 rounded-lg border border-[#1F3A5F]/15">
+                        <span className="text-[11px] tracking-[0.04em] text-[#0A1628]/55 uppercase block mb-0.5">SKY BALCONY</span>
                         <span className="text-[#0A1628] font-bold">{activeFloorPlan.cadLayout.skyBalcony}</span>
                       </div>
-                      <div className="p-3 bg-[#FBF8F2] border border-[#1F3A5F]/25">
-                        <span className="text-xs text-[#0A1628]/50 block">CHEF KITCHEN</span>
+                      <div className="p-3 bg-[#F3EEE4]/60 rounded-lg border border-[#1F3A5F]/15">
+                        <span className="text-[11px] tracking-[0.04em] text-[#0A1628]/55 uppercase block mb-0.5">CHEF KITCHEN</span>
                         <span className="text-[#0A1628] font-bold">{activeFloorPlan.cadLayout.kitchenPrep}</span>
                       </div>
                     </div>
@@ -421,12 +441,20 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
               <div className="relative aspect-[21/9] max-h-[300px] w-full border border-[#1F3A5F]/30 bg-[#FBF8F2] overflow-hidden">
                 <iframe
                   title={`Map showing location of ${project.name}`}
-                  src={`https://maps.google.com/maps?q=${project.mapLocation?.latitude || 19.1425},${project.mapLocation?.longitude || 77.319}&z=14&output=embed`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(project.mapLocation?.addressText || `${project.name}, ${project.location}`)}&z=15&output=embed`}
                   className="w-full h-full border-0 filter invert-[90%] hue-rotate-180 brightness-90 contrast-125"
                   loading="lazy"
                 />
               </div>
 
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(project.mapLocation?.addressText || `${project.name}, ${project.location}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#B8924A] px-5 py-2.5 font-sans text-xs uppercase tracking-[0.14em] text-[#7A5A22] transition-colors hover:bg-[#B8924A] hover:text-[#0A1628]"
+              >
+                <MapPin className="w-3.5 h-3.5" /> Get directions
+              </a>
               {/* Nearby Places with Distances */}
               {project.nearbyPlaces && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -457,40 +485,29 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
               </h2>
 
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                {project.amenities.map((amenity, idx) => (
-                  <div
-                    key={amenity}
-                    className="p-2.5 sm:p-3 border border-[#1F3A5F]/30 bg-[#FBF8F2]/50 flex items-center gap-2.5 sm:gap-3 group hover:border-[#B8924A] transition-all"
-                  >
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 border border-[#B8924A]/50 bg-[#F3EEE4] flex items-center justify-center text-[#7A5A22] shrink-0 group-hover:border-[#B8924A] transition-colors">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-mono text-xs text-[#7A5A22] uppercase tracking-wider">
-                        <span className="hidden sm:inline">FEATURE 0{idx + 1}</span>
+                {project.amenities.map((amenity, idx) => {
+                  const AmenityIcon = amenityIcon(amenity);
+                  return (
+                    <div
+                      key={amenity}
+                      className="p-2.5 sm:p-3 border border-[#1F3A5F]/30 bg-[#FBF8F2]/50 flex items-center gap-2.5 sm:gap-3 group hover:border-[#B8924A] transition-all"
+                    >
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 border border-[#B8924A]/50 bg-[#F3EEE4] flex items-center justify-center text-[#7A5A22] shrink-0 group-hover:border-[#B8924A] transition-colors">
+                        <AmenityIcon className="w-4 h-4" />
                       </div>
-                      <div className="font-serif text-[15px] leading-snug sm:text-base text-[#0A1628] font-medium sm:mt-0.5">
-                        {amenity}
+                      <div>
+                        <div className="font-mono text-xs text-[#7A5A22] uppercase tracking-wider">
+                          <span className="hidden sm:inline">FEATURE 0{idx + 1}</span>
+                        </div>
+                        <div className="font-serif text-[15px] leading-snug sm:text-base text-[#0A1628] font-medium sm:mt-0.5">
+                          {amenity}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
-
-            {project.priceFrom && (
-              <section className="space-y-4 pt-8 border-t border-[#1F3A5F]/25">
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#0A1628]">Home loan estimate</h2>
-                <p className="text-sm text-[#0A1628]/70">
-                  Starting price {project.price}. This estimate assumes a loan of 80% of the starting price. Change it to suit you.
-                </p>
-                <HomeLoanCalculator
-                  key={project.id}
-                  compact
-                  initialAmount={Math.round((project.priceFrom * 0.8) / 250000) * 250000}
-                />
-              </section>
-            )}
 
             {/* Technical Specifications Matrix */}
             <div className="space-y-6 pt-8 border-t border-[#1F3A5F]/25">
@@ -567,7 +584,7 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
                       alt={`${project.name} perspective ${idx + 1}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="max-sm:object-contain max-sm:bg-[#1c1c1c] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-[#F3EEE4]/25 group-hover:bg-transparent transition-colors" />
 
@@ -575,17 +592,18 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
                       <Maximize2 className="w-3.5 h-3.5" />
                     </div>
 
-                    <div className="absolute bottom-3 left-3 font-mono text-xs text-[#0A1628]/70 bg-[#F3EEE4]/80 px-2 py-0.5 border border-[#1F3A5F]/30">
-                      PERSPECTIVE 0{idx + 1}
+                    <div className="absolute top-2 left-2 font-sans text-[10px] text-[#0A1628]/80 bg-[#F3EEE4]/85 px-2 py-0.5 rounded-full">
+                      {idx + 1} / {galleryImages.length}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+            </div>
           </div>
 
           {/* RIGHT STICKY INFO PANEL (4 Cols) */}
-          <div className="lg:col-span-4 sticky top-36 space-y-4">
+          <div className="order-2 lg:order-none lg:col-span-4 lg:sticky lg:top-36 space-y-4">
             <div className="border border-[#B8924A]/60 bg-[#FBF8F2] p-4 sm:p-5 space-y-3 shadow-[0_4px_40px_rgba(0,0,0,0.5)] relative">
               {/* Corner CAD Ticks */}
               <div className="hidden absolute -top-1 -left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[#B8924A]" />

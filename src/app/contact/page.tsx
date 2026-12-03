@@ -411,7 +411,7 @@ export default function ContactPage() {
                     href={submittedLead.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center space-x-2 w-full py-3 px-4 bg-[#25D366] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold hover:bg-[#22c35e] transition-colors"
+                    className="inline-flex items-center justify-center space-x-2 w-full py-3 px-4 bg-[#0A1628] text-[#F3EEE4] font-mono text-xs tracking-wider uppercase font-bold hover:bg-[#16243A] transition-colors"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Open WhatsApp Confirmation Chat</span>
@@ -634,36 +634,23 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_0_20px_rgba(184,146,74,0.25)] disabled:opacity-50"
+                    className="w-full min-h-[48px] py-3 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_0_20px_rgba(184,146,74,0.25)] disabled:opacity-50"
                     data-cursor="SUBMIT"
                   >
                     <Calendar className="w-4 h-4" />
                     <span>{loading ? "Recording Enquiry..." : "Schedule Site Walkthrough & Submit"}</span>
                   </button>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {/* Secondary Button: WhatsApp Direct */}
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() => handleDispatch("whatsapp")}
-                      className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20ba5a] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-sm"
-                      data-cursor="WHATSAPP"
-                    >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Send to WhatsApp</span>
+                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 pt-1">
+                    <button type="button" disabled={loading} onClick={() => handleDispatch("whatsapp")}
+                      className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-semibold text-[#7A5A22] underline-offset-4 hover:underline disabled:opacity-50"
+                      data-cursor="WHATSAPP">
+                      <MessageSquare className="w-4 h-4" /><span>Send to WhatsApp</span>
                     </button>
-
-                    {/* Secondary Button: Email Direct */}
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() => handleDispatch("email")}
-                      className="w-full py-3 px-4 bg-[#EDE7DC] hover:bg-[#E2D9CC] border border-[#1F3A5F]/20 text-[#0A1628] font-mono text-xs tracking-wider uppercase font-semibold flex items-center justify-center space-x-2 transition-all"
-                      data-cursor="EMAIL"
-                    >
-                      <Send className="w-4 h-4 text-[#7A5A22]" />
-                      <span>Send via Email</span>
+                    <button type="button" disabled={loading} onClick={() => handleDispatch("email")}
+                      className="inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-semibold text-[#7A5A22] underline-offset-4 hover:underline disabled:opacity-50"
+                      data-cursor="EMAIL">
+                      <Send className="w-4 h-4" /><span>Send via email</span>
                     </button>
                   </div>
 
@@ -728,21 +715,21 @@ export default function ContactPage() {
                 Immediate answers on availability, pricing, floor plans, and VIP walkthrough slots.
               </p>
               <div className="pt-2 space-y-2">
-                <a
-                  href={getPhoneTel()}
-                  className="w-full py-3 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-sm"
-                  data-cursor="CALL"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Mangesh Kalbande: {site.phoneDisplay}</span>
+                <a href={getPhoneTel()} data-cursor="CALL"
+                  className="w-full min-h-[56px] py-2.5 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] flex items-center gap-3 transition-all shadow-sm">
+                  <Phone className="w-5 h-5 shrink-0" />
+                  <span className="flex flex-col text-left leading-tight">
+                    <span className="font-mono text-[11px] tracking-wider uppercase font-bold">Mangesh Kalbande</span>
+                    <span className="font-sans text-base font-semibold whitespace-nowrap">{site.phoneDisplay}</span>
+                  </span>
                 </a>
-                <a
-                  href="tel:+917447570999"
-                  className="w-full py-3 px-4 border border-[#1F3A5F]/30 hover:border-[#B8924A] bg-[#FAF7F2] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all"
-                  data-cursor="CALL"
-                >
-                  <Phone className="w-4 h-4 text-[#7A5A22]" />
-                  <span>Swarup Shinde: +91 74475 70999</span>
+                <a href="tel:+917447570999" data-cursor="CALL"
+                  className="w-full min-h-[56px] py-2.5 px-4 border border-[#1F3A5F]/30 hover:border-[#B8924A] bg-[#FAF7F2] text-[#0A1628] flex items-center gap-3 transition-all">
+                  <Phone className="w-5 h-5 shrink-0 text-[#7A5A22]" />
+                  <span className="flex flex-col text-left leading-tight">
+                    <span className="font-mono text-[11px] tracking-wider uppercase font-bold">Swarup Shinde</span>
+                    <span className="font-sans text-base font-semibold whitespace-nowrap">+91 74475 70999</span>
+                  </span>
                 </a>
               </div>
               <div className="pt-3 border-t border-[#1F3A5F]/20 text-xs font-mono text-[#0A1628]/75">
@@ -859,8 +846,8 @@ export default function ContactPage() {
                 src="https://maps.google.com/maps?q=19.1383,77.3210&hl=en&z=14&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) contrast(95%)" }}
-                loading="lazy"
+                style={{ border: 0, filter: "grayscale(0.3) contrast(0.95)" }}
+                loading="eager"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-full"
               />

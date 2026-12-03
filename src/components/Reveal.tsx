@@ -15,7 +15,7 @@ interface RevealProps {
 export default function Reveal({
   children,
   delay = 0,
-  duration = 0.9,
+  duration = 0.65,
   className = "",
   as: Component = "div",
   direction = "up",

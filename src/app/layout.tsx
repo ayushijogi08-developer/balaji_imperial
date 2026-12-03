@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import GlobalFloatingWidgets from "@/components/GlobalFloatingWidgets";
 import MobileQuickBar from "@/components/MobileQuickBar";
+import ScrollToTop from "@/components/ScrollToTop";
 import EnquiryModal from "@/components/EnquiryModal";
 import { EnquiryProvider } from "@/components/EnquiryContext";
 import { site } from "@/lib/site";
@@ -148,6 +149,7 @@ export default function RootLayout({
         />
         <LenisProvider>
           <EnquiryProvider>
+            <ScrollToTop />
             <CustomCursor />
             <ScrollProgress />
             <Navbar />

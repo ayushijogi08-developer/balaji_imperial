@@ -78,7 +78,7 @@ export default function HomeProjects() {
               <div className="mt-4 lg:mt-8 pt-4 lg:pt-6 border-t border-[#F3EEE4]/15 grid grid-cols-2 gap-4 lg:gap-6">
                 <div>
                   <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/50">Starting from</span>
-                  <span className="block mt-1 font-serif text-2xl lg:text-3xl text-[#D4AF67]">{flagship.price}</span>
+                  <span className="block mt-1 font-serif text-lg sm:text-2xl lg:text-3xl whitespace-nowrap text-[#D4AF67]">{flagship.price}</span>
                 </div>
                 <div>
                   <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#F3EEE4]/50">Configurations</span>
@@ -153,7 +153,9 @@ export default function HomeProjects() {
             href="/projects"
             className="inline-flex items-center gap-2 px-8 py-4 border border-[#0A1628] text-[#0A1628] text-sm tracking-[0.16em] uppercase hover:bg-[#0A1628] hover:text-[#F3EEE4] transition-colors"
           >
-            Filter &amp; compare all projects <ArrowUpRight className="w-4 h-4" />
+            <span className="sm:hidden">View all projects</span>
+            <span className="hidden sm:inline">Filter &amp; compare all projects</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

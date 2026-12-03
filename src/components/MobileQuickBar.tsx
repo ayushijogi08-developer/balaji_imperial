@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Phone, MessageSquare, Calendar } from "lucide-react";
 import { site, getPhoneTel, getWhatsAppUrl } from "@/lib/site";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -8,6 +9,7 @@ import { useEnquiry } from "@/components/EnquiryContext";
 export default function MobileQuickBar() {
   const { openEnquiryModal } = useEnquiry();
   const [isVisible, setIsVisible] = useState(false);
+  const pathname = usePathname();
 
   // Show after scrolling 150px down so the hero is initially clean
   useEffect(() => {
@@ -19,7 +21,7 @@ export default function MobileQuickBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname?.startsWith("/contact")) return null;
 
   const phoneTel = getPhoneTel();
   const whatsappUrl = getWhatsAppUrl();
@@ -34,7 +36,7 @@ export default function MobileQuickBar() {
         <a
           href={phoneTel}
           aria-label={`Call Balaji Imperial at ${site.phoneDisplay}`}
-          className="flex items-center justify-center gap-1.5 py-3 px-1 bg-transparent border border-[#1F3A5F]/20 rounded-lg text-[#0A1628] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-semibold text-center"
+          className="flex items-center justify-center gap-1.5 min-h-[44px] py-3 px-1 bg-transparent border border-[#1F3A5F]/20 rounded-lg text-[#0A1628] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-semibold text-center"
         >
           <Phone className="w-4 h-4 text-[#7A5A22]" />
           <span className="truncate max-w-full">Call Now</span>
@@ -46,7 +48,7 @@ export default function MobileQuickBar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="flex items-center justify-center gap-1.5 py-3 px-1 bg-[#0A1628] hover:bg-[#16243A] rounded-lg text-[#F3EEE4] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-bold text-center"
+          className="flex items-center justify-center gap-1.5 min-h-[44px] py-3 px-1 bg-[#0A1628] hover:bg-[#16243A] rounded-lg text-[#F3EEE4] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-bold text-center"
         >
           <MessageSquare className="w-4 h-4 text-[#D4AF67]" />
           <span className="truncate max-w-full">WhatsApp</span>
@@ -57,7 +59,7 @@ export default function MobileQuickBar() {
           type="button"
           onClick={() => openEnquiryModal({ mode: "visit" })}
           aria-label="Book Site Visit or Download Brochure"
-          className="flex items-center justify-center gap-1.5 py-3 px-1 bg-[#B8924A] hover:bg-[#D4AF67] rounded-lg text-[#0A1628] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-bold text-center"
+          className="flex items-center justify-center gap-1.5 min-h-[44px] py-3 px-1 bg-[#B8924A] hover:bg-[#D4AF67] rounded-lg text-[#0A1628] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-bold text-center"
         >
           <Calendar className="w-4 h-4 text-[#0A1628]" />
           <span className="truncate max-w-full">Book Visit</span>

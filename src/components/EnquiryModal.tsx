@@ -382,7 +382,7 @@ export default function EnquiryModal() {
                   >
                     {projects.map((p) => (
                       <option key={p.id} value={p.name}>
-                        {p.name} ({p.status} • {p.price})
+                        {p.name} · {p.status}
                       </option>
                     ))}
                   </select>
@@ -443,7 +443,7 @@ export default function EnquiryModal() {
                                 isSelected ? "bg-[#B8924A]" : "bg-transparent border border-[#0A1628]/30"
                               }`}
                             />
-                            <span className="truncate">{slot}</span>
+                            <span className="leading-snug">{slot}</span>
                           </div>
                         </button>
                       );
