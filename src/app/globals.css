@@ -201,15 +201,17 @@ body {
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-  will-change: transform;
-}
+@layer components {
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+    will-change: transform;
+  }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* Reduced Motion Override */

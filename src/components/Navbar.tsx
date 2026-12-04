@@ -17,9 +17,12 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   useEffect(() => {
-    document
-      .querySelector('[data-mobile-tabs] [aria-current="page"]')
-      ?.scrollIntoView({ inline: "center", block: "nearest" });
+    const scroller = document.querySelector<HTMLElement>("[data-mobile-tabs]");
+    const activeTab = scroller?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!scroller || !activeTab) return;
+    const targetLeft = activeTab.offsetLeft - scroller.clientWidth / 2 + activeTab.offsetWidth / 2;
+    const clamped = Math.max(0, Math.min(targetLeft, scroller.scrollWidth - scroller.clientWidth));
+    scroller.scrollTo({ left: clamped, behavior: "auto" });
   }, [pathname]);
   const lastScrollY = useRef(0);
   const phoneTel = getPhoneTel();

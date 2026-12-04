@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import FooterMonumental from "@/components/FooterMonumental";
+import BackToProjectsLink from "@/components/BackToProjectsLink";
 import { useEnquiry } from "@/components/EnquiryContext";
 import ImageLightbox from "@/components/ImageLightbox";
 import FlatExplorer from "@/components/FlatExplorer";
@@ -56,7 +57,9 @@ interface ProjectDetailViewProps {
 
 export default function ProjectDetailView({ project, nextProject }: ProjectDetailViewProps) {
   const [selectedFloorPlanIndex, setSelectedFloorPlanIndex] = useState(0);
-  const [heroPortrait, setHeroPortrait] = useState(false);
+  // width / height of the hero picture, read once it loads (drives the framed-picture size)
+  const [heroAspect, setHeroAspect] = useState<number | null>(null);
+  const heroPortrait = heroAspect !== null && heroAspect < 1;
   const [cadZoomSrc, setCadZoomSrc] = useState<{ src: string; alt: string } | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -138,31 +141,15 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
       {/* 1. Project hero: framed poster, highlights, clear calls to action */}
       <section className="relative w-full bg-[#0A1628] overflow-hidden">
         <div className="relative overflow-hidden lg:h-[calc(100svh-7.5rem)] lg:min-h-[560px] lg:max-h-[820px]">
-          {/* Backdrop */}
-          {heroPortrait ? (
-            <Image
-              src={project.images[0]}
-              alt=""
-              aria-hidden
-              fill
-              sizes="100vw"
-              className="object-cover scale-125 blur-2xl opacity-60"
-            />
-          ) : (
-            <Image
-              src={project.images[0]}
-              alt={project.name}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: "center 55%" }}
-              onLoad={(e) => {
-                const img = e.currentTarget;
-                if (img.naturalHeight > img.naturalWidth) setHeroPortrait(true);
-              }}
-            />
-          )}
+          {/* Backdrop: the same picture, blurred, behind the framed picture */}
+          <Image
+            src={project.images[0]}
+            alt=""
+            aria-hidden
+            fill
+            sizes="100vw"
+            className="object-cover scale-125 blur-2xl opacity-60"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-[#0A1628]/45 to-[#0A1628]/25" />
           <div className="absolute inset-y-0 left-0 w-full lg:w-3/4 bg-gradient-to-r from-[#0A1628]/80 to-transparent" />
           {/* warm glow + faint blueprint grid so the dark area never looks flat */}
@@ -172,31 +159,43 @@ export default function ProjectDetailView({ project, nextProject }: ProjectDetai
           {/* Content: stacked on mobile, two columns on desktop (nothing can overlap) */}
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-28 pb-8 lg:pb-10 lg:h-full flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
             {/* Back link sits below the navbar, never under it */}
-            <Link
-              href="/projects"
+            <BackToProjectsLink
               className="inline-flex items-center gap-2 self-start font-mono text-xs tracking-[0.16em] uppercase text-[#F3EEE4]/85 hover:text-[#D4AF67] transition-colors lg:col-start-1 lg:row-start-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               All projects
-            </Link>
+            </BackToProjectsLink>
 
-            {/* Framed poster (portrait artwork) */}
-            {heroPortrait && (
-              <div className="flex justify-center lg:justify-end lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-stretch lg:pb-3 lg:pr-3">
-                <div className="relative h-80 sm:h-[26rem] lg:h-full w-auto aspect-[1238/1486] max-w-full">
-                  <span className="absolute inset-0 translate-x-3 translate-y-3 border border-[#D4AF67]/60" aria-hidden />
-                  <Image
-                    src={project.images[0]}
-                    alt={project.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 80vw, 40vw"
-                    className="object-cover shadow-[0_30px_70px_-20px_rgba(0,0,0,0.7)]"
-                  />
-                  <span className="absolute inset-0 ring-1 ring-inset ring-[#F3EEE4]/20" aria-hidden />
-                </div>
+            {/* Framed picture (any shape): sits above the text on phones, on the right on desktop */}
+            <div
+              className={`flex justify-center lg:justify-end lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:pb-3 lg:pr-3 ${
+                heroPortrait ? "lg:self-stretch" : "lg:self-center"
+              }`}
+            >
+              <div
+                className={`relative ${
+                  heroPortrait
+                    ? "h-80 sm:h-[26rem] lg:h-full w-auto max-w-full"
+                    : "w-full max-w-[30rem] lg:w-[30rem] xl:w-[34rem]"
+                }`}
+                style={{ aspectRatio: heroAspect ?? 4 / 3 }}
+              >
+                <span className="absolute inset-0 translate-x-3 translate-y-3 border border-[#D4AF67]/60" aria-hidden />
+                <Image
+                  src={project.images[0]}
+                  alt={project.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  className="object-cover shadow-[0_30px_70px_-20px_rgba(0,0,0,0.7)]"
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalWidth && img.naturalHeight) setHeroAspect(img.naturalWidth / img.naturalHeight);
+                  }}
+                />
+                <span className="absolute inset-0 ring-1 ring-inset ring-[#F3EEE4]/20" aria-hidden />
               </div>
-            )}
+            </div>
 
             <div className="space-y-5 min-w-0 lg:col-start-1 lg:row-start-2 lg:self-end">
               <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] uppercase text-[#D4AF67]">

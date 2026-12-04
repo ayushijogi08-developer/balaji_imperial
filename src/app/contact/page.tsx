@@ -843,7 +843,7 @@ export default function ContactPage() {
             <div className="relative aspect-[16/8] w-full border border-[#1F3A5F]/25 overflow-hidden bg-[#F3EEE4]">
               <iframe
                 title={`${site.companyName} Office Google Map`}
-                src="https://maps.google.com/maps?q=19.1383,77.3210&hl=en&z=14&output=embed"
+                src="https://maps.google.com/maps?q=20.7002,77.0082&hl=en&z=14&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: "grayscale(0.3) contrast(0.95)" }}

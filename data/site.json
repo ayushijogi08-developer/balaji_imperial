@@ -9,18 +9,18 @@
   "reraNumber": "P00000000000",
   "phone": "+91 91583 25110",
   "phoneDisplay": "+91 91583 25110",
-  "whatsappNumber": "919158325110",
+  "whatsappNumber": "917447570999",
   "whatsappDefaultMessage": "Hello Balaji Builder and Developer, I am inquiring from your website and would like to receive floor plans and schedule a private site visit.",
   "email": "contact@balajiimperial.com",
   "officeAddress": {
     "title": "Headquarters & Experience Atelier",
     "line1": "Balaji Builder and Developer, 3rd Floor",
     "line2": "Near Shivaji Chowk, VIP Road",
-    "city": "Nanded",
+    "city": "Akola",
     "state": "Maharashtra",
-    "pincode": "431601",
-    "fullAddress": "Balaji Builder and Developer, VIP Road, Nanded, Maharashtra 431601",
-    "coordinates": "19.1383° N, 77.3210° E",
+    "pincode": "444001",
+    "fullAddress": "Balaji Builder and Developer, VIP Road, Akola, Maharashtra 444001",
+    "coordinates": "20.7002° N, 77.0082° E",
     "googleMapsUrl": "https://maps.google.com"
   },
   "secondaryOffice": {
@@ -100,19 +100,19 @@
     {
       "name": "Anand Deshmukh",
       "residence": "Imperial Heights",
-      "city": "VIP Road, Nanded",
+      "city": "VIP Road, Akola",
       "quote": "The cross-ventilation and natural lighting are wonderful. The room sizes matched the floor plan down to the inch, and the handover was on time."
     },
     {
       "name": "Kiran Patil",
       "residence": "Imperial Residency",
-      "city": "Station Road, Nanded",
+      "city": "Station Road, Akola",
       "quote": "In over twenty years of living in Maharashtra, this is the most trustworthy developer I have worked with. Clean paperwork and zero delays."
     },
     {
       "name": "Suresh Kulkarni",
       "residence": "Imperial Crown",
-      "city": "Taroda Road, Nanded",
+      "city": "Taroda Road, Akola",
       "quote": "The quality of marble flooring, reliable high-speed lifts, and electrical fittings is first-class. A truly well-built home for our family."
     }
   ],

@@ -99,7 +99,7 @@ export default function CtaMagneticSection({ onOpenBookingModal }: CtaMagneticSe
           <GoldLine delay={0.3} className="mx-auto mt-4 sm:mt-6" />
 
           <p className="text-[15px] sm:text-lg text-[#0A1628]/75 font-light max-w-2xl mx-auto leading-relaxed pt-1 sm:pt-2">
-            Experience spacious floor plans, premium finishes, and quiet interiors in person at our site office in Nanded.
+            Experience spacious floor plans, premium finishes, and quiet interiors in person at our site office in Akola.
           </p>
         </div>
 

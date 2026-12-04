@@ -54,11 +54,13 @@ export default function TestimonialsMarquee() {
         <div className="max-sm:hidden absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#EAE2D3] via-[#EAE2D3]/90 to-transparent z-20 pointer-events-none" />
 
         {/* Continuous Marquee Track */}
-        <div className="animate-marquee max-sm:[animation:none] max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden flex items-stretch space-x-5 sm:space-x-7 px-4">
+        <div className="animate-marquee max-sm:[animation:none] max-sm:w-full max-sm:will-change-auto max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden flex items-stretch gap-5 sm:gap-7 px-4">
           {marqueeItems.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
-              className="flex-none max-sm:snap-center max-sm:w-[85%] w-[300px] sm:w-[420px] lg:w-[480px] bg-[#FAF7F2] border border-[#0A1628]/10 shadow-[0_16px_40px_-24px_rgba(10,22,40,0.22)] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#B8924A] hover:shadow-[0_24px_50px_-20px_rgba(10,22,40,0.3)] relative group/card"
+              className={`flex-none max-sm:snap-center max-sm:w-[85%] w-[300px] sm:w-[420px] lg:w-[480px] bg-[#FAF7F2] border border-[#0A1628]/10 shadow-[0_16px_40px_-24px_rgba(10,22,40,0.22)] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#B8924A] hover:shadow-[0_24px_50px_-20px_rgba(10,22,40,0.3)] relative group/card ${
+                idx >= testimonials.length ? "max-sm:hidden" : ""
+              }`}
             >
               {/* Card Header with Quote Mark & Stars */}
               <div className="flex items-center justify-between pb-3 border-b border-[#0A1628]/10 mb-4 font-mono text-xs text-[#7A5A22]">

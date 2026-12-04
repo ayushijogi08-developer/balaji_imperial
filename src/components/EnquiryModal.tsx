@@ -207,8 +207,8 @@ export default function EnquiryModal() {
               {options.mode === "brochure"
                 ? "INSTANT BROCHURE & CAD DISPATCH"
                 : options.mode === "callback"
-                ? "VIP DIRECT CALL DISPATCH"
-                : "PRIVATE SITE WALKTHROUGH ENQUIRY"}
+                  ? "VIP DIRECT CALL DISPATCH"
+                  : "PRIVATE SITE WALKTHROUGH ENQUIRY"}
             </span>
           </div>
 
@@ -303,7 +303,7 @@ export default function EnquiryModal() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                submitEnquiry("all");
+                if (options.mode === "brochure") submitEnquiry("all");
               }}
               className="space-y-5"
             >
@@ -313,8 +313,8 @@ export default function EnquiryModal() {
                   {options.mode === "brochure"
                     ? "Download Complete CAD Brochure & Pricing"
                     : options.mode === "callback"
-                    ? "Connect Directly with Principal Builders"
-                    : "Experience The Sanctuary In Person"}
+                      ? "Connect Directly with Principal Builders"
+                      : "Experience The Sanctuary In Person"}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#0A1628]/70 font-light">
                   {options.mode === "brochure"
@@ -431,17 +431,15 @@ export default function EnquiryModal() {
                           key={slot}
                           type="button"
                           onClick={() => handleSelectSlot(slot)}
-                          className={`text-left p-2.5 border font-mono text-xs transition-all ${
-                            isSelected
+                          className={`text-left p-2.5 border font-mono text-xs transition-all ${isSelected
                               ? "border-[#B8924A] bg-[#B8924A]/15 text-[#0A1628] font-bold shadow-sm"
                               : "border-[#1F3A5F]/15 bg-[#F3EEE4] hover:border-[#B8924A]/50 text-[#0A1628]/80"
-                          }`}
+                            }`}
                         >
                           <div className="flex items-center space-x-1.5">
                             <span
-                              className={`w-2 h-2 rounded-full ${
-                                isSelected ? "bg-[#B8924A]" : "bg-transparent border border-[#0A1628]/30"
-                              }`}
+                              className={`w-2 h-2 rounded-full ${isSelected ? "bg-[#B8924A]" : "bg-transparent border border-[#0A1628]/30"
+                                }`}
                             />
                             <span className="leading-snug">{slot}</span>
                           </div>
@@ -518,22 +516,23 @@ export default function EnquiryModal() {
 
               {/* Submission Channels: Primary + WhatsApp + Email */}
               <div className="pt-2 space-y-3">
-                {/* Primary Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_4px_20px_rgba(184,146,74,0.3)] disabled:opacity-50"
-                  data-cursor="SUBMIT"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>
-                    {loading
-                      ? "Recording Enquiry..."
-                      : options.mode === "brochure"
-                      ? "Submit & Unlock PDF Brochure Now"
-                      : "Confirm Private Visit & Submit"}
-                  </span>
-                </button>
+                {options.mode === "brochure" && (
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-3.5 px-4 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_4px_20px_rgba(184,146,74,0.3)] disabled:opacity-50"
+                    data-cursor="SUBMIT"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>
+                      {loading
+                        ? "Recording Enquiry..."
+                        : options.mode === "brochure"
+                          ? "Submit & Unlock PDF Brochure Now"
+                          : "Confirm Private Visit & Submit"}
+                    </span>
+                  </button>
+                )}
 
                 {/* Direct Alternative Channels: WhatsApp & Email Buttons */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -541,9 +540,9 @@ export default function EnquiryModal() {
                     type="button"
                     disabled={loading}
                     onClick={() => submitEnquiry("whatsapp")}
-                    className="py-2.5 px-3 bg-[#0A1628] hover:bg-[#16243A] text-[#F3EEE4] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all"
+                    className="min-h-[48px] py-2.5 px-3 bg-[#B8924A] hover:bg-[#D4AF67] text-[#0A1628] font-mono text-xs tracking-wider uppercase font-bold flex items-center justify-center space-x-2 transition-all shadow-[0_4px_20px_rgba(184,146,74,0.3)]"
                   >
-                    <MessageSquare className="w-4 h-4 text-[#D4AF67]" />
+                    <MessageSquare className="w-4 h-4" />
                     <span>Send via WhatsApp</span>
                   </button>
 
@@ -551,7 +550,7 @@ export default function EnquiryModal() {
                     type="button"
                     disabled={loading}
                     onClick={() => submitEnquiry("email")}
-                    className="py-2.5 px-3 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] font-mono text-xs tracking-wider uppercase flex items-center justify-center space-x-2 transition-colors bg-[#F3EEE4]"
+                    className="min-h-[48px] py-2.5 px-3 border border-[#1F3A5F]/30 hover:border-[#B8924A] text-[#0A1628] font-mono text-xs tracking-wider uppercase flex items-center justify-center space-x-2 transition-colors bg-[#F3EEE4]"
                   >
                     <Send className="w-4 h-4 text-[#7A5A22]" />
                     <span>Send via Email</span>

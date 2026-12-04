@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     `flats in ${site.officeAddress.city}`,
     `luxury apartments ${site.state}`,
     "architectural residences Maharashtra",
-    "MahaRERA certified builders Nanded",
-    "2 BHK 3 BHK flats Nanded",
+    "MahaRERA certified builders Akola",
+    "2 BHK 3 BHK flats Akola",
   ],
   authors: [{ name: `${site.companyName} Architects & Builders` }],
   creator: site.companyName,
@@ -86,7 +86,7 @@ const localBusinessSchema = {
   "@id": "https://balaji-imperial.sample.com/#organization",
   name: site.companyName,
   alternateName: "Balaji Imperial",
-  description: `${site.tagline} — ${site.subTagline}. Premier builders and craftsmen of flats and apartments in Nanded, Maharashtra.`,
+  description: `${site.tagline} — ${site.subTagline}. Premier builders and craftsmen of flats and apartments in Akola, Maharashtra.`,
   url: "https://balaji-imperial.sample.com",
   logo: "https://balaji-imperial.sample.com/images/projects/imperial-heights/hero.jpg",
   telephone: site.phone,
@@ -104,8 +104,8 @@ const localBusinessSchema = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 19.1383,
-    longitude: 77.321,
+    latitude: 20.7002,
+    longitude: 77.0082,
   },
   openingHoursSpecification: [
     {

@@ -531,7 +531,7 @@ class Plan:
         y = y0 / S + 46
         ctext("BALAJI IMPERIAL", y, font("serifb", 38 * S), t["text"]); y += 52
         ctext("ARCHITECTS & BUILDERS", y, font("mono", 16 * S), t["dim"]); y += 24
-        ctext("NANDED  •  MAHARASHTRA", y, font("mono", 16 * S), t["dim"]); y += 34
+        ctext("AKOLA  •  MAHARASHTRA", y, font("mono", 16 * S), t["dim"]); y += 34
         d.line([(x0 + 30 * S, y * S), (x1 - 30 * S, y * S)], fill=t["accent"], width=self.L(2)); y += 30
         def block(label, value, fnt_v):
             nonlocal y

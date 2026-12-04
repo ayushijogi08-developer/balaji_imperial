@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useLayoutEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,11 +9,30 @@ import { site } from "@/lib/site";
 import { ArrowUpRight, Compass, MapPin } from "lucide-react";
 import FooterMonumental from "@/components/FooterMonumental";
 import ImageReveal from "@/components/ImageReveal";
+import { isRestoringNavigation } from "@/components/ScrollToTop";
 
 type FilterStatus = "All" | "Ongoing" | "Upcoming" | "Completed";
+const FILTER_KEY = "projects:filter";
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState<FilterStatus>("All");
+
+  useLayoutEffect(() => {
+    if (!isRestoringNavigation()) return;
+    try {
+      const saved = sessionStorage.getItem(FILTER_KEY) as FilterStatus | null;
+      if (saved && ["All", "Ongoing", "Upcoming", "Completed"].includes(saved)) {
+        setActiveFilter(saved);
+      }
+    } catch { }
+  }, []);
+
+  const handleFilterChange = (filter: FilterStatus) => {
+    setActiveFilter(filter);
+    try {
+      sessionStorage.setItem(FILTER_KEY, filter);
+    } catch { }
+  };
 
   const filterCounts = useMemo(() => {
     return {
@@ -77,7 +96,7 @@ export default function ProjectsPage() {
                 return (
                   <button
                     key={filter}
-                    onClick={() => setActiveFilter(filter)}
+                    onClick={() => handleFilterChange(filter)}
                     className={`relative px-1.5 sm:px-4 py-2 rounded-full font-sans text-[11px] sm:text-xs tracking-[0.02em] normal-case transition-all duration-300 flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 ${isActive
                         ? "text-[#0A1628] font-bold"
                         : "text-[#0A1628]/70 hover:text-[#B8924A]"
