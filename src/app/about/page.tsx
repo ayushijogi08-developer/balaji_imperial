@@ -29,7 +29,7 @@ interface TimelineEntry {
 const TIMELINE_DATA: TimelineEntry[] = [
   {
     year: "2004",
-    milestone: "Foundation of Balaji Imperial in Maharashtra",
+    milestone: "Foundation of Balaji Builder and Developer in Maharashtra",
     detail: "Started with an inaugural enclave of 24 residences, founded on a clear promise: delivering exact carpet areas, quality materials, and transparent documentation.",
     metric: "First 24 Homes Delivered",
     badge: "FOUNDING",
@@ -239,7 +239,7 @@ export default function AboutPage() {
     <div className="relative bg-[#F3EEE4] text-[#0A1628] pt-28 lg:pt-24 pb-6 selection:bg-[#B8924A] selection:text-[#0A1628]">
       {/* Top Architectural Datum Ruler */}
       <div className="w-full border-b border-[#1F3A5F]/20 py-2 px-4 sm:px-8 hidden items-center justify-between font-mono text-xs text-[#7A5A22]/70 uppercase tracking-[0.14em]">
-        <span>ABOUT BALAJI IMPERIAL // ARCHITECTURAL ATELIER</span>
+        <span>ABOUT BALAJI BUILDER AND DEVELOPER</span>
         <span className="hidden md:inline">22+ YEARS IN MAHARASHTRA REAL ESTATE</span>
         <span>MAHARERA: {site.reraNumber}</span>
       </div>
@@ -257,7 +257,7 @@ export default function AboutPage() {
               <span className="italic font-light text-[#7A5A22]">Becomes Monumental Reality</span>
             </h1>
             <p className="text-sm sm:text-base text-[#0A1628]/75 font-light leading-relaxed max-w-2xl pt-2">
-              For over two decades across Maharashtra, Balaji Imperial has rejected transient fads and superficial veneers. We sculpt enduring residential sanctuaries rooted in structural permanence, mathematical CAD precision, and deep civic respect.
+              For over two decades across Maharashtra, Balaji Builder and Developer has rejected transient fads and superficial veneers. We sculpt enduring residential sanctuaries rooted in structural permanence, mathematical CAD precision, and deep civic respect.
             </p>
           </div>
 
@@ -350,13 +350,13 @@ export default function AboutPage() {
 
               <div className="space-y-4 text-xs sm:text-sm text-[#0A1628]/80 font-light leading-relaxed">
                 <p>
-                  Founded in 2004 in Maharashtra, Balaji Imperial began not as a speculative commercial venture, but as an architectural practice dedicated to permanent structural honesty. Ar. Balaji observed that typical real estate developments suffered from altered carpet areas, degraded column spacings, and cosmetic finishes that peeled after two monsoons.
+                  Founded in 2004 in Maharashtra, Balaji Builder and Developer began not as a speculative commercial venture, but as an architectural practice dedicated to permanent structural honesty. Ar. Balaji observed that typical real estate developments suffered from altered carpet areas, degraded column spacings, and cosmetic finishes that peeled after two monsoons.
                 </p>
                 <p>
                   To change this paradigm, he established our proprietary <strong>Three-Tier Engineering Protocol</strong>: every development utilizes monolithic RCC shear walls with minimum M50-grade concrete, European post-tensioned beam-less slabs for column-free spatial freedom, and climate-engineered window assemblies tailored for Maharashtra&apos;s tropical temperature extremes.
                 </p>
                 <p>
-                  Today, after delivering more than 25 landmarks and over 3.5 million square feet, Balaji Imperial maintains an untarnished record: <strong>zero title litigations</strong>, <strong>rigorous MahaRERA compliance</strong>, and homes that appreciate not just in financial value, but in architectural gravitas.
+                  Today, after delivering more than 25 landmarks and over 3.5 million square feet, Balaji Builder and Developer maintains an untarnished record: <strong>zero title litigations</strong>, <strong>rigorous MahaRERA compliance</strong>, and homes that appreciate not just in financial value, but in architectural gravitas.
                 </p>
               </div>
 
@@ -373,7 +373,7 @@ export default function AboutPage() {
                 </div>
 
                 <a
-                  href={getWhatsAppUrl("Hello Ar. Balaji, I would like to schedule a private architectural consultation for a Balaji Imperial residence.")}
+                  href={getWhatsAppUrl("Hello Ar. Balaji, I would like to schedule a private architectural consultation for a Balaji Builder and Developer residence.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2 px-4 py-2 border border-[#B8924A] bg-[#B8924A]/10 text-[#7A5A22] hover:bg-[#B8924A] hover:text-[#0A1628] transition-all tracking-wider uppercase text-xs"

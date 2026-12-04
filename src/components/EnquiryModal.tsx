@@ -179,9 +179,9 @@ export default function EnquiryModal() {
 
   const getCalendarUrl = () => {
     if (!submittedData) return "#";
-    const title = encodeURIComponent(`Private Site Visit: ${submittedData.project} (Balaji Imperial)`);
+    const title = encodeURIComponent(`Private Site Visit: ${submittedData.project} (${site.companyName})`);
     const details = encodeURIComponent(
-      `Private architectural walkthrough and floor plan consultation at Balaji Imperial site atelier.\nLead ID: ${submittedData.leadId}\nContact: ${site.phone}`
+      `Private architectural walkthrough and floor plan consultation at ${site.companyName} site atelier.\nLead ID: ${submittedData.leadId}\nContact: ${site.phone}`
     );
     const location = encodeURIComponent(`${site.officeAddress.fullAddress}`);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;

@@ -314,9 +314,9 @@ export default function ContactPage() {
 
   const getCalendarUrl = () => {
     if (!submittedLead) return "#";
-    const title = encodeURIComponent(`Site Walkthrough: ${submittedLead.project} (Balaji Imperial)`);
+    const title = encodeURIComponent(`Site Walkthrough: ${submittedLead.project} (${site.companyName})`);
     const details = encodeURIComponent(
-      `Private architectural walkthrough at Balaji Imperial site atelier.\nLead ID: ${submittedLead.leadId}\nContact: ${site.phone}`
+      `Private architectural walkthrough at ${site.companyName} site atelier.\nLead ID: ${submittedLead.leadId}\nContact: ${site.phone}`
     );
     const location = encodeURIComponent(`${site.officeAddress.fullAddress}`);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}`;
@@ -842,7 +842,7 @@ export default function ContactPage() {
             {/* Responsive Google Map Embed */}
             <div className="relative aspect-[16/8] w-full border border-[#1F3A5F]/25 overflow-hidden bg-[#F3EEE4]">
               <iframe
-                title="Balaji Imperial Office Google Map"
+                title={`${site.companyName} Office Google Map`}
                 src="https://maps.google.com/maps?q=19.1383,77.3210&hl=en&z=14&output=embed"
                 width="100%"
                 height="100%"

@@ -85,7 +85,7 @@ const localBusinessSchema = {
   "@type": ["RealEstateAgent", "GeneralContractor"],
   "@id": "https://balaji-imperial.sample.com/#organization",
   name: site.companyName,
-  alternateName: "Balaji Imperial Builders & Architects",
+  alternateName: "Balaji Imperial",
   description: `${site.tagline} — ${site.subTagline}. Premier builders and craftsmen of flats and apartments in Nanded, Maharashtra.`,
   url: "https://balaji-imperial.sample.com",
   logo: "https://balaji-imperial.sample.com/images/projects/imperial-heights/hero.jpg",

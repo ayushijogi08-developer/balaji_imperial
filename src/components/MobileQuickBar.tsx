@@ -35,7 +35,7 @@ export default function MobileQuickBar() {
         {/* 1. Click-to-Call */}
         <a
           href={phoneTel}
-          aria-label={`Call Balaji Imperial at ${site.phoneDisplay}`}
+          aria-label={`Call ${site.companyName} at ${site.phoneDisplay}`}
           className="flex items-center justify-center gap-1.5 min-h-[44px] py-3 px-1 bg-transparent border border-[#1F3A5F]/20 rounded-lg text-[#0A1628] transition-colors font-sans text-[11px] tracking-[0.12em] uppercase font-semibold text-center"
         >
           <Phone className="w-4 h-4 text-[#7A5A22]" />

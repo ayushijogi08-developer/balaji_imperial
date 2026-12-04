@@ -108,7 +108,7 @@ export default function FooterMonumental() {
                 {site.brandMonogram}
               </div>
               <div>
-                <span className="font-serif text-2xl tracking-[0.15em] uppercase text-[#0A1628] block font-medium">
+                <span className="font-serif text-xl tracking-[0.1em] uppercase text-[#0A1628] block font-medium leading-tight">
                   {site.companyName}
                 </span>
                 <span className="font-mono text-sm tracking-[0.16em] text-[#0A1628]/80 uppercase block">

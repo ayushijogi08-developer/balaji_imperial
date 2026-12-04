@@ -86,7 +86,7 @@ export default function NotFound() {
         <div className="flex items-center gap-4">
           <span>Need architectural assistance?</span>
           <a
-            href={getWhatsAppUrl("Hello Balaji Imperial team, I would like to speak with an architectural advisor.")}
+            href={getWhatsAppUrl("Hello Balaji Builder and Developer team, I would like to speak with an architectural advisor.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-[#7A5A22] hover:text-[#0A1628] transition-colors"

@@ -222,7 +222,7 @@ export default function AkolaFlatPlans({
     <section
       className={`${
         embedded
-          ? "bg-transparent px-0 pt-0 pb-0 lg:min-h-[calc(100dvh-9rem)]"
+          ? "bg-transparent px-0 pt-0 pb-0 lg:h-[calc(100dvh-9rem)] lg:min-h-[480px]"
           : "bg-[#F3EEE4] px-4 sm:px-8 pt-28 lg:pt-24 pb-4 lg:min-h-[100dvh]"
       } text-[#0A1628] flex flex-col gap-3 ${className}`}
     >
@@ -245,7 +245,7 @@ export default function AkolaFlatPlans({
                 role="tab"
                 aria-selected={on}
                 onClick={() => pickFlat(f.id)}
-                className={`min-w-0 rounded-lg border px-2.5 sm:px-3.5 py-3 text-left transition-all duration-300 ${
+                className={`min-w-0 rounded-lg border px-2.5 sm:px-3.5 py-3 lg:py-2 text-left transition-all duration-300 ${
                   on
                     ? "bg-[#0A1628] text-[#F3EEE4] border-[#0A1628] shadow-[0_10px_24px_-12px_rgba(10,22,40,0.55)]"
                     : "bg-[#FBF8F2] text-[#0A1628] border-[#1F3A5F]/30 hover:border-[#B8924A]"
@@ -438,13 +438,13 @@ export default function AkolaFlatPlans({
         </div>
 
         {/* ROOM LIST — always next to the picture, so sizes are visible in every view */}
-        <aside className="flex min-h-0 flex-col border border-[#1F3A5F]/25 bg-[#FBF8F2]">
+        <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[#1F3A5F]/25 bg-[#FBF8F2]">
           <div className="shrink-0 flex items-center justify-between border-b border-[#1F3A5F]/20 px-4 py-2.5 sm:py-3">
             <span className={`${mono} uppercase text-[#7A5A22]`}>Room sizes · Flat {flat.no}</span>
             <Building2 className="w-4 h-4 text-[#7A5A22]" />
           </div>
 
-          <ul className="flex-1">
+          <ul data-lenis-prevent className="flex-1 min-h-0 lg:overflow-y-auto">
             {flat.rooms.map((r) => (
               <li key={r.id}>
                 <button

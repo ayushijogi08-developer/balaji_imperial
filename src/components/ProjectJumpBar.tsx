@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Image as ImageIcon, LayoutGrid, MapPin, Sparkles, Info } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Image as ImageIcon, LayoutGrid, MapPin, Sparkles, Info } from "lucide-react";
 
 const TABS = [
   { id: "overview", label: "Overview", Icon: Info },
@@ -381,9 +382,15 @@ export default function ProjectJumpBar() {
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 py-0">
-          <span className="hidden md:inline font-mono text-[11px] tracking-[0.18em] uppercase text-[#0A1628]/50 shrink-0">
-            Jump to
-          </span>
+          {/* Always-visible way back to the full project list */}
+          <Link
+            href="/projects"
+            className="shrink-0 inline-flex min-h-[44px] items-center gap-1.5 pr-3 border-r border-[#0A1628]/15 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-[#0A1628] hover:text-[#7A5A22] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#7A5A22]" />
+            <span className="sm:hidden">Projects</span>
+            <span className="hidden sm:inline">All projects</span>
+          </Link>
           <div
             ref={scrollerRef}
             className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pr-8"

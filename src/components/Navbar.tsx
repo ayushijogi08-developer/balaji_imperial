@@ -104,7 +104,7 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl tracking-[0.12em] uppercase text-[#0A1628] font-medium leading-none">
+                <span className="font-serif text-[13px] sm:text-base xl:text-lg tracking-[0.08em] uppercase text-[#0A1628] font-medium leading-none">
                   {site.companyName}
                 </span>
                 <span className="hidden 2xl:block whitespace-nowrap font-mono text-xs tracking-[0.16em] text-[#7A5A22] uppercase mt-1 leading-none">
@@ -138,7 +138,7 @@ export default function Navbar() {
               {/* Click-to-Call Button (Desktop & Tablet) */}
               <a
                 href={phoneTel}
-                aria-label={`Call Balaji Imperial: ${site.phoneDisplay}`}
+                aria-label={`Call ${site.companyName}: ${site.phoneDisplay}`}
                 className="hidden 2xl:inline-flex items-center space-x-2 whitespace-nowrap px-3 py-1.5 border border-[#1F3A5F]/20 hover:border-[#B8924A] bg-[#F3EEE4] text-[#0A1628] hover:text-[#7A5A22] transition-colors"
                 data-cursor="CALL"
               >
